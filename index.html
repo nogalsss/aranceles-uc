@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Busca tu carrera: aranceles de pregrado UC</title>
+<meta name="description" content="Arancel y alza por año de cada carrera de pregrado publicada en admision.uc.cl.">
+<meta property="og:title" content="Busca tu carrera: aranceles de pregrado UC">
+<meta property="og:description" content="Arancel y alza por año de cada carrera de pregrado publicada en admision.uc.cl.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6'/%3E%3Cpath d='M8 25v-7M16 25V13M24 25V7' stroke='%2300a1c8' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..800&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --celeste:#00a1c8;    /* acento: puntos, filos y barras de arancel */
+  --azul:#00509d;       /* franja del resumen, etiquetas y barras de alza */
+  --tinta:#000;         /* títulos, reglas y pie */
+  --texto:#5e5e5e;      /* texto secundario */
+  --linea:#e8ebed;      /* líneas entre filas */
+  --borde:#cfd6db;      /* borde de tablas y gráficas */
+  --eje:#98a2a9;        /* base de las gráficas */
+  --suave:#f4f5f6;      /* fondo de barras y filas destacadas */
+  --papel:#fbfbfc;      /* fondo de la página */
+  --hoja:#fff;          /* tablas, gráficas y buscador */
+  --radio:12px;
+  --menu:4rem;          /* alto del menú fijo */
+  --frenar:cubic-bezier(.23,1,.32,1);
+}
+*,::before,::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--menu) + 3px)}
+body{margin:0;background:var(--papel);color:var(--texto);font:400 1rem/1.5 Rubik,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+p{margin:0}
+a{color:inherit;text-decoration-color:var(--celeste);text-decoration-thickness:1px;text-underline-offset:.24em}
+a:hover{text-decoration-thickness:3px}
+:focus-visible{outline:3px solid var(--celeste);outline-offset:3px;border-radius:4px}
+h1:focus,h2:focus{outline:0}
+[hidden]{display:none!important}
+.ancho{width:100%;max-width:77.5rem;margin-inline:auto;padding-inline:clamp(1rem,2.6vw,2rem)}
+.seccion{padding-block:clamp(2.75rem,6vw,4rem)}
+
+/* Títulos: mayúsculas, punto celeste y regla negra */
+h1,h2,.marca,figcaption{margin:0;color:var(--tinta);font-weight:800;line-height:1.04;letter-spacing:-.01em;text-transform:uppercase;text-wrap:balance}
+h1{font-size:clamp(1.875rem,5vw,3.25rem)}
+h2{font-size:clamp(1.375rem,3.2vw,2rem)}
+h1::after,h2::after,.marca::after,figcaption::after{content:".";content:"." / "";color:var(--celeste)}
+.cabeza{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:.6rem 1.5rem;margin-bottom:1.25rem;padding-bottom:.75rem;border-bottom:3px solid var(--tinta)}
+.mas{display:inline-flex;align-items:center;gap:.4rem;font-size:.8125rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;transition:gap .2s var(--frenar)}
+.mas::after{content:"";width:.875rem;height:.875rem;background:currentColor;-webkit-mask:var(--flecha) center/contain no-repeat;mask:var(--flecha) center/contain no-repeat;--flecha:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16M13 5l7 7-7 7'/%3E%3C/svg%3E")}
+.mas:hover{gap:.65rem;color:var(--azul)}
+
+/* Franja y menú */
+.franja{background:var(--tinta);color:rgb(255 255 255/.72);font-size:.6875rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.franja .ancho{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:2.25rem}
+.menu{position:sticky;top:0;z-index:20;border-bottom:3px solid var(--tinta);background:var(--hoja)}
+.menu .ancho{display:flex;align-items:stretch;justify-content:space-between;gap:2rem;height:var(--menu)}
+.marca{align-self:center;font-size:1.375rem;text-decoration:none;white-space:nowrap}
+nav{display:flex;gap:1.75rem}
+nav a{position:relative;display:flex;align-items:center;gap:.3em;color:var(--tinta);font-size:.75rem;font-weight:500;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+nav a::after{content:"";position:absolute;inset:auto 0 0;height:4px;background:var(--celeste);transform:scaleX(0);transition:transform .3s var(--frenar)}
+nav a:hover::after,nav a[aria-current]::after{transform:none}
+nav a:focus-visible{outline-offset:-3px}
+
+/* Título y buscador */
+.titular{padding-block:clamp(1.75rem,5vw,3rem) 1.5rem}
+.titular h1{padding-bottom:.9rem;border-bottom:3px solid var(--tinta)}
+.bajada{max-width:58rem;margin-top:.9rem;font-size:clamp(1rem,1.6vw,1.125rem);text-wrap:pretty}
+.celeste{padding-block:clamp(1.5rem,3.6vw,2.5rem);background:var(--celeste)}
+.buscador{position:relative;z-index:10}
+#abrir{display:flex;align-items:center;gap:1rem;width:100%;min-height:5rem;padding:.75rem 1rem .75rem clamp(1.1rem,2.4vw,1.75rem);border:0;border-radius:var(--radio);background:var(--hoja);color:var(--tinta);font-family:inherit;font-size:clamp(1.25rem,3.4vw,1.875rem);font-weight:700;line-height:1.14;letter-spacing:-.01em;text-align:left;cursor:pointer}
+#abrir span{flex:1;text-wrap:balance}
+#abrir i{display:grid;flex:none;place-items:center;width:3rem;height:3rem;border-radius:50%;background:var(--tinta);color:var(--hoja);transition:background-color .2s}
+#abrir:hover i{background:var(--azul)}
+#abrir svg{width:1.375rem;height:1.375rem;transition:transform .25s var(--frenar)}
+#abrir[aria-expanded="true"] svg{transform:rotate(180deg)}
+.celeste :focus-visible{outline-color:var(--tinta)}
+#panel{position:absolute;left:0;right:0;top:calc(100% + .5rem);overflow:hidden;border-radius:var(--radio);background:var(--hoja);color:var(--tinta);box-shadow:0 0 0 1px rgb(0 0 0/.08),0 18px 40px rgb(0 0 0/.25)}
+#buscar{display:block;width:100%;padding:1rem clamp(1.1rem,2.4vw,1.75rem);border:0;border-bottom:3px solid var(--celeste);border-radius:0;background:transparent;color:inherit;font:inherit;font-size:1.0625rem}
+#buscar::placeholder{color:var(--texto);opacity:1}
+#buscar:focus-visible{outline:0;border-bottom-color:var(--tinta)}
+#lista{max-height:min(22rem,50vh);margin:0;padding:.4rem;overflow-y:auto;overscroll-behavior:contain;list-style:none}
+#lista li{padding:.6rem clamp(.7rem,2vw,1.35rem);border-radius:8px;line-height:1.35;cursor:pointer}
+#lista li[aria-selected="true"]{font-weight:700}
+#lista li.activa{background:var(--tinta);color:var(--hoja)}
+#lista small{display:block;color:var(--texto);font-size:.8125rem;font-weight:400}
+#lista li.vacia,#lista li.nada{color:var(--texto)}
+#lista li.activa small,#lista li.activa.vacia{color:rgb(255 255 255/.76)}
+#lista li.nada{cursor:default}
+
+/* Etiqueta de las carreras sin admisión vía PAES */
+.via{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .65rem;margin-top:.4rem;color:var(--texto);font-size:.8125rem;font-weight:500;line-height:1.3}
+.via b{padding:.24rem .5rem .2rem;border-left:3px solid var(--celeste);background:var(--azul);color:#fff;font-size:.6875rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+
+/* Tablas */
+.marco{overflow:hidden;border:1px solid var(--borde);border-radius:var(--radio);background:var(--hoja)}
+.tabla{width:100%;border-collapse:separate;border-spacing:0;color:var(--tinta);font-variant-numeric:tabular-nums}
+.tabla th,.tabla td{padding:.7rem 1rem;text-align:left;vertical-align:baseline}
+.tabla thead th{border-bottom:1px solid var(--borde);color:var(--texto);font-size:.6875rem;font-weight:800;letter-spacing:.08em;line-height:1.35;text-transform:uppercase}
+.tabla tbody th{font-weight:500}
+.tabla tbody tr+tr>*{border-top:1px solid var(--linea)}
+.tabla .num{text-align:right}
+.tabla .suave{color:var(--texto)}
+
+/* Carrera elegida */
+.detalle{padding-top:clamp(2rem,5vw,3rem)}
+.grado{font-size:1.0625rem}
+#via .via{margin-top:.75rem;font-size:.9375rem}
+#via .via b{font-size:.75rem}
+.detalle .marco{margin-top:1.25rem}
+.evolucion tbody th,.evolucion tbody tr:last-child>*{font-weight:800}
+.evolucion tbody tr:last-child>*{background:var(--suave)}
+.evolucion small{display:block;width:0;margin-top:.3rem;white-space:nowrap;color:var(--azul);font-size:.8125rem;font-weight:600;line-height:1.3}
+@media (min-width:46rem){.evolucion th{width:24%}.evolucion th:first-child{width:28%}}
+.nota{margin-top:.75rem;font-size:.9375rem;text-wrap:pretty}
+.graficas{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-top:1.25rem}
+figure{position:relative;min-width:0;margin:0;padding:1.15rem 1.25rem .8rem;border:1px solid var(--borde);border-radius:var(--radio);background:var(--hoja)}
+figcaption{font-size:1.125rem}
+figure svg{display:block;width:100%;height:15rem;margin-top:.6rem;overflow:visible;font-size:.8125rem;font-variant-numeric:tabular-nums}
+figure text{fill:var(--texto)}
+figure text.valor{fill:var(--tinta);font-weight:700}
+.zona{fill:transparent;outline-offset:-2px}
+.barra{transition:opacity .12s}
+.zona:hover+.barra,.zona:focus+.barra{opacity:.72}
+.globo{position:absolute;z-index:2;padding:.45rem .75rem;border-left:4px solid var(--celeste);border-radius:8px;background:var(--tinta);color:var(--hoja);font-size:.875rem;line-height:1.3;white-space:nowrap;pointer-events:none;transform:translate(-50%,-100%)}
+.globo b{display:block}
+
+/* Alza promedio por año */
+.promedios tbody>tr>*{padding-block:.85rem;vertical-align:middle}
+.promedios tbody :is(th,.num){width:1%;font-size:clamp(1.0625rem,2.4vw,1.375rem);font-weight:800;line-height:1.2;white-space:nowrap}
+.pista{display:block;height:1rem;border-radius:0 4px 4px 0;background:var(--suave)}
+.pista i{display:block;height:100%;border-radius:inherit;background:var(--celeste)}
+
+/* Resumen del último año, en franja azul */
+.azul{background:var(--azul);color:rgb(255 255 255/.82)}
+.azul :is(h2,.tabla,.subtitulo){color:#fff}
+.azul .cabeza{border-color:#fff}
+.azul h2::after{color:#fff}
+.azul :focus-visible{outline-color:#fff}
+.general{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem 2rem;align-items:start}
+.general>div{display:grid;gap:1.5rem}
+.azul .marco{border-color:rgb(255 255 255/.4);background:none}
+.azul .tabla thead th,.subtitulo{border-bottom:3px solid var(--celeste);color:#fff;font-size:.8125rem;font-weight:700;letter-spacing:.06em}
+.azul .tabla tbody tr+tr>*{border-color:rgb(255 255 255/.2)}
+.azul .tabla .num{font-weight:700}
+.azul .via{color:rgb(255 255 255/.86)}
+.azul .via b{background:#fff;color:var(--azul)}
+.subtitulo{padding-bottom:.6rem;line-height:1.35;text-transform:uppercase}
+.tramos{display:grid;grid-template-columns:repeat(3,1fr);gap:.65rem;margin:.85rem 0 0}
+.tramos div{display:flex;flex-direction:column;justify-content:space-between;gap:.35rem;padding:.8rem .9rem;border:1px solid rgb(255 255 255/.26);border-radius:var(--radio);background:rgb(255 255 255/.12);color:#fff}
+.tramos dt{font-size:.75rem;font-weight:600;letter-spacing:.05em;line-height:1.3;text-transform:uppercase}
+.tramos dd{margin:0;font-size:.875rem;font-weight:500}
+.tramos b{display:block;font-size:2rem;font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
+
+/* Todas las carreras */
+.todas{min-width:56rem}
+.todas thead th{white-space:nowrap}
+.todas th:first-child{position:sticky;left:0;z-index:1;width:25rem;background:var(--hoja)}
+.todas tbody th{font-weight:600}
+.todas td:last-child{font-weight:700}
+.todas a{text-decoration-color:rgb(0 161 200/.6)}
+.todas .via a{text-decoration-color:var(--celeste)}
+.todas small{display:block;color:var(--texto);font-size:.75rem;font-weight:400;white-space:nowrap}
+.todas tbody tr:hover>*{background:var(--suave)}
+
+/* Pie */
+.pie{padding-block:clamp(2.5rem,6vw,4rem);background:var(--tinta);color:rgb(255 255 255/.68);font-size:.9375rem}
+.pie .marca{margin-bottom:.9rem;color:#fff;font-size:1.75rem}
+
+@media (prefers-reduced-motion:no-preference){
+  .crece .barra{animation:crecer .45s var(--frenar) both;transform-box:fill-box;transform-origin:bottom}
+  .crece .barra.baja{transform-origin:top}
+  @keyframes crecer{from{transform:scaleY(0)}}
+}
+@media (min-width:62rem){
+  /* la tabla larga cabe entera: los años quedan a la vista al bajar */
+  .marco.larga{overflow:clip}
+  .todas thead th{position:sticky;top:calc(var(--menu) + 3px);z-index:2;background:var(--hoja)}
+  .todas thead th:first-child{z-index:3}
+}
+@media (max-width:61.99rem){
+  .marco.larga{overflow-x:auto}
+  .todas th:first-child{box-shadow:inset -1px 0 var(--borde)}
+}
+@media (max-width:46rem){
+  :root{--menu:3rem}
+  .franja .ancho{justify-content:center}
+  #revisado,.menu .marca{display:none}
+  nav{flex:1;justify-content:space-between;gap:.5rem;overflow-x:auto;scrollbar-width:none}
+  .graficas,.general{grid-template-columns:1fr}
+  figure{padding-inline:.9rem}
+  .tabla th,.tabla td{padding:.65rem .75rem}
+  .evolucion th,.evolucion td{padding-inline:.4rem}
+  .evolucion :is(th,td):first-child,.promedios :is(th,td):first-child{padding-left:.9rem}
+  .evolucion :is(th,td):last-child{padding-right:.9rem}
+  .promedios .pista{min-width:4rem}
+  .tramos div{padding:.7rem}
+  .todas{min-width:48rem}
+  .todas th:first-child{width:12.5rem;min-width:12.5rem}
+}
+@media (max-width:27rem){
+  nav span{display:none}
+  .evolucion{font-size:.9375rem}
+  .evolucion thead th{font-size:.625rem;letter-spacing:.02em}
+}
+@media (max-width:23.4rem){
+  nav a{font-size:.6875rem}
+  .evolucion{font-size:.8125rem}
+  .evolucion thead th{letter-spacing:0}
+  .evolucion th,.evolucion td{padding-inline:.25rem}
+  .evolucion :is(th,td):first-child{padding-left:.65rem}
+  .evolucion :is(th,td):last-child{padding-right:.65rem}
+  .tramos dt{font-size:.6875rem;letter-spacing:0}
+  figure svg{font-size:.6875rem}
+}
+</style>
+</head>
+<body>
+<div class="franja"><div class="ancho"><span id="revisado"></span><span>Página no oficial</span></div></div>
+<header class="menu">
+  <div class="ancho">
+    <a class="marca" href="#tu-carrera">Aranceles UC</a>
+    <nav aria-label="Secciones">
+      <a href="#tu-carrera" aria-current="true">Tu carrera</a>
+      <a href="#alza-promedio">Alza promedio</a>
+      <a href="#resumen" id="ir-resumen"></a>
+      <a href="#todas-las-carreras">Todas</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="tu-carrera" aria-labelledby="titulo">
+    <div class="ancho titular">
+      <h1 id="titulo" tabindex="-1">Busca tu carrera</h1>
+      <p class="bajada" id="bajada"></p>
+    </div>
+    <div class="celeste" id="banda">
+      <div class="ancho">
+        <div class="buscador" id="buscador">
+          <button type="button" id="abrir" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="titulo elegida">
+            <span id="elegida">Selecciona tu carrera</span>
+            <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></i>
+          </button>
+          <div id="panel" hidden>
+            <input id="buscar" type="text" role="combobox" aria-expanded="true" aria-controls="lista" aria-autocomplete="list" aria-label="Escribe el nombre de la carrera" placeholder="Escribe el nombre de la carrera" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <ul id="lista" role="listbox" aria-label="Carreras"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ancho detalle" id="detalle" aria-live="polite" hidden>
+      <div class="cabeza"><h2 id="nombre" tabindex="-1"></h2><span id="ficha"></span></div>
+      <p class="grado" id="grado"></p>
+      <div id="via"></div>
+      <div class="marco">
+        <table class="tabla evolucion">
+          <thead><tr><th scope="col">Año</th><th scope="col" class="num">Arancel</th><th scope="col" class="num">Alza</th><th scope="col" class="num">Alza acumulada</th></tr></thead>
+          <tbody id="evolucion"></tbody>
+        </table>
+      </div>
+      <p class="nota" id="nota" hidden></p>
+      <div class="graficas">
+        <figure id="g-arancel"><figcaption>Arancel</figcaption></figure>
+        <figure id="g-alza"><figcaption>Alza</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="ancho seccion" id="alza-promedio" aria-labelledby="t-promedio">
+    <div class="cabeza"><h2 id="t-promedio" tabindex="-1">Alza promedio por año</h2></div>
+    <div class="marco"><table class="tabla promedios" id="promedios"></table></div>
+  </section>
+
+  <section class="azul seccion" id="resumen" aria-labelledby="t-resumen">
+    <div class="ancho">
+      <div class="cabeza"><h2 id="t-resumen" tabindex="-1"></h2></div>
+      <div class="general" id="general"></div>
+    </div>
+  </section>
+
+  <section class="ancho seccion" id="todas-las-carreras" aria-labelledby="t-todas">
+    <div class="cabeza"><h2 id="t-todas" tabindex="-1"></h2></div>
+    <div class="marco larga" tabindex="0" role="region" aria-labelledby="t-todas"><table class="tabla todas" id="todas"></table></div>
+    <div id="notas"></div>
+  </section>
+  <noscript><p class="ancho seccion">Para ver los aranceles, activa JavaScript en tu navegador.</p></noscript>
+</main>
+<footer class="pie"><div class="ancho"><p class="marca">Aranceles UC</p><p id="pie"></p></div></footer>
+
+<script>
+/* Datos. Cada carrera: nombre, grado académico, dirección de su ficha y, por año, [arancel, link].
+   Solo en algunas: "antes", su arancel de 2021; "creada", año en que se creó; "primera", año de su primera generación;
+   "paes", año en que una carrera que ya existía sumó admisión vía PAES;
+   "via", en las que no tienen admisión vía PAES: [por dónde se postula, link]. */
+const DATOS = {"anios": [2022, 2023, 2024, 2025, 2026, 2027], "revisado": "26 de diciembre de 2026", "fuente": "https://admision.uc.cl/carreras/", "previa": "https://web.archive.org/web/20210725055948/http://arancelesybeneficios.uc.cl/aranceles/aranceles-pregrado", "carreras": [
+  {"nombre":"Programa de Pedagogía para Profesionales - Villarrica","grado":"Licenciado(a) en Educación","ficha":"programa-de-pedagogia-para-profesionales","valores":{"2026":[4704000,"https://web.archive.org/web/20260814001350/https://admision.uc.cl/carreras/programa-de-pedagogia-para-profesionales/"],"2027":[3292000,"https://admision.uc.cl/carreras/programa-de-pedagogia-para-profesionales/"]},"creada":2026,"via":["Admisión Especial","https://admision.uc.cl/vias-de-admision/programa-de-pedagogia-para-profesionales/"]},
+  {"nombre":"Bachillerato Inicia en Ciencias Naturales y Matemática - Campus Villarrica","grado":"Bachiller en Ciencias Naturales y Matemática","ficha":"bachillerato-inicia-en-ciencias-naturales-y-matematica-campus-villarrica","valores":{"2025":[null,"https://web.archive.org/web/20250918004154/https://admision.uc.cl/carreras/bachillerato-inicia-en-ciencias-naturales-y-matematica-campus-villarrica/"],"2026":[6740000,"https://web.archive.org/web/20260616222050/https://admision.uc.cl/carreras/bachillerato-inicia-en-ciencias-naturales-y-matematica-campus-villarrica/"],"2027":[7144000,"https://admision.uc.cl/carreras/bachillerato-inicia-en-ciencias-naturales-y-matematica-campus-villarrica/"]},"creada":2025,"primera":2026,"via":["Admisión Equidad","https://admision.uc.cl/vias-de-admision/via-de-admision-bachillerato-inicia-uc/"]},
+  {"nombre":"Bachillerato Inicia en Ciencias Sociales - Campus Villarrica","grado":"Bachiller en Ciencias Sociales","ficha":"bachillerato-inicia-en-ciencias-sociales-campus-villarrica","valores":{"2024":[6035000,"https://web.archive.org/web/20240807225430/https://admision.uc.cl/carreras/bachillerato-inicia-en-ciencias-sociales-campus-villarrica/"],"2025":[6356000,"https://web.archive.org/web/20251007022825/https://admision.uc.cl/carreras/bachillerato-inicia-en-ciencias-sociales-campus-villarrica/"],"2026":[6740000,"https://web.archive.org/web/20260616213049/https://admision.uc.cl/carreras/bachillerato-inicia-en-ciencias-sociales-campus-villarrica/"],"2027":[7144000,"https://admision.uc.cl/carreras/bachillerato-inicia-en-ciencias-sociales-campus-villarrica/"]},"creada":2024,"primera":2025,"via":["Admisión Equidad","https://admision.uc.cl/vias-de-admision/via-de-admision-bachillerato-inicia-uc/"]},
+  {"nombre":"Bachillerato Inicia en Ciencias Sociales","grado":"Bachiller en Ciencias Sociales","ficha":"bachillerato-inicia-en-ciencias-sociales","valores":{"2023":[6035000,"https://web.archive.org/web/20230929134153/https://admision.uc.cl/carreras/bachillerato-inicia-en-ciencias-sociales/"],"2024":[6035000,"https://web.archive.org/web/20240807225426/https://admision.uc.cl/carreras/bachillerato-inicia-en-ciencias-sociales/"],"2025":[6356000,"https://web.archive.org/web/20250811172721/https://admision.uc.cl/carreras/bachillerato-inicia-en-ciencias-sociales/"],"2026":[6740000,"https://web.archive.org/web/20260411023457/https://admision.uc.cl/carreras/bachillerato-inicia-en-ciencias-sociales/"],"2027":[7144000,"https://admision.uc.cl/carreras/bachillerato-inicia-en-ciencias-sociales/"]},"creada":2023,"primera":2024,"via":["Admisión Equidad","https://admision.uc.cl/vias-de-admision/via-de-admision-bachillerato-inicia-uc/"]},
+  {"nombre":"Bachillerato Inicia en Ciencias Naturales y Matemática","grado":"Bachiller en Ciencias Naturales y Matemática","ficha":"bachillerato-en-ciencias-naturales-y-matematica","valores":{"2023":[6035000,"https://web.archive.org/web/20230604013240/https://admision.uc.cl/carreras/bachillerato-en-ciencias-naturales-y-matematica/"],"2024":[6035000,"https://web.archive.org/web/20240807225429/https://admision.uc.cl/carreras/bachillerato-en-ciencias-naturales-y-matematica/"],"2025":[6356000,"https://web.archive.org/web/20250918003520/https://admision.uc.cl/carreras/bachillerato-en-ciencias-naturales-y-matematica/"],"2026":[6740000,"https://web.archive.org/web/20260325221147/https://admision.uc.cl/carreras/bachillerato-en-ciencias-naturales-y-matematica/"],"2027":[7144000,"https://admision.uc.cl/carreras/bachillerato-en-ciencias-naturales-y-matematica/"]},"creada":2023,"primera":2024,"via":["Admisión Equidad","https://admision.uc.cl/vias-de-admision/via-de-admision-bachillerato-inicia-uc/"]},
+  {"nombre":"Licenciatura en Ingeniería en Ciencia de la Computación","grado":"Licenciado(a) en Ingeniería en Ciencia de la Computación","ficha":"licenciatura-en-ingenieria-en-ciencia-de-la-computacion","valores":{"2022":[6996000,"https://web.archive.org/web/20221201143520/https://admision.uc.cl/carreras/licenciatura-en-ingenieria-en-ciencia-de-la-computacion/"],"2023":[7962000,"https://web.archive.org/web/20230928152619/https://admision.uc.cl/carreras/licenciatura-en-ingenieria-en-ciencia-de-la-computacion/"],"2024":[8384000,"https://web.archive.org/web/20240721020056/https://admision.uc.cl/carreras/licenciatura-en-ingenieria-en-ciencia-de-la-computacion/"],"2025":[8828000,"https://web.archive.org/web/20250727044238/https://admision.uc.cl/carreras/licenciatura-en-ingenieria-en-ciencia-de-la-computacion/"],"2026":[9360000,"https://web.archive.org/web/20260325221059/https://admision.uc.cl/carreras/licenciatura-en-ingenieria-en-ciencia-de-la-computacion/"],"2027":[10062000,"https://admision.uc.cl/carreras/licenciatura-en-ingenieria-en-ciencia-de-la-computacion/"]},"creada":2022,"primera":2023},
+  {"nombre":"Pedagogía en Educación Especial","grado":"Bachiller / Licenciado(a) en Educación","ficha":"pedagogia-en-educacion-especial","valores":{"2022":[4758000,"https://web.archive.org/web/20221011184630/https://admision.uc.cl/carreras/pedagogia-en-educacion-especial/"],"2023":[5416000,"https://web.archive.org/web/20230928145121/https://admision.uc.cl/carreras/pedagogia-en-educacion-especial/"],"2024":[5704000,"https://web.archive.org/web/20240912094800/https://admision.uc.cl/carreras/pedagogia-en-educacion-especial/"],"2025":[6006000,"https://web.archive.org/web/20250718151245/https://admision.uc.cl/carreras/pedagogia-en-educacion-especial/"],"2026":[6360000,"https://web.archive.org/web/20260616222745/https://admision.uc.cl/carreras-buscar"],"2027":[6710000,"https://admision.uc.cl/carreras/pedagogia-en-educacion-especial/"]},"creada":2022,"primera":2023},
+  {"nombre":"Ingeniería en Recursos Naturales","grado":"Bachiller / Licenciado(a) en Ciencias de los Recursos Naturales","ficha":"ingenieria-en-recursos-naturales","valores":{"2022":[5980000,"https://web.archive.org/web/20220817223635/https://admision.uc.cl/carreras/ingenieria-en-recursos-naturales/"],"2023":[6806000,"https://web.archive.org/web/20230929134037/https://admision.uc.cl/carreras/ingenieria-en-recursos-naturales/"],"2024":[7168000,"https://web.archive.org/web/20240812231026/https://admision.uc.cl/carreras/ingenieria-en-recursos-naturales/"],"2025":[7548000,"https://web.archive.org/web/20250718164806/https://admision.uc.cl/carreras/ingenieria-en-recursos-naturales/"],"2026":[8000000,"https://web.archive.org/web/20260616222745/https://admision.uc.cl/carreras-buscar"],"2027":[8480000,"https://admision.uc.cl/carreras/ingenieria-en-recursos-naturales/"]},"creada":2022,"primera":2023},
+  {"nombre":"Planificación Urbana","grado":"Bachiller, Licenciado/a en Planificación Urbana","ficha":"planificacion-urbana","valores":{"2022":[6252000,"https://web.archive.org/web/20220816215736/https://admision.uc.cl/carreras/planificacion-urbana/"],"2023":[7116000,"https://web.archive.org/web/20230929144552/https://admision.uc.cl/carreras/planificacion-urbana/"],"2024":[7494000,"https://web.archive.org/web/20240813001038/https://admision.uc.cl/carreras/planificacion-urbana/"],"2025":[7892000,"https://web.archive.org/web/20250811181210/https://admision.uc.cl/carreras/planificacion-urbana/"],"2026":[8360000,"https://web.archive.org/web/20260616222032/https://admision.uc.cl/carreras/planificacion-urbana/"],"2027":[8862000,"https://admision.uc.cl/carreras/planificacion-urbana/"]},"antes":5842000,"paes":2027},
+  {"nombre":"Pedagogía en Educación Media en Física","grado":"Bachiller / Licenciado(a) en Educación","ficha":"pedagogia-media-en-fisica","valores":{"2022":[4758000,"https://web.archive.org/web/20220817225230/https://admision.uc.cl/carreras/pedagogia-media-en-fisica/"],"2023":[5416000,"https://web.archive.org/web/20230604005745/https://admision.uc.cl/carreras/pedagogia-media-en-fisica/"],"2024":[5704000,"https://web.archive.org/web/20240812232415/https://admision.uc.cl/carreras/pedagogia-media-en-fisica/"],"2025":[6006000,"https://web.archive.org/web/20251007025418/https://admision.uc.cl/carreras/pedagogia-media-en-fisica/"],"2026":[6360000,"https://web.archive.org/web/20260717052923/https://admision.uc.cl/carreras/pedagogia-media-en-fisica/"],"2027":[6710000,"https://admision.uc.cl/carreras/pedagogia-media-en-fisica/"]},"antes":4446000},
+  {"nombre":"Pedagogía en Educación Parvularia - Villarrica","grado":"Bachiller / Licenciado(a) en Educación","ficha":"pedagogia-en-educacion-parvularia-villarrica","valores":{"2022":[3010000,"https://web.archive.org/web/20220817215749/https://admision.uc.cl/carreras/pedagogia-en-educacion-parvularia-villarrica/"],"2023":[3426000,"https://web.archive.org/web/20230929125144/https://admision.uc.cl/carreras/pedagogia-en-educacion-parvularia-villarrica/"],"2024":[3608000,"https://web.archive.org/web/20241005023645/https://admision.uc.cl/carreras/pedagogia-en-educacion-parvularia-villarrica/"],"2025":[4140000,"https://web.archive.org/web/20250917230739/https://admision.uc.cl/carreras/pedagogia-en-educacion-parvularia-villarrica/"],"2026":[4380000,"https://web.archive.org/web/20260616210359/https://admision.uc.cl/carreras/pedagogia-en-educacion-parvularia-villarrica/"],"2027":[4600000,"https://admision.uc.cl/carreras/pedagogia-en-educacion-parvularia-villarrica/"]},"antes":2812000},
+  {"nombre":"Pedagogía en Educación Parvularia - Santiago","grado":"Bachiller / Licenciado(a) en Educación","ficha":"pedagogia-en-educacion-parvularia-santiago","valores":{"2022":[4758000,"https://web.archive.org/web/20220808221206/https://admision.uc.cl/carreras/pedagogia-en-educacion-parvularia-santiago/"],"2023":[5416000,"https://web.archive.org/web/20230929131807/https://admision.uc.cl/carreras/pedagogia-en-educacion-parvularia-santiago/"],"2024":[5704000,"https://web.archive.org/web/20240912085551/https://admision.uc.cl/carreras/pedagogia-en-educacion-parvularia-santiago/"],"2025":[6006000,"https://web.archive.org/web/20251007021719/https://admision.uc.cl/carreras/pedagogia-en-educacion-parvularia-santiago/"],"2026":[6360000,"https://web.archive.org/web/20260616222745/https://admision.uc.cl/carreras-buscar"],"2027":[6678000,"https://admision.uc.cl/carreras/pedagogia-en-educacion-parvularia-santiago/"]},"antes":4446000},
+  {"nombre":"Pedagogía en Educación Media en Química","grado":"Bachiller / Licenciado(a) en Educación","ficha":"pedagogia-media-en-quimica","valores":{"2022":[4758000,"https://web.archive.org/web/20220817230335/https://admision.uc.cl/carreras/pedagogia-media-en-quimica/"],"2023":[5416000,"https://web.archive.org/web/20230929141137/https://admision.uc.cl/carreras/pedagogia-media-en-quimica/"],"2024":[5704000,"https://web.archive.org/web/20240912095730/https://admision.uc.cl/carreras/pedagogia-media-en-quimica/"],"2025":[6006000,"https://web.archive.org/web/20250718171242/https://admision.uc.cl/carreras/pedagogia-media-en-quimica/"],"2026":[6360000,"https://web.archive.org/web/20260511154300/https://admision.uc.cl/carreras/pedagogia-media-en-quimica/"],"2027":[6710000,"https://admision.uc.cl/carreras/pedagogia-media-en-quimica/"]},"antes":4446000},
+  {"nombre":"Pedagogía en Educación Media en Matemática","grado":"Bachiller / Licenciado(a) en Educación","ficha":"pedagogia-media-en-matematica","valores":{"2022":[4758000,"https://web.archive.org/web/20220817233124/https://admision.uc.cl/carreras/pedagogia-media-en-matematica/"],"2023":[5416000,"https://web.archive.org/web/20230929144056/https://admision.uc.cl/carreras/pedagogia-media-en-matematica/"],"2024":[5704000,"https://web.archive.org/web/20240813000507/https://admision.uc.cl/carreras/pedagogia-media-en-matematica/"],"2025":[6006000,"https://web.archive.org/web/20250718173244/https://admision.uc.cl/carreras/pedagogia-media-en-matematica/"],"2026":[6360000,"https://web.archive.org/web/20260325221144/https://admision.uc.cl/carreras/pedagogia-media-en-matematica/"],"2027":[6710000,"https://admision.uc.cl/carreras/pedagogia-media-en-matematica/"]},"antes":4446000},
+  {"nombre":"Pedagogía en Educación Media en Ciencias Naturales y Biología","grado":"Bachiller / Licenciado(a) en Educación","ficha":"pedagogia-en-educacion-media-en-ciencias-naturales-y-biologia","valores":{"2022":[4758000,"https://web.archive.org/web/20220817220831/https://admision.uc.cl/carreras/pedagogia-en-educacion-media-en-ciencias-naturales-y-biologia/"],"2023":[5416000,"https://web.archive.org/web/20230604000025/https://admision.uc.cl/carreras/pedagogia-en-educacion-media-en-ciencias-naturales-y-biologia/"],"2024":[5704000,"https://web.archive.org/web/20241203170038/https://admision.uc.cl/carreras/pedagogia-en-educacion-media-en-ciencias-naturales-y-biologia/"],"2025":[6006000,"https://web.archive.org/web/20250811164852/https://admision.uc.cl/carreras/pedagogia-en-educacion-media-en-ciencias-naturales-y-biologia/"],"2026":[6360000,"https://web.archive.org/web/20260717045128/https://admision.uc.cl/carreras/pedagogia-en-educacion-media-en-ciencias-naturales-y-biologia/"],"2027":[6710000,"https://admision.uc.cl/carreras/pedagogia-en-educacion-media-en-ciencias-naturales-y-biologia/"]},"antes":4446000},
+  {"nombre":"Pedagogía General Básica - Campus Villarrica","grado":"Bachiller / Licenciado(a) en Educación","ficha":"pedagogia-general-basica-campus-villarrica","valores":{"2022":[3010000,"https://web.archive.org/web/20220817215415/https://admision.uc.cl/carreras/pedagogia-general-basica-campus-villarrica/"],"2023":[3426000,"https://web.archive.org/web/20230603234715/https://admision.uc.cl/carreras/pedagogia-general-basica-campus-villarrica/"],"2024":[3608000,"https://web.archive.org/web/20240621193535/https://admision.uc.cl/carreras/pedagogia-general-basica-campus-villarrica/"],"2025":[4140000,"https://web.archive.org/web/20250718160253/https://admision.uc.cl/carreras/pedagogia-general-basica-campus-villarrica/"],"2026":[4380000,"https://web.archive.org/web/20260325221206/https://admision.uc.cl/carreras/pedagogia-general-basica-campus-villarrica/"],"2027":[4620000,"https://admision.uc.cl/carreras/pedagogia-general-basica-campus-villarrica/"]},"antes":2812000},
+  {"nombre":"Pedagogía en Educación General Básica - Santiago","grado":"Bachiller / Licenciado(a) en Educación","ficha":"pedagogia-general-basica-santiago","valores":{"2022":[4758000,"https://web.archive.org/web/20220817221828/https://admision.uc.cl/carreras/pedagogia-general-basica-santiago/"],"2023":[5416000,"https://web.archive.org/web/20230929131341/https://admision.uc.cl/carreras/pedagogia-general-basica-santiago/"],"2024":[5704000,"https://web.archive.org/web/20240912085012/https://admision.uc.cl/carreras/pedagogia-general-basica-santiago/"],"2025":[6006000,"https://web.archive.org/web/20250718162602/https://admision.uc.cl/carreras/pedagogia-general-basica-santiago/"],"2026":[6360000,"https://web.archive.org/web/20260616211804/https://admision.uc.cl/carreras/pedagogia-general-basica-santiago/"],"2027":[6710000,"https://admision.uc.cl/carreras/pedagogia-general-basica-santiago/"]},"antes":4446000},
+  {"nombre":"Pedagogía en Religión Católica","grado":"Bachiller / Licenciado(a) en Educación","ficha":"pedagogia-en-religion-catolica","valores":{"2022":[2764000,"https://web.archive.org/web/20220808213947/https://admision.uc.cl/carreras/pedagogia-en-religion-catolica/"],"2023":[3146000,"https://web.archive.org/web/20230928131855/https://admision.uc.cl/carreras/pedagogia-en-religion-catolica/"],"2024":[3314000,"https://web.archive.org/web/20240912081936/https://admision.uc.cl/carreras/pedagogia-en-religion-catolica/"],"2025":[3902000,"https://web.archive.org/web/20250917230207/https://admision.uc.cl/carreras/pedagogia-en-religion-catolica/"],"2026":[4140000,"https://web.archive.org/web/20260616210046/https://admision.uc.cl/carreras/pedagogia-en-religion-catolica/"],"2027":[4348000,"https://admision.uc.cl/carreras/pedagogia-en-religion-catolica/"]},"antes":2582000,"via":["No ofrece vacantes desde 2024",null]},
+  {"nombre":"Trabajo Social","grado":"Bachiller / Licenciado(a) en Trabajo Social","ficha":"trabajo-social","valores":{"2022":[4758000,"https://web.archive.org/web/20220817231228/https://admision.uc.cl/carreras/trabajo-social/"],"2023":[5416000,"https://web.archive.org/web/20230929142252/https://admision.uc.cl/carreras/trabajo-social/"],"2024":[5704000,"https://web.archive.org/web/20240912100449/https://admision.uc.cl/carreras/trabajo-social/"],"2025":[6006000,"https://web.archive.org/web/20250811175427/https://admision.uc.cl/carreras/trabajo-social/"],"2026":[6420000,"https://web.archive.org/web/20260616220347/https://admision.uc.cl/carreras/trabajo-social/",1],"2027":[6742000,"https://admision.uc.cl/carreras/trabajo-social/"]},"antes":4446000,"nota":"La ficha de 2026 decía $6.240.000 y después la UC la cambió a $6.420.000."},
+  {"nombre":"Terapia Ocupacional","grado":"Bachiller / Licenciado(a) en Ciencia de la Ocupación","ficha":"terapia-ocupacional","valores":{"2022":[5512000,"https://web.archive.org/web/20220817223330/https://admision.uc.cl/carreras/terapia-ocupacional/"],"2023":[6274000,"https://web.archive.org/web/20230910201704/https://admision.uc.cl/carreras/terapia-ocupacional/"],"2024":[6608000,"https://web.archive.org/web/20240912092051/https://admision.uc.cl/carreras/terapia-ocupacional/"],"2025":[6958000,"https://web.archive.org/web/20250811172044/https://admision.uc.cl/carreras/terapia-ocupacional/"],"2026":[7380000,"https://web.archive.org/web/20260629164215/https://admision.uc.cl/carreras/terapia-ocupacional/"],"2027":[7750000,"https://admision.uc.cl/carreras/terapia-ocupacional/"]},"antes":5150000},
+  {"nombre":"Teología","grado":"Licenciado(a) en Teología","ficha":"teologia","valores":{"2022":[3826000,"https://web.archive.org/web/20220808233547/https://admision.uc.cl/carreras/teologia/"],"2023":[4354000,"https://web.archive.org/web/20230928154005/https://admision.uc.cl/carreras/teologia/"],"2024":[4586000,"https://web.archive.org/web/20240813001446/https://admision.uc.cl/carreras/teologia/"],"2025":[4830000,"https://web.archive.org/web/20250718174103/https://admision.uc.cl/carreras/teologia/"],"2026":[5120000,"https://web.archive.org/web/20260616222745/https://admision.uc.cl/carreras-buscar"],"2027":[5402000,"https://admision.uc.cl/carreras/teologia/"]},"antes":3574000},
+  {"nombre":"Sociología","grado":"Bachiller / Licenciado(a) en Sociología","ficha":"sociologia","valores":{"2022":[5560000,"https://web.archive.org/web/20220817232112/https://admision.uc.cl/carreras/sociologia/"],"2023":[6328000,"https://web.archive.org/web/20230604012508/https://admision.uc.cl/carreras/sociologia/"],"2024":[6664000,"https://web.archive.org/web/20240912101317/https://admision.uc.cl/carreras/sociologia/"],"2025":[7018000,"https://web.archive.org/web/20251007031806/https://admision.uc.cl/carreras/sociologia/"],"2026":[7500000,"https://web.archive.org/web/20260616222745/https://admision.uc.cl/carreras-buscar"],"2027":[7950000,"https://admision.uc.cl/carreras/sociologia/"]},"antes":5196000},
+  {"nombre":"Química y Farmacia","grado":"Bachiller / Licenciado(a) en Química y Farmacia","ficha":"quimica-y-farmacia","valores":{"2022":[4758000,"https://web.archive.org/web/20220817220249/https://admision.uc.cl/carreras/quimica-y-farmacia/"],"2023":[5416000,"https://web.archive.org/web/20230929125507/https://admision.uc.cl/carreras/quimica-y-farmacia/"],"2024":[5704000,"https://web.archive.org/web/20240812223243/https://admision.uc.cl/carreras/quimica-y-farmacia/"],"2025":[6006000,"https://web.archive.org/web/20250731072623/https://admision.uc.cl/carreras/quimica-y-farmacia/"],"2026":[6360000,"https://web.archive.org/web/20260717044438/https://admision.uc.cl/carreras/quimica-y-farmacia/"],"2027":[6774000,"https://admision.uc.cl/carreras/quimica-y-farmacia/"]},"antes":4446000},
+  {"nombre":"Química","grado":"Bachiller / Licenciado(a) en Química","ficha":"quimica","valores":{"2022":[4758000,"https://web.archive.org/web/20220817231619/https://admision.uc.cl/carreras/quimica/"],"2023":[5416000,"https://web.archive.org/web/20230929142735/https://admision.uc.cl/carreras/quimica/"],"2024":[5704000,"https://web.archive.org/web/20240912100904/https://admision.uc.cl/carreras/quimica/"],"2025":[6186000,"https://web.archive.org/web/20251007031428/https://admision.uc.cl/carreras/quimica/"],"2026":[6560000,"https://web.archive.org/web/20260511165652/https://admision.uc.cl/carreras/quimica/"],"2027":[6888000,"https://admision.uc.cl/carreras/quimica/"]},"antes":4446000},
+  {"nombre":"Publicidad","grado":"Bachiller / Licenciado(a) en Comunicación Social","ficha":"publicidad","valores":{"2022":[5980000,"https://web.archive.org/web/20220808231802/https://admision.uc.cl/carreras/publicidad/"],"2023":[6806000,"https://web.archive.org/web/20230604012427/https://admision.uc.cl/carreras/publicidad/"],"2024":[7168000,"https://web.archive.org/web/20241005040725/https://admision.uc.cl/carreras/publicidad/"],"2025":[7548000,"https://web.archive.org/web/20250811180047/https://admision.uc.cl/carreras/publicidad/"],"2026":[8160000,"https://web.archive.org/web/20260616221028/https://admision.uc.cl/carreras/publicidad/"],"2027":[8608000,"https://admision.uc.cl/carreras/publicidad/"]},"antes":5588000},
+  {"nombre":"Psicología","grado":"Bachiller / Licenciado(a) en Psicología","ficha":"psicologia","valores":{"2022":[6142000,"https://web.archive.org/web/20220817234141/https://admision.uc.cl/carreras/psicologia/"],"2023":[6990000,"https://web.archive.org/web/20230929145130/https://admision.uc.cl/carreras/psicologia/"],"2024":[7362000,"https://web.archive.org/web/20240813001727/https://admision.uc.cl/carreras/psicologia/"],"2025":[7752000,"https://web.archive.org/web/20250811181833/https://admision.uc.cl/carreras/psicologia/"],"2026":[8380000,"https://web.archive.org/web/20260419115908/https://admision.uc.cl/carreras/psicologia/"],"2027":[8882000,"https://admision.uc.cl/carreras/psicologia/"]},"antes":5740000},
+  {"nombre":"Periodismo","grado":"Bachiller / Licenciado(a) en Comunicación Social","ficha":"periodismo","valores":{"2022":[5980000,"https://web.archive.org/web/20220817233730/https://admision.uc.cl/carreras/periodismo/"],"2023":[6806000,"https://web.archive.org/web/20230928153224/https://admision.uc.cl/carreras/periodismo/"],"2024":[7168000,"https://web.archive.org/web/20241005041835/https://admision.uc.cl/carreras/periodismo/"],"2025":[7548000,"https://web.archive.org/web/20250918003948/https://admision.uc.cl/carreras/periodismo/"],"2026":[8160000,"https://web.archive.org/web/20260616222745/https://admision.uc.cl/carreras-buscar"],"2027":[8608000,"https://admision.uc.cl/carreras/periodismo/"]},"antes":5588000},
+  {"nombre":"Pedagogía en Inglés para Educación Básica y Media","grado":"Bachiller / Licenciado(a) en Educación","ficha":"pedagogia-en-ingles-para-educacion-basica-y-media","valores":{"2022":[4758000,"https://web.archive.org/web/20220817231759/https://admision.uc.cl/carreras/pedagogia-en-ingles-para-educacion-basica-y-media/"],"2023":[5416000,"https://web.archive.org/web/20230929143130/https://admision.uc.cl/carreras/pedagogia-en-ingles-para-educacion-basica-y-media/"],"2024":[5704000,"https://web.archive.org/web/20240721015323/https://admision.uc.cl/carreras/pedagogia-en-ingles-para-educacion-basica-y-media/"],"2025":[6006000,"https://web.archive.org/web/20250918002811/https://admision.uc.cl/carreras/pedagogia-en-ingles-para-educacion-basica-y-media/"],"2026":[6360000,"https://web.archive.org/web/20260616220830/https://admision.uc.cl/carreras/pedagogia-en-ingles-para-educacion-basica-y-media/"],"2027":[6678000,"https://admision.uc.cl/carreras/pedagogia-en-ingles-para-educacion-basica-y-media/"]},"antes":4446000},
+  {"nombre":"Pedagogía en Educación Media","grado":"Bachiller / Licenciado(a) en Educación","ficha":"pedagogia-en-educacion-media","valores":{"2022":[4758000,"https://web.archive.org/web/20220817215459/https://admision.uc.cl/carreras/pedagogia-en-educacion-media/"],"2024":[5704000,"https://web.archive.org/web/20240912082502/https://admision.uc.cl/carreras/pedagogia-en-educacion-media/"],"2025":[6006000,"https://web.archive.org/web/20250718160356/https://admision.uc.cl/carreras/pedagogia-en-educacion-media/"],"2026":[6360000,"https://web.archive.org/web/20260717044145/https://admision.uc.cl/carreras/pedagogia-en-educacion-media/"],"2027":[6710000,"https://admision.uc.cl/carreras/pedagogia-en-educacion-media/"]},"via":["Admisión Especial","https://admision.uc.cl/vias-de-admision/programa-de-formacion-pedagogica/"]},
+  {"nombre":"Pedagogía en Educación Física y Salud para Educación Básica y Media","grado":"Bachiller / Licenciado(a) en Educación","ficha":"pedagogia-en-educacion-fisica-y-salud-para-educacion-basica-y-media","valores":{"2022":[4758000,"https://web.archive.org/web/20220817220415/https://admision.uc.cl/carreras/pedagogia-en-educacion-fisica-y-salud/"],"2023":[5416000,"https://web.archive.org/web/20230910201659/https://admision.uc.cl/carreras/pedagogia-en-educacion-fisica-y-salud-para-educacion-basica-y-media/"],"2024":[5704000,"https://web.archive.org/web/20240912100409/https://admision.uc.cl/carreras/pedagogia-en-educacion-fisica-y-salud-para-educacion-basica-y-media/"],"2025":[6006000,"https://web.archive.org/web/20250811175355/https://admision.uc.cl/carreras/pedagogia-en-educacion-fisica-y-salud-para-educacion-basica-y-media/"],"2026":[6360000,"https://web.archive.org/web/20260517112937/https://admision.uc.cl/carreras/pedagogia-en-educacion-fisica-y-salud-para-educacion-basica-y-media/"],"2027":[6678000,"https://admision.uc.cl/carreras/pedagogia-en-educacion-fisica-y-salud-para-educacion-basica-y-media/"]},"antes":4446000},
+  {"nombre":"Odontología","grado":"Bachiller / Licenciado/a en Odontología","ficha":"odontologia","valores":{"2022":[7868000,"https://web.archive.org/web/20220817231127/https://admision.uc.cl/carreras/odontologia/"],"2023":[8954000,"https://web.archive.org/web/20230530235431/https://admision.uc.cl/carreras/odontologia/"],"2024":[9430000,"https://web.archive.org/web/20241005035910/https://admision.uc.cl/carreras/odontologia/"],"2025":[9930000,"https://web.archive.org/web/20250718171822/https://admision.uc.cl/carreras/odontologia/"],"2026":[10720000,"https://web.archive.org/web/20260629164158/https://admision.uc.cl/carreras/odontologia/"],"2027":[11364000,"https://admision.uc.cl/carreras/odontologia/"]},"antes":7352000},
+  {"nombre":"Nutrición y Dietética","grado":"Bachiller / Licenciado(a) en Nutrición y Dietética","ficha":"nutricion-y-dietetica","valores":{"2022":[4732000,"https://web.archive.org/web/20220817214745/https://admision.uc.cl/carreras/nutricion-y-dietetica/"],"2023":[5386000,"https://web.archive.org/web/20230929124232/https://admision.uc.cl/carreras/nutricion-y-dietetica/"],"2024":[5672000,"https://web.archive.org/web/20240721000835/https://admision.uc.cl/carreras/nutricion-y-dietetica/"],"2025":[5972000,"https://web.archive.org/web/20250718155804/https://admision.uc.cl/carreras/nutricion-y-dietetica/"],"2026":[6340000,"https://web.archive.org/web/20260517112044/https://admision.uc.cl/carreras/nutricion-y-dietetica/"],"2027":[6658000,"https://admision.uc.cl/carreras/nutricion-y-dietetica/"]},"antes":4422000},
+  {"nombre":"Música","grado":"Bachiller / Licenciado(a) en Música","ficha":"musica","valores":{"2022":[4746000,"https://web.archive.org/web/20220808221404/https://admision.uc.cl/carreras/musica/"],"2023":[5402000,"https://web.archive.org/web/20230531023300/https://admision.uc.cl/carreras/musica/"],"2024":[5690000,"https://web.archive.org/web/20240912085957/https://admision.uc.cl/carreras/musica/"],"2025":[5992000,"https://web.archive.org/web/20250718163111/https://admision.uc.cl/carreras/musica/"],"2026":[6360000,"https://web.archive.org/web/20260616212341/https://admision.uc.cl/carreras/musica/"],"2027":[6678000,"https://admision.uc.cl/carreras/musica/"]},"antes":4434000},
+  {"nombre":"Medicina Veterinaria","grado":"Bachiller / Licenciado(a) en Ciencias Veterinarias","ficha":"medicina-veterinaria","valores":{"2022":[5980000,"https://web.archive.org/web/20220817230647/https://admision.uc.cl/carreras/medicina-veterinaria/"],"2023":[6806000,"https://web.archive.org/web/20230604011316/https://admision.uc.cl/carreras/medicina-veterinaria/"],"2024":[7168000,"https://web.archive.org/web/20240721014140/https://admision.uc.cl/carreras/medicina-veterinaria/"],"2025":[7548000,"https://web.archive.org/web/20250806204158/https://admision.uc.cl/carreras/medicina-veterinaria/"],"2026":[8080000,"https://web.archive.org/web/20260616220121/https://admision.uc.cl/carreras/medicina-veterinaria/"],"2027":[8564000,"https://admision.uc.cl/carreras/medicina-veterinaria/"]},"antes":5588000},
+  {"nombre":"Medicina","grado":"Bachiller / Licenciado(a) en Medicina","ficha":"medicina","valores":{"2022":[7868000,"https://web.archive.org/web/20220817223930/https://admision.uc.cl/carreras/medicina/"],"2023":[8954000,"https://web.archive.org/web/20230824015859/https://admision.uc.cl/carreras/medicina/"],"2024":[9430000,"https://web.archive.org/web/20240812231252/https://admision.uc.cl/carreras/medicina/"],"2025":[9930000,"https://web.archive.org/web/20250811172912/https://admision.uc.cl/carreras/medicina/"],"2026":[10720000,"https://web.archive.org/web/20260717052022/https://admision.uc.cl/carreras/medicina/"],"2027":[11524000,"https://admision.uc.cl/carreras/medicina/"]},"antes":7352000},
+  {"nombre":"Matemática","grado":"Bachiller / Licenciado(a) en Matemática","ficha":"matematica","valores":{"2022":[4188000,"https://web.archive.org/web/20220817224003/https://admision.uc.cl/carreras/matematica/"],"2023":[4766000,"https://web.archive.org/web/20230531002135/https://admision.uc.cl/carreras/matematica/"],"2024":[5020000,"https://web.archive.org/web/20240926130618/https://admision.uc.cl/carreras/matematica/"],"2025":[5786000,"https://web.archive.org/web/20250616125230/https://admision.uc.cl/carreras/matematica/"],"2026":[6140000,"https://web.archive.org/web/20260520165535/https://admision.uc.cl/carreras/matematica/"],"2027":[6540000,"https://admision.uc.cl/carreras/matematica/"]},"antes":3914000},
+  {"nombre":"Licenciatura en Ingeniería en Ciencia de Datos","grado":"Bachiller / Licenciado(a) en Ingeniería en Ciencia de Datos","ficha":"licenciatura-en-ingenieria-en-ciencia-de-datos","valores":{"2022":[6594000,"https://web.archive.org/web/20220808230146/https://admision.uc.cl/carreras/licenciatura-en-ingenieria-en-ciencia-de-datos/"],"2023":[7504000,"https://web.archive.org/web/20230929141011/https://admision.uc.cl/carreras/licenciatura-en-ingenieria-en-ciencia-de-datos/"],"2024":[7902000,"https://web.archive.org/web/20240911012208/https://admision.uc.cl/carreras/licenciatura-en-ingenieria-en-ciencia-de-datos/"],"2025":[8320000,"https://web.archive.org/web/20250811174821/https://admision.uc.cl/carreras/licenciatura-en-ingenieria-en-ciencia-de-datos/"],"2026":[8820000,"https://web.archive.org/web/20260616215816/https://admision.uc.cl/carreras/licenciatura-en-ingenieria-en-ciencia-de-datos/"],"2027":[9482000,"https://admision.uc.cl/carreras/licenciatura-en-ingenieria-en-ciencia-de-datos/"]},"antes":6162000},
+  {"nombre":"Letras Inglesas","grado":"Bachiller / Licenciado(a) en Letras, mención Lingüística o Literatura","ficha":"letras-inglesas","valores":{"2022":[4188000,"https://web.archive.org/web/20220808214928/https://admision.uc.cl/carreras/letras-inglesas/"],"2023":[4766000,"https://web.archive.org/web/20230603235036/https://admision.uc.cl/carreras/letras-inglesas/"],"2024":[5020000,"https://web.archive.org/web/20240812223122/https://admision.uc.cl/carreras/letras-inglesas/"],"2025":[5286000,"https://web.archive.org/web/20250917231240/https://admision.uc.cl/carreras/letras-inglesas/"],"2026":[5600000,"https://web.archive.org/web/20260717044403/https://admision.uc.cl/carreras/letras-inglesas/"],"2027":[5880000,"https://admision.uc.cl/carreras/letras-inglesas/"]},"antes":3914000},
+  {"nombre":"Letras Hispánicas","grado":"Bachiller / Licenciado(a) en Letras, mención Lingüística o Literatura","ficha":"letras-hispanicas","valores":{"2022":[4188000,"https://web.archive.org/web/20220817215148/https://admision.uc.cl/carreras/letras-hispanicas/"],"2023":[4766000,"https://web.archive.org/web/20230603234339/https://admision.uc.cl/carreras/letras-hispanicas/"],"2024":[5020000,"https://web.archive.org/web/20240912082128/https://admision.uc.cl/carreras/letras-hispanicas/"],"2025":[5286000,"https://web.archive.org/web/20250811163430/https://admision.uc.cl/carreras/letras-hispanicas/"],"2026":[5600000,"https://web.archive.org/web/20260717043837/https://admision.uc.cl/carreras/letras-hispanicas/"],"2027":[5880000,"https://admision.uc.cl/carreras/letras-hispanicas/"]},"antes":3914000},
+  {"nombre":"Kinesiología","grado":"Bachiller / Licenciado(a) en Kinesiología","ficha":"kinesiologia","valores":{"2022":[5410000,"https://web.archive.org/web/20220808224229/https://admision.uc.cl/carreras/kinesiologia/"],"2023":[6158000,"https://web.archive.org/web/20230929134839/https://admision.uc.cl/carreras/kinesiologia/"],"2024":[6486000,"https://web.archive.org/web/20240912093600/https://admision.uc.cl/carreras/kinesiologia/"],"2025":[6830000,"https://web.archive.org/web/20250811173237/https://admision.uc.cl/carreras/kinesiologia/"],"2026":[7380000,"https://web.archive.org/web/20260616214349/https://admision.uc.cl/carreras/kinesiologia/"],"2027":[7822000,"https://admision.uc.cl/carreras/kinesiologia/"]},"antes":5056000},
+  {"nombre":"Interpretación Musical","grado":"Bachiller / Licenciado(a) en Interpretación Musical","ficha":"interpretacion-musical","valores":{"2022":[4746000,"https://web.archive.org/web/20220808231609/https://admision.uc.cl/carreras/interpretacion-musical/"],"2023":[5402000,"https://web.archive.org/web/20230929143053/https://admision.uc.cl/carreras/interpretacion-musical/"],"2024":[5690000,"https://web.archive.org/web/20240520130541/https://admision.uc.cl/carreras/interpretacion-musical/"],"2025":[5992000,"https://web.archive.org/web/20250918002740/https://admision.uc.cl/carreras/interpretacion-musical/"],"2026":[6360000,"https://web.archive.org/web/20260616220806/https://admision.uc.cl/carreras/interpretacion-musical/"],"2027":[6678000,"https://admision.uc.cl/carreras/interpretacion-musical/"]},"antes":4434000},
+  {"nombre":"Ingeniería Forestal","grado":"Bachiller / Licenciado(a) en Ciencias de la Agricultura y los Recursos Naturales","ficha":"ingenieria-forestal","valores":{"2022":[5980000,"https://web.archive.org/web/20220817234247/https://admision.uc.cl/carreras/ingenieria-forestal/"],"2023":[6806000,"https://web.archive.org/web/20230929145328/https://admision.uc.cl/carreras/ingenieria-forestal/"],"2024":[7168000,"https://web.archive.org/web/20241008180244/https://admision.uc.cl/carreras/ingenieria-forestal/"],"2025":[7548000,"https://web.archive.org/web/20250811182041/https://admision.uc.cl/carreras/ingenieria-forestal/"],"2026":[8000000,"https://web.archive.org/web/20260720010604/https://admision.uc.cl/carreras/ingenieria-forestal/"],"2027":[8480000,"https://admision.uc.cl/carreras/ingenieria-forestal/"]},"antes":5588000},
+  {"nombre":"Ingeniería Comercial","grado":"Bachiller / Licenciado(a) en Ciencias Económicas y de la Administración","ficha":"ingenieria-comercial","valores":{"2022":[6996000,"https://web.archive.org/web/20220817234035/https://admision.uc.cl/carreras/ingenieria-comercial/"],"2023":[7962000,"https://web.archive.org/web/20230928153925/https://admision.uc.cl/carreras/ingenieria-comercial/"],"2024":[8384000,"https://web.archive.org/web/20241203183437/https://admision.uc.cl/carreras/ingenieria-comercial/"],"2025":[8828000,"https://web.archive.org/web/20250718174034/https://admision.uc.cl/carreras/ingenieria-comercial/"],"2026":[9540000,"https://web.archive.org/web/20260814011009/https://admision.uc.cl/carreras/ingenieria-comercial/"],"2027":[10256000,"https://admision.uc.cl/carreras/ingenieria-comercial/"]},"antes":6538000},
+  {"nombre":"Ingeniería","grado":"Bachiller / Licenciado(a) en Ciencias de la Ingeniería","ficha":"ingenieria","valores":{"2022":[7526000,"https://web.archive.org/web/20220808214512/https://admision.uc.cl/carreras/ingenieria/"],"2023":[8566000,"https://web.archive.org/web/20230929124917/https://admision.uc.cl/carreras/ingenieria/"],"2024":[9020000,"https://web.archive.org/web/20240912082311/https://admision.uc.cl/carreras/ingenieria/"],"2025":[9498000,"https://web.archive.org/web/20250811163700/https://admision.uc.cl/carreras/ingenieria/"],"2026":[10260000,"https://web.archive.org/web/20260717044107/https://admision.uc.cl/carreras/ingenieria/"],"2027":[11030000,"https://admision.uc.cl/carreras/ingenieria/"]},"antes":7032000},
+  {"nombre":"Historia","grado":"Bachiller / Licenciado(a) en Historia","ficha":"historia","valores":{"2022":[4188000,"https://web.archive.org/web/20220817223247/https://admision.uc.cl/carreras/historia/"],"2023":[4766000,"https://web.archive.org/web/20230604003448/https://admision.uc.cl/carreras/historia/"],"2024":[5020000,"https://web.archive.org/web/20241005031458/https://admision.uc.cl/carreras/historia/"],"2025":[5286000,"https://web.archive.org/web/20250718164346/https://admision.uc.cl/carreras/historia/"],"2026":[5600000,"https://web.archive.org/web/20260717051513/https://admision.uc.cl/carreras/historia/"],"2027":[5908000,"https://admision.uc.cl/carreras/historia/"]},"antes":3914000},
+  {"nombre":"Geografía","grado":"Bachiller / Licenciado(a) en Geografía","ficha":"geografia","valores":{"2022":[4188000,"https://web.archive.org/web/20220808221130/https://admision.uc.cl/carreras/geografia/"],"2023":[4766000,"https://web.archive.org/web/20230928135937/https://admision.uc.cl/carreras/geografia/"],"2024":[5020000,"https://web.archive.org/web/20240912085423/https://admision.uc.cl/carreras/geografia/"],"2025":[5286000,"https://web.archive.org/web/20250811170250/https://admision.uc.cl/carreras/geografia/"],"2026":[5600000,"https://web.archive.org/web/20260325221206/https://admision.uc.cl/carreras/geografia/"],"2027":[5908000,"https://admision.uc.cl/carreras/geografia/"]},"antes":3914000},
+  {"nombre":"Fonoaudiología","grado":"Bachiller / Licenciado(a) en Fonoaudiología","ficha":"fonoaudiologia","valores":{"2022":[4948000,"https://web.archive.org/web/20220808213712/https://admision.uc.cl/carreras/fonoaudiologia/"],"2023":[5632000,"https://web.archive.org/web/20230910201652/https://admision.uc.cl/carreras/fonoaudiologia/"],"2024":[5932000,"https://web.archive.org/web/20240912080351/https://admision.uc.cl/carreras/fonoaudiologia/"],"2025":[6246000,"https://web.archive.org/web/20250718155100/https://admision.uc.cl/carreras/fonoaudiologia/"],"2026":[6680000,"https://web.archive.org/web/20260616205555/https://admision.uc.cl/carreras/fonoaudiologia/"],"2027":[7014000,"https://admision.uc.cl/carreras/fonoaudiologia/"]},"antes":4624000},
+  {"nombre":"Física","grado":"Bachiller / Licenciado(a) en Física","ficha":"fisica","valores":{"2022":[4188000,"https://web.archive.org/web/20220817213610/https://admision.uc.cl/carreras/fisica/"],"2023":[4766000,"https://web.archive.org/web/20230929123045/https://admision.uc.cl/carreras/fisica/"],"2024":[5020000,"https://web.archive.org/web/20240912075653/https://admision.uc.cl/carreras/fisica/"],"2025":[5638000,"https://web.archive.org/web/20250917225146/https://admision.uc.cl/carreras/fisica/"],"2026":[5980000,"https://web.archive.org/web/20260419110355/https://admision.uc.cl/carreras/fisica/"],"2027":[6338000,"https://admision.uc.cl/carreras/fisica/"]},"antes":3914000},
+  {"nombre":"Filosofía","grado":"Bachiller en Filosofía / Licenciado(a) en Filosofía","ficha":"filosofia","valores":{"2022":[4758000,"https://web.archive.org/web/20220808224957/https://admision.uc.cl/carreras/filosofia/"],"2023":[5416000,"https://web.archive.org/web/20230929135733/https://admision.uc.cl/carreras/filosofia/"],"2024":[5704000,"https://web.archive.org/web/20240812232329/https://admision.uc.cl/carreras/filosofia/"],"2025":[6006000,"https://web.archive.org/web/20250718170131/https://admision.uc.cl/carreras/filosofia/"],"2026":[6360000,"https://web.archive.org/web/20260616214935/https://admision.uc.cl/carreras/filosofia/"],"2027":[6710000,"https://admision.uc.cl/carreras/filosofia/"]},"antes":4446000},
+  {"nombre":"Estética","grado":"Bachiller / Licenciado(a) en Estética","ficha":"estetica","valores":{"2022":[4188000,"https://web.archive.org/web/20220817220619/https://admision.uc.cl/carreras/estetica/"],"2023":[4766000,"https://web.archive.org/web/20231130101118/https://admision.uc.cl/carreras/estetica/"],"2024":[5020000,"https://web.archive.org/web/20240812223648/https://admision.uc.cl/carreras/estetica/"],"2025":[5286000,"https://web.archive.org/web/20250917231658/https://admision.uc.cl/carreras/estetica/"],"2026":[5600000,"https://web.archive.org/web/20260717044931/https://admision.uc.cl/carreras/estetica/"],"2027":[5908000,"https://admision.uc.cl/carreras/estetica/"]},"antes":3914000,"via":["Admisión Especial","https://admision.uc.cl/vias-de-admision/admision-especial-y-complementaria/"]},
+  {"nombre":"Estadística","grado":"Bachiller / Licenciado(a) en Estadística","ficha":"estadistica","valores":{"2022":[4188000,"https://web.archive.org/web/20220817215625/https://admision.uc.cl/carreras/estadistica/"],"2023":[4766000,"https://web.archive.org/web/20230929125054/https://admision.uc.cl/carreras/estadistica/"],"2024":[5020000,"https://web.archive.org/web/20240812222804/https://admision.uc.cl/carreras/estadistica/"],"2025":[5786000,"https://web.archive.org/web/20251007015023/https://admision.uc.cl/carreras/estadistica/"],"2026":[6140000,"https://web.archive.org/web/20260519122934/https://admision.uc.cl/carreras/estadistica/"],"2027":[6540000,"https://admision.uc.cl/carreras/estadistica/"]},"antes":3914000},
+  {"nombre":"Enfermería","grado":"Bachiller / Licenciado(a) en Enfermería","ficha":"enfermeria","valores":{"2022":[4948000,"https://web.archive.org/web/20220817225006/https://admision.uc.cl/carreras/enfermeria/"],"2023":[5632000,"https://web.archive.org/web/20230910201653/https://admision.uc.cl/carreras/enfermeria/"],"2024":[5932000,"https://web.archive.org/web/20240721012253/https://admision.uc.cl/carreras/enfermeria/"],"2025":[6246000,"https://web.archive.org/web/20250811173724/https://admision.uc.cl/carreras/enfermeria/"],"2026":[6740000,"https://web.archive.org/web/20260616222745/https://admision.uc.cl/carreras-buscar"],"2027":[7178000,"https://admision.uc.cl/carreras/enfermeria/"]},"antes":4624000},
+  {"nombre":"Diseño","grado":"Bachiller / Licenciado(a) en Diseño","ficha":"diseno","valores":{"2022":[5980000,"https://web.archive.org/web/20220817222915/https://admision.uc.cl/carreras/diseno/"],"2023":[6806000,"https://web.archive.org/web/20230604002700/https://admision.uc.cl/carreras/diseno/"],"2024":[7168000,"https://web.archive.org/web/20240812230020/https://admision.uc.cl/carreras/diseno/"],"2025":[7548000,"https://web.archive.org/web/20250917234141/https://admision.uc.cl/carreras/diseno/"],"2026":[8080000,"https://web.archive.org/web/20260717051016/https://admision.uc.cl/carreras/diseno/"],"2027":[8564000,"https://admision.uc.cl/carreras/diseno/"]},"antes":5588000},
+  {"nombre":"Dirección Audiovisual","grado":"Bachiller / Licenciado(a) en Comunicación Social","ficha":"direccion-audiovisual","valores":{"2022":[5980000,"https://web.archive.org/web/20220808222701/https://admision.uc.cl/carreras/direccion-audiovisual/"],"2023":[6806000,"https://web.archive.org/web/20230604003246/https://admision.uc.cl/carreras/direccion-audiovisual/"],"2024":[7168000,"https://web.archive.org/web/20240912091517/https://admision.uc.cl/carreras/direccion-audiovisual/"],"2025":[7548000,"https://web.archive.org/web/20251007023040/https://admision.uc.cl/carreras/direccion-audiovisual/"],"2026":[8160000,"https://web.archive.org/web/20260616213436/https://admision.uc.cl/carreras/direccion-audiovisual/"],"2027":[8608000,"https://admision.uc.cl/carreras/direccion-audiovisual/"]},"antes":5588000},
+  {"nombre":"Derecho","grado":"Bachiller / Licenciado(a) en Derecho","ficha":"derecho","valores":{"2022":[6142000,"https://web.archive.org/web/20220817234216/https://admision.uc.cl/carreras/derecho/"],"2023":[6990000,"https://web.archive.org/web/20230928154345/https://admision.uc.cl/carreras/derecho/"],"2024":[7362000,"https://web.archive.org/web/20240912103508/https://admision.uc.cl/carreras/derecho/"],"2025":[7752000,"https://web.archive.org/web/20250918004729/https://admision.uc.cl/carreras/derecho/"],"2026":[8380000,"https://web.archive.org/web/20260616222732/https://admision.uc.cl/carreras/derecho/"],"2027":[9008000,"https://admision.uc.cl/carreras/derecho/"]},"antes":5740000},
+  {"nombre":"Construcción Civil","grado":"Bachiller / Licenciado(a) en Construcción","ficha":"construccion-civil","valores":{"2022":[5980000,"https://web.archive.org/web/20220808220117/https://admision.uc.cl/carreras/construccion-civil/"],"2023":[6806000,"https://web.archive.org/web/20230928134724/https://admision.uc.cl/carreras/construccion-civil/"],"2024":[7168000,"https://web.archive.org/web/20240225175835/https://admision.uc.cl/carreras/construccion-civil/"],"2025":[7548000,"https://web.archive.org/web/20250917231946/https://admision.uc.cl/carreras/construccion-civil/"],"2026":[8000000,"https://web.archive.org/web/20260717045319/https://admision.uc.cl/carreras/construccion-civil/"],"2027":[8520000,"https://admision.uc.cl/carreras/construccion-civil/"]},"antes":5588000},
+  {"nombre":"College Ciencias Sociales","grado":"Licenciado(a) en Ciencias Sociales","ficha":"college-ciencias-sociales","valores":{"2022":[6142000,"https://web.archive.org/web/20220817222506/https://admision.uc.cl/carreras/college-ciencias-sociales/"],"2023":[6990000,"https://web.archive.org/web/20230929132149/https://admision.uc.cl/carreras/college-ciencias-sociales/"],"2024":[7362000,"https://web.archive.org/web/20240912090156/https://admision.uc.cl/carreras/college-ciencias-sociales/"],"2025":[7752000,"https://web.archive.org/web/20250718163334/https://admision.uc.cl/carreras/college-ciencias-sociales/"],"2026":[8220000,"https://web.archive.org/web/20260616212525/https://admision.uc.cl/carreras/college-ciencias-sociales/"],"2027":[8754000,"https://admision.uc.cl/carreras/college-ciencias-sociales/"]},"antes":5740000},
+  {"nombre":"College Ciencias Naturales y Matemáticas","grado":"Licenciado(a) en Ciencias Naturales y Matemáticas","ficha":"college-ciencias-naturales-y-matematicas","valores":{"2022":[6996000,"https://web.archive.org/web/20220817222838/https://admision.uc.cl/carreras/college-ciencias-naturales-y-matematicas/"],"2023":[7962000,"https://web.archive.org/web/20230910201650/https://admision.uc.cl/carreras/college-ciencias-naturales-y-matematicas/"],"2024":[8384000,"https://web.archive.org/web/20240721005515/https://admision.uc.cl/carreras/college-ciencias-naturales-y-matematicas/"],"2025":[8828000,"https://web.archive.org/web/20251007022738/https://admision.uc.cl/carreras/college-ciencias-naturales-y-matematicas/"],"2026":[9440000,"https://web.archive.org/web/20260616222745/https://admision.uc.cl/carreras-buscar"],"2027":[10100000,"https://admision.uc.cl/carreras/college-ciencias-naturales-y-matematicas/"]},"antes":6538000},
+  {"nombre":"College Artes y Humanidades","grado":"Licenciado(a) en Artes y Humanidades","ficha":"college-artes-y-humanidades","valores":{"2022":[6142000,"https://web.archive.org/web/20220808223035/https://admision.uc.cl/carreras/college-artes-y-humanidades/"],"2023":[6990000,"https://web.archive.org/web/20230929133717/https://admision.uc.cl/carreras/college-artes-y-humanidades/"],"2024":[7362000,"https://web.archive.org/web/20240912091857/https://admision.uc.cl/carreras/college-artes-y-humanidades/"],"2025":[7752000,"https://web.archive.org/web/20250718164429/https://admision.uc.cl/carreras/college-artes-y-humanidades/"],"2026":[8220000,"https://web.archive.org/web/20260717051639/https://admision.uc.cl/carreras/college-artes-y-humanidades/"],"2027":[8632000,"https://admision.uc.cl/carreras/college-artes-y-humanidades/"]},"antes":5740000},
+  {"nombre":"Ciencia Política","grado":"Bachiller / Licenciado(a) en Ciencia Política","ficha":"ciencia-politica","valores":{"2022":[5328000,"https://web.archive.org/web/20220817220456/https://admision.uc.cl/carreras/ciencia-politica/"],"2023":[6064000,"https://web.archive.org/web/20230320120820/https://admision.uc.cl/carreras/ciencia-politica/"],"2024":[6386000,"https://web.archive.org/web/20240812223604/https://admision.uc.cl/carreras/ciencia-politica/"],"2025":[6724000,"https://web.archive.org/web/20250718161006/https://admision.uc.cl/carreras/ciencia-politica/"],"2026":[7200000,"https://web.archive.org/web/20260411014605/https://admision.uc.cl/carreras/ciencia-politica/"],"2027":[7596000,"https://admision.uc.cl/carreras/ciencia-politica/"]},"antes":4978000},
+  {"nombre":"Bioquímica","grado":"Bachiller / Licenciado(a) en Bioquímica","ficha":"bioquimica","valores":{"2022":[5560000,"https://web.archive.org/web/20220808225150/https://admision.uc.cl/carreras/bioquimica/"],"2023":[6328000,"https://web.archive.org/web/20230929135934/https://admision.uc.cl/carreras/bioquimica/"],"2024":[6664000,"https://web.archive.org/web/20240912094636/https://admision.uc.cl/carreras/bioquimica/"],"2025":[7018000,"https://web.archive.org/web/20250718170327/https://admision.uc.cl/carreras/bioquimica/"],"2026":[7440000,"https://web.archive.org/web/20260717053343/https://admision.uc.cl/carreras/bioquimica/"],"2027":[7850000,"https://admision.uc.cl/carreras/bioquimica/"]},"antes":5196000},
+  {"nombre":"Biología Marina","grado":"Bachiller / Licenciado(a) en Biología Marina","ficha":"biologia-marina","valores":{"2022":[5560000,"https://web.archive.org/web/20220817234240/https://admision.uc.cl/carreras/biologia-marina/"],"2023":[6328000,"https://web.archive.org/web/20230928154456/https://admision.uc.cl/carreras/biologia-marina/"],"2024":[6664000,"https://web.archive.org/web/20240618172443/https://admision.uc.cl/carreras/biologia-marina/"],"2025":[7018000,"https://web.archive.org/web/20250918004855/https://admision.uc.cl/carreras/biologia-marina/"],"2026":[7440000,"https://web.archive.org/web/20260720000551/https://admision.uc.cl/carreras/biologia-marina/"],"2027":[7812000,"https://admision.uc.cl/carreras/biologia-marina/"]},"antes":5196000},
+  {"nombre":"Biología","grado":"Bachiller / Licenciado(a) en Ciencias Biológicas","ficha":"biologia","valores":{"2022":[4188000,"https://web.archive.org/web/20220808213812/https://admision.uc.cl/carreras/biologia/"],"2023":[4766000,"https://web.archive.org/web/20230929124142/https://admision.uc.cl/carreras/biologia/"],"2024":[5020000,"https://web.archive.org/web/20240618200123/https://admision.uc.cl/carreras/biologia/"],"2025":[5286000,"https://web.archive.org/web/20251007014246/https://admision.uc.cl/carreras/biologia/"],"2026":[5600000,"https://web.archive.org/web/20260517111800/https://admision.uc.cl/carreras/biologia/"],"2027":[5880000,"https://admision.uc.cl/carreras/biologia/"]},"antes":3914000},
+  {"nombre":"Astronomía","grado":"Bachiller / Licenciado(a) en Astronomía","ficha":"astronomia","valores":{"2022":[4758000,"https://web.archive.org/web/20220808225522/https://admision.uc.cl/carreras/astronomia/"],"2023":[5416000,"https://web.archive.org/web/20230604010215/https://admision.uc.cl/carreras/astronomia/"],"2024":[5704000,"https://web.archive.org/web/20240721012944/https://admision.uc.cl/carreras/astronomia/"],"2025":[6186000,"https://web.archive.org/web/20250718170629/https://admision.uc.cl/carreras/astronomia/"],"2026":[6560000,"https://web.archive.org/web/20260616215328/https://admision.uc.cl/carreras/astronomia/"],"2027":[6954000,"https://admision.uc.cl/carreras/astronomia/"]},"antes":4446000},
+  {"nombre":"Arte","grado":"Bachiller / Licenciado(a) en Arte","ficha":"arte","valores":{"2022":[4758000,"https://web.archive.org/web/20220808224546/https://admision.uc.cl/carreras/arte/"],"2023":[5416000,"https://web.archive.org/web/20230929135318/https://admision.uc.cl/carreras/arte/"],"2024":[5704000,"https://web.archive.org/web/20240812232007/https://admision.uc.cl/carreras/arte/"],"2025":[6006000,"https://web.archive.org/web/20250811173544/https://admision.uc.cl/carreras/arte/"],"2026":[6360000,"https://web.archive.org/web/20260717052734/https://admision.uc.cl/carreras/arte/"],"2027":[6678000,"https://admision.uc.cl/carreras/arte/"]},"antes":4446000},
+  {"nombre":"Arquitectura","grado":"Bachiller / Licenciado(a) en Arquitectura","ficha":"arquitectura","valores":{"2022":[6730000,"https://web.archive.org/web/20220817234002/https://admision.uc.cl/carreras/arquitectura/"],"2023":[7660000,"https://web.archive.org/web/20230929144846/https://admision.uc.cl/carreras/arquitectura/"],"2024":[8066000,"https://web.archive.org/web/20240721020902/https://admision.uc.cl/carreras/arquitectura/"],"2025":[8494000,"https://web.archive.org/web/20250716040626/https://admision.uc.cl/carreras/arquitectura/"],"2026":[9180000,"https://web.archive.org/web/20260616222324/https://admision.uc.cl/carreras/arquitectura/"],"2027":[9730000,"https://admision.uc.cl/carreras/arquitectura/"]},"antes":6288000},
+  {"nombre":"Arqueología","grado":"Bachiller / Licenciado(a) en Arqueología","ficha":"arqueologia","valores":{"2022":[5560000,"https://web.archive.org/web/20220817214108/https://admision.uc.cl/carreras/arqueologia/"],"2023":[6328000,"https://web.archive.org/web/20230928131525/https://admision.uc.cl/carreras/arqueologia/"],"2024":[6664000,"https://web.archive.org/web/20240912075825/https://admision.uc.cl/carreras/arqueologia/"],"2025":[7018000,"https://web.archive.org/web/20250811162715/https://admision.uc.cl/carreras/arqueologia/"],"2026":[7500000,"https://web.archive.org/web/20260616205234/https://admision.uc.cl/carreras/arqueologia/"],"2027":[7950000,"https://admision.uc.cl/carreras/arqueologia/"]},"antes":5196000},
+  {"nombre":"Antropología","grado":"Bachiller / Licenciado(a) en Antropología","ficha":"antropologia","valores":{"2022":[5560000,"https://web.archive.org/web/20220817223748/https://admision.uc.cl/carreras/antropologia/"],"2023":[6328000,"https://web.archive.org/web/20230928142856/https://admision.uc.cl/carreras/antropologia/"],"2024":[6664000,"https://web.archive.org/web/20241008180704/https://admision.uc.cl/carreras/antropologia/"],"2025":[7018000,"https://web.archive.org/web/20250917235228/https://admision.uc.cl/carreras/antropologia/"],"2026":[7500000,"https://web.archive.org/web/20260616214135/https://admision.uc.cl/carreras/antropologia/"],"2027":[7950000,"https://admision.uc.cl/carreras/antropologia/"]},"antes":5196000},
+  {"nombre":"Agronomía","grado":"Bachiller / Licenciado(a) en Ciencias de la Agricultura y los Recursos Naturales","ficha":"agronomia","valores":{"2022":[5980000,"https://web.archive.org/web/20220808215402/https://admision.uc.cl/carreras/agronomia/"],"2023":[6806000,"https://web.archive.org/web/20230929125828/https://admision.uc.cl/carreras/agronomia/"],"2024":[7168000,"https://web.archive.org/web/20240912083205/https://admision.uc.cl/carreras/agronomia/"],"2025":[7548000,"https://web.archive.org/web/20250718160856/https://admision.uc.cl/carreras/agronomia/"],"2026":[8000000,"https://web.archive.org/web/20260720000132/https://admision.uc.cl/carreras/agronomia/"],"2027":[8480000,"https://admision.uc.cl/carreras/agronomia/"]},"antes":5588000},
+  {"nombre":"Administración Pública","grado":"Bachiller / Licenciado(a) en Gestión y Políticas Públicas","ficha":"administracion-publica","valores":{"2022":[5136000,"https://web.archive.org/web/20220808231440/https://admision.uc.cl/carreras/administracion-publica/"],"2023":[5846000,"https://web.archive.org/web/20230929142654/https://admision.uc.cl/carreras/administracion-publica/"],"2024":[6156000,"https://web.archive.org/web/20240912100821/https://admision.uc.cl/carreras/administracion-publica/"],"2025":[6482000,"https://web.archive.org/web/20250718172141/https://admision.uc.cl/carreras/administracion-publica/"],"2026":[6940000,"https://web.archive.org/web/20260611170219/https://admision.uc.cl/carreras/administracion-publica/"],"2027":[7392000,"https://admision.uc.cl/carreras/administracion-publica/"]},"primera":2022},
+  {"nombre":"Actuación","grado":"Bachiller / Licenciado(a) en Teatro","ficha":"actuacion","valores":{"2022":[4758000,"https://web.archive.org/web/20220817221117/https://admision.uc.cl/carreras/actuacion/"],"2023":[5416000,"https://web.archive.org/web/20230928134812/https://admision.uc.cl/carreras/actuacion/"],"2024":[5704000,"https://web.archive.org/web/20240812224242/https://admision.uc.cl/carreras/actuacion/"],"2025":[6008000,"https://web.archive.org/web/20250616121529/https://admision.uc.cl/carreras/actuacion/"],"2026":[6360000,"https://web.archive.org/web/20260717045444/https://admision.uc.cl/carreras/actuacion/"],"2027":[6678000,"https://admision.uc.cl/carreras/actuacion/"]},"antes":4446000}
+]};
+</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const { anios, revisado, fuente, previa, carreras } = DATOS;
+const ULTIMO = anios.at(-1);
+
+/* Formatos */
+const miles = new Intl.NumberFormat('es-CL');
+const dec2 = new Intl.NumberFormat('es-CL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const pesos = n => '$' + miles.format(n);
+const porc = x => (x < 0 ? '−' : '') + dec2.format(Math.abs(x) * 100) + '%';
+const simple = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const crea = (tag, props = {}, ...hijos) => {
+  const e = Object.assign(document.createElement(tag), props);
+  e.append(...hijos.filter(h => h != null));
+  return e;
+};
+const enlace = (href, texto, aria) => {
+  const a = crea('a', { href, target: '_blank', rel: 'noopener' }, texto);
+  if (aria) a.setAttribute('aria-label', aria + ' (se abre en otra pestaña)');
+  return a;
+};
+
+/* Cálculos */
+const arancel = (c, a) => c.valores[a] ? c.valores[a][0] : null;
+const link = (c, a) => c.valores[a] ? c.valores[a][1] : null;
+const conNota = (c, a) => c.valores[a] && c.valores[a][2] ? '*' : '';
+const queAbre = (c, a) => link(c, a).endsWith('carreras-buscar') ? `Ver la lista de carreras de ${a}, donde aparece ${c.nombre}` : `Ver la ficha de ${c.nombre} de ${a}`;
+const sube = (hoy, antes) => hoy && antes ? hoy / antes - 1 : null;
+const alza = (c, a) => sube(arancel(c, a), arancel(c, a - 1));
+const base = c => anios.find(a => arancel(c, a));        // primer año con arancel: desde ahí se acumula
+const acumulada = (c, a) => a === base(c) ? null : sube(arancel(c, a), arancel(c, base(c)));
+const promedio = a => {                                 // de las alzas de todas las carreras en ese año
+  const xs = carreras.map(c => a > anios[0] ? alza(c, a) : sube(arancel(c, a), c.antes)).filter(x => x != null);
+  return xs.reduce((s, x) => s + x, 0) / xs.length;
+};
+for (const c of carreras) {
+  c.clave = simple(c.nombre);
+  c.id = c.clave.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+carreras.sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+
+/* Etiqueta que va debajo de las carreras sin admisión vía PAES */
+const SIN_PAES = 'Sin admisión vía PAES';
+const via = c => c.via ? crea('span', { className: 'via' }, crea('b', {}, SIN_PAES),
+  c.via[1] ? enlace(c.via[1], c.via[0], `${c.via[0]} para ${c.nombre}`) : c.via[0]) : null;
+
+/* Detalle que va bajo el año en que algo cambió */
+const hito = (c, a) => c.primera === a ? 'Primera generación' : c.paes === a ? 'Nueva en admisión PAES' : null;
+
+/* Buscador */
+let elegida = null, opciones = [], activa = -1;
+const panel = $('panel'), abrir = $('abrir'), buscar = $('buscar'), lista = $('lista');
+
+function pintarLista() {
+  const partes = simple(buscar.value).split(/\s+/).filter(Boolean);
+  opciones = carreras.filter(c => partes.every(p => c.clave.includes(p)));
+  if (!partes.length) opciones.unshift(null);           // primera opción: "Selecciona tu carrera"
+  lista.replaceChildren(...opciones.map((c, i) => {
+    const li = crea('li', { id: 'op-' + i, className: c ? '' : 'vacia' }, c ? c.nombre : 'Selecciona tu carrera', c?.via ? crea('small', {}, SIN_PAES) : null);
+    li.setAttribute('role', 'option');
+    li.setAttribute('aria-selected', c === elegida);
+    li.addEventListener('pointermove', () => activa !== i && marcar(i, false));
+    li.addEventListener('click', () => { elegir(c); cerrar(true); });
+    return li;
+  }));
+  if (!opciones.length) lista.append(crea('li', { className: 'nada' }, 'Ninguna carrera tiene ese nombre. Prueba con otra palabra.'));
+  marcar(partes.length ? 0 : Math.max(0, opciones.indexOf(elegida)), true);
+}
+function marcar(i, mover) {
+  lista.querySelector('.activa')?.classList.remove('activa');
+  activa = opciones.length ? (i + opciones.length) % opciones.length : -1;
+  const li = activa < 0 ? null : lista.children[activa];
+  li?.classList.add('activa');
+  li ? buscar.setAttribute('aria-activedescendant', li.id) : buscar.removeAttribute('aria-activedescendant');
+  if (mover && li) lista.scrollTop = Math.max(0, li.offsetTop - lista.offsetTop - lista.clientHeight / 2 + li.offsetHeight / 2);
+}
+function abrirPanel(texto = '') {
+  panel.hidden = false;
+  abrir.setAttribute('aria-expanded', 'true');
+  buscar.value = texto;
+  pintarLista();
+  if (texto || matchMedia('(pointer:fine)').matches) buscar.focus();
+}
+function cerrar(volver) {
+  panel.hidden = true;
+  abrir.setAttribute('aria-expanded', 'false');
+  if (volver) abrir.focus({ preventScroll: true });
+}
+abrir.addEventListener('click', () => panel.hidden ? abrirPanel() : cerrar());
+abrir.addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown' && panel.hidden) { e.preventDefault(); abrirPanel(); buscar.focus(); }
+  else if (e.key.length === 1 && e.key !== ' ' && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); abrirPanel(e.key); }
+  else if (e.key === 'Escape') cerrar();
+});
+buscar.addEventListener('input', pintarLista);
+buscar.addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown') { e.preventDefault(); marcar(activa + 1, true); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); marcar(activa - 1, true); }
+  else if (e.key === 'Enter') { e.preventDefault(); if (activa >= 0) { elegir(opciones[activa]); cerrar(true); } }
+  else if (e.key === 'Escape') { e.preventDefault(); cerrar(true); }
+});
+$('buscador').addEventListener('focusout', e => { if (e.relatedTarget && !$('buscador').contains(e.relatedTarget)) cerrar(); });
+document.addEventListener('pointerdown', e => { if (!panel.hidden && !$('buscador').contains(e.target)) cerrar(); });
+
+function elegir(c, desdeDireccion) {
+  elegida = c || null;
+  $('elegida').textContent = c ? c.nombre : 'Selecciona tu carrera';
+  $('detalle').hidden = !c;
+  document.title = c ? c.nombre + ': arancel por año' : 'Busca tu carrera: aranceles de pregrado UC';
+  if (c) pintarCarrera(c, true);
+  if (!desdeDireccion) try { history.replaceState(null, '', c ? '#' + c.id : location.pathname + location.search); } catch {}
+}
+
+/* Menú: baja a cada sección sin borrar de la dirección la carrera elegida.
+   El foco va al título: si la sección fuera enfocable, un clic en la lista la cerraría antes de elegir */
+const enlaces = [...document.querySelectorAll('nav a')], secciones = enlaces.map(a => $(a.hash.slice(1)));
+const llevarA = (donde, foco) => {
+  donde.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+  foco.focus({ preventScroll: true });
+};
+document.querySelectorAll('.menu a').forEach(a => a.addEventListener('click', e => {
+  e.preventDefault();
+  const s = $(a.hash.slice(1));
+  llevarA(s === secciones[0] ? document.body : s, s.querySelector('h1,h2'));
+}));
+function marcarSeccion() {
+  const linea = Math.min(200, innerHeight * .35);
+  const actual = secciones.findLastIndex(s => s.getBoundingClientRect().top <= linea);
+  enlaces.forEach((a, i) => i === Math.max(0, actual) ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+}
+addEventListener('scroll', marcarSeccion, { passive: true });
+const irA = c => {
+  const a = crea('a', { href: '#' + c.id }, c.nombre);
+  a.addEventListener('click', e => { e.preventDefault(); elegir(c); llevarA($('banda'), $('nombre')); });
+  return a;
+};
+
+/* Carrera elegida */
+function pintarCarrera(c, animar) {
+  $('nombre').textContent = c.nombre;
+  $('ficha').replaceChildren(Object.assign(enlace(fuente + c.ficha + '/', 'Ver ficha en admisión UC'), { className: 'mas' }));
+  $('grado').textContent = c.grado;
+  $('via').replaceChildren(...[via(c)].filter(Boolean));
+  $('evolucion').replaceChildren(...anios.map(a => {
+    const v = arancel(c, a), x = alza(c, a), total = acumulada(c, a), detalle = hito(c, a);
+    const fila = crea('tr', {}, crea('th', { scope: 'row' }, link(c, a) ? enlace(link(c, a), String(a), queAbre(c, a)) : String(a), detalle && crea('small', {}, detalle)));
+    fila.append(v == null ? crea('td', { className: 'num suave' }, 'Sin registro') : crea('td', { className: 'num' }, pesos(v) + conNota(c, a)));
+    if (c.creada === a) fila.append(crea('td', { className: 'num suave', colSpan: 2 }, 'La carrera se creó este año'));
+    else fila.append(crea('td', { className: 'num' }, x == null ? '' : porc(x)), crea('td', { className: 'num' }, total == null ? '' : porc(total)));
+    return fila;
+  }));
+  $('nota').hidden = !c.nota;
+  $('nota').textContent = c.nota ? '* ' + c.nota : '';
+  dibujar($('g-arancel'), c, arancel, pesos, n => n ? '$' + miles.format(n / 1e6) + ' mill.' : '$0', 'var(--celeste)', animar);
+  dibujar($('g-alza'), c, alza, porc, x => (x < 0 ? '−' : '') + miles.format(Math.round(Math.abs(x) * 1000) / 10) + '%', 'var(--azul)', animar);
+}
+
+/* Gráficas de barras */
+const SVG = 'http://www.w3.org/2000/svg';
+const nodo = (padre, tag, at = {}, texto) => {
+  const e = document.createElementNS(SVG, tag);
+  for (const k in at) e.setAttribute(k, at[k]);
+  if (texto != null) e.textContent = texto;
+  padre.append(e);
+  return e;
+};
+function escala(min, max) {
+  const bruto = (max - min || 1) / 4, base = 10 ** Math.floor(Math.log10(bruto));
+  const paso = [1, 2, 2.5, 5, 10].map(m => m * base).find(p => p >= bruto * .999);
+  const marcas = [];
+  for (let i = Math.floor(min / paso + 1e-9); i <= Math.ceil(max / paso - 1e-9); i++) marcas.push(i * paso);
+  return marcas;
+}
+function dibujar(fig, c, valor, formato, eje, color, animar) {
+  fig.querySelector('svg')?.remove();
+  fig.querySelector('.globo')?.remove();
+  const datos = anios.map(a => ({ a, v: valor(c, a) })), hay = datos.filter(d => d.v != null);
+  const nombre = fig.querySelector('figcaption').textContent;
+  const svg = nodo(fig, 'svg', { role: 'group', 'aria-label': `${nombre} de ${c.nombre} por año` });
+  if (animar) svg.classList.add('crece');
+  const { width: W, height: H } = svg.getBoundingClientRect(), arriba = 22, abajo = 24, derecha = 6;
+  if (W < 120) return;                                  // la página todavía no tiene ancho
+  const marcas = escala(Math.min(0, ...hay.map(d => d.v)), Math.max(0, ...hay.map(d => d.v)));
+  const rotulos = marcas.map(m => nodo(svg, 'text', { 'text-anchor': 'end', 'dominant-baseline': 'middle' }, eje(m)));
+  const izquierda = Math.ceil(Math.max(...rotulos.map(t => t.getComputedTextLength()))) + 10;
+  const y = v => arriba + (H - arriba - abajo) * (1 - (v - marcas[0]) / (marcas.at(-1) - marcas[0]));
+  marcas.forEach((m, i) => {
+    rotulos[i].setAttribute('x', izquierda - 8);
+    rotulos[i].setAttribute('y', y(m));
+    nodo(svg, 'line', { x1: izquierda, x2: W - derecha, y1: y(m), y2: y(m), stroke: Math.abs(m) < 1e-12 ? 'var(--eje)' : 'var(--linea)' });
+  });
+  const ancho = (W - izquierda - derecha) / anios.length, grosor = Math.min(24, ancho * .55);
+  const mayor = hay.reduce((p, d) => !p || d.v > p.v ? d : p, null), ultimo = hay.at(-1);
+  datos.forEach((d, i) => {
+    const cx = izquierda + ancho * (i + .5);
+    nodo(svg, 'text', { x: cx, y: H - 6, 'text-anchor': 'middle' }, d.a);
+    if (d.v == null) return;
+    const y0 = y(0), y1 = y(d.v), alto = Math.abs(y1 - y0), s = Math.sign(y1 - y0) || -1, r = Math.min(4, alto, grosor / 2), x0 = cx - grosor / 2, x1 = cx + grosor / 2;
+    const zona = nodo(svg, 'rect', { class: 'zona', x: cx - ancho / 2, y: arriba, width: ancho, height: H - arriba - abajo, tabindex: 0, role: 'img', 'aria-label': `${d.a}: ${formato(d.v)}` });
+    nodo(svg, 'path', { class: 'barra' + (s > 0 ? ' baja' : ''), fill: color, 'pointer-events': 'none',
+      d: `M${x0} ${y0}V${y1 - s * r}Q${x0} ${y1} ${x0 + r} ${y1}H${x1 - r}Q${x1} ${y1} ${x1} ${y1 - s * r}V${y0}Z` });
+    if (d === mayor || d === ultimo) {
+      const t = nodo(svg, 'text', { class: 'valor', x: cx, y: s > 0 ? y1 + 15 : y1 - 7, 'text-anchor': 'middle', 'pointer-events': 'none' }, formato(d.v));
+      const medio = t.getComputedTextLength() / 2;
+      t.setAttribute('x', Math.min(cx, W - medio));
+    }
+    const ver = () => {
+      fig.querySelector('.globo')?.remove();
+      const g = crea('div', { className: 'globo' }, crea('b', {}, formato(d.v)), String(d.a));
+      fig.append(g);
+      const m = g.offsetWidth / 2, s0 = svg.getBoundingClientRect(), f0 = fig.getBoundingClientRect();
+      g.style.left = Math.max(m, Math.min(fig.clientWidth - m, s0.left - f0.left + cx)) + 'px';
+      g.style.top = s0.top - f0.top + Math.min(y0, y1) - 8 + 'px';
+    };
+    const quitar = () => fig.querySelector('.globo')?.remove();
+    zona.addEventListener('pointerenter', ver);
+    zona.addEventListener('pointerleave', quitar);
+    zona.addEventListener('focus', ver);
+    zona.addEventListener('blur', quitar);
+  });
+}
+let anchoAntes = innerWidth;
+addEventListener('resize', () => {
+  if (innerWidth === anchoAntes) return;
+  anchoAntes = innerWidth;
+  if (elegida) pintarCarrera(elegida);
+});
+
+/* Alza promedio por año */
+function pintarPromedios() {
+  const filas = anios.map(a => ({ a, x: promedio(a) }));
+  const mayor = Math.max(...filas.map(f => f.x));
+  $('promedios').append(
+    crea('thead', {}, crea('tr', {}, crea('th', { scope: 'col' }, 'Año'), crea('th', { scope: 'col', colSpan: 2, className: 'num' }, 'Alza promedio'))),
+    crea('tbody', {}, ...filas.map(({ a, x }) => {
+      const barra = crea('i'), celda = crea('td', {}, crea('span', { className: 'pista' }, barra));
+      barra.style.width = Math.max(0, x / mayor * 100) + '%';
+      celda.setAttribute('aria-hidden', 'true');        // la barra repite el número de al lado
+      return crea('tr', {}, crea('th', { scope: 'row' }, String(a)), celda, crea('td', { className: 'num' }, porc(x)));
+    })));
+}
+
+/* Resumen del último año */
+function tabla(cabeza, filas) {
+  return crea('div', { className: 'marco' }, crea('table', { className: 'tabla' },
+    crea('thead', {}, crea('tr', {}, ...cabeza.map((h, i) => crea('th', { scope: 'col', className: i ? 'num' : '' }, h)))),
+    crea('tbody', {}, ...filas.map(({ c, x }) => crea('tr', {}, crea('th', { scope: 'row' }, irA(c), via(c)), crea('td', { className: 'num' }, porc(x)))))));
+}
+function pintarGeneral() {
+  $('t-resumen').textContent = 'Resumen ' + ULTIMO;
+  $('ir-resumen').append('Resumen', crea('span', {}, String(ULTIMO)));
+  const con = carreras.map(c => ({ c, x: alza(c, ULTIMO) })).filter(d => d.x != null).sort((a, b) => b.x - a.x);
+  const tope = con.at(-5).x + 1e-9;                     // las 5 menores y las que empatan con ellas
+  const menores = con.filter(d => d.x <= tope).sort((a, b) => Math.abs(a.x - b.x) > 1e-9 ? a.x - b.x : a.c.nombre.localeCompare(b.c.nombre, 'es'));
+  const hoy = carreras.map(c => arancel(c, ULTIMO)).filter(Boolean);
+  const tramo = (nombre, cabe) => crea('div', {}, crea('dt', {}, nombre), crea('dd', {}, crea('b', {}, String(hoy.filter(cabe).length)), 'carreras'));
+  $('general').append(
+    crea('div', {},
+      tabla(['Mayor aumento ' + ULTIMO, 'Alza'], con.slice(0, 6)),
+      crea('div', {}, crea('p', { className: 'subtitulo' }, 'Arancel ' + ULTIMO), crea('dl', { className: 'tramos' },
+        tramo('Más de 10 millones', v => v > 1e7),
+        tramo('Entre 7 y 10 millones', v => v >= 7e6 && v <= 1e7),
+        tramo('Menos de 7 millones', v => v < 7e6)))),
+    crea('div', {}, tabla(['Menor aumento ' + ULTIMO, 'Alza'], menores)));
+}
+
+/* Todas las carreras */
+function pintarTodas() {
+  $('t-todas').textContent = `Las ${carreras.length} carreras de la página de admisión UC`;
+  const cuerpo = carreras.map(c => crea('tr', {},
+    crea('th', { scope: 'row' }, enlace(fuente + c.ficha + '/', c.nombre), via(c)),
+    ...anios.map(a => {
+      const v = arancel(c, a);
+      const nueva = c.creada === a ? crea('small', {}, 'se creó este año') : c.paes === a ? crea('small', {}, 'nueva en PAES') : null;
+      if (v == null) return crea('td', { className: 'num suave' }, 'Sin registro', nueva);
+      return crea('td', { className: 'num' }, enlace(link(c, a), pesos(v), `${c.nombre}, ${a}: ${pesos(v)}. ${queAbre(c, a)}`), conNota(c, a), nueva);
+    })));
+  $('todas').append(
+    crea('thead', {}, crea('tr', {}, crea('th', { scope: 'col' }, 'Carrera'), ...anios.map(a => crea('th', { scope: 'col', className: 'num' }, String(a))))),
+    crea('tbody', {}, ...cuerpo));
+  $('notas').append(...carreras.filter(c => c.nota).map(c => crea('p', { className: 'nota' }, `* ${c.nombre}: ${c.nota}`)));
+}
+
+/* Inicio */
+$('revisado').textContent = 'Revisado el ' + revisado;
+$('bajada').textContent = `Aranceles de pregrado UC de ${anios[0]} a ${ULTIMO}, para las ${carreras.length} carreras que aparecen en admision.uc.cl.`;
+$('pie').append('Fuentes: ', enlace(fuente.replace('carreras/', 'carreras-buscar'), 'admision.uc.cl'), ' y ', enlace(previa, `aranceles UC ${anios[0] - 1}`), `. Revisado el ${revisado}. Página no oficial.`);
+pintarPromedios();
+pintarGeneral();
+pintarTodas();
+const desdeDireccion = () => {
+  const c = carreras.find(c => c.id === decodeURIComponent(location.hash.slice(1)));
+  if (c && c !== elegida) elegir(c, true);
+};
+addEventListener('hashchange', desdeDireccion);
+desdeDireccion();
+marcarSeccion();
+document.fonts?.ready.then(() => elegida && pintarCarrera(elegida));
+</script>
+</body>
+</html>
