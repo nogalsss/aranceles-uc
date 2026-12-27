@@ -112,6 +112,8 @@ nav a:focus-visible{outline-offset:-3px}
 .evolucion tbody th,.evolucion tbody tr:last-child>*{font-weight:800}
 .evolucion tbody tr:last-child>*{background:var(--suave)}
 .evolucion small{display:block;width:0;margin-top:.3rem;white-space:nowrap;color:var(--azul);font-size:.8125rem;font-weight:600;line-height:1.3}
+.evolucion thead th{vertical-align:bottom}
+.evolucion thead span{display:block;margin-top:.1rem;font-size:.8125rem;font-weight:500;letter-spacing:0;text-transform:none;text-wrap:balance}
 @media (min-width:46rem){.evolucion th{width:24%}.evolucion th:first-child{width:28%}}
 .graficas{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-top:1.25rem}
 figure{position:relative;min-width:0;margin:0;padding:1.15rem 1.25rem .8rem;border:1px solid var(--borde);border-radius:var(--radio);background:var(--hoja)}
@@ -146,11 +148,17 @@ figure text.valor{fill:var(--tinta);font-weight:700}
 .azul .via{color:rgb(255 255 255/.86)}
 .azul .via b{background:#fff;color:var(--azul)}
 .subtitulo{padding-bottom:.6rem;line-height:1.35;text-transform:uppercase}
-.tramos{display:grid;grid-template-columns:repeat(3,1fr);gap:.65rem;margin:.85rem 0 0}
-.tramos div{display:flex;flex-direction:column;justify-content:space-between;gap:.35rem;padding:.8rem .9rem;border:1px solid rgb(255 255 255/.26);border-radius:var(--radio);background:rgb(255 255 255/.12);color:#fff}
-.tramos dt{font-size:.75rem;font-weight:600;letter-spacing:.05em;line-height:1.3;text-transform:uppercase}
-.tramos dd{margin:0;font-size:.875rem;font-weight:500}
-.tramos b{display:block;font-size:2rem;font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
+.tramos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin-top:.85rem}
+.tramos button{display:grid;grid-template:1fr auto auto/1fr auto;align-items:center;gap:.35rem .4rem;padding:.8rem .9rem;border:1px solid rgb(255 255 255/.26);border-radius:var(--radio);background:rgb(255 255 255/.12);color:#fff;font:inherit;text-align:left;cursor:pointer;transition:background-color .2s,color .2s}
+.tramos button:hover{background:rgb(255 255 255/.24)}
+.tramos [aria-expanded=true],.tramos [aria-expanded=true]:hover{background:#fff;color:var(--azul)}
+.tramos span{grid-column:1/-1;align-self:start;font-size:.75rem;font-weight:600;letter-spacing:.05em;line-height:1.3;text-transform:uppercase}
+.tramos b{grid-area:2/1;font-size:2rem;font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
+.tramos small{grid-area:3/1/auto/-1;font-size:.875rem;font-weight:500}
+.tramos button::after{content:"";grid-area:2/2;width:1.25rem;height:1.25rem;background:currentColor;-webkit-mask:var(--abre) center/contain no-repeat;mask:var(--abre) center/contain no-repeat;transition:transform .25s var(--frenar);--abre:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 9 7 7 7-7'/%3E%3C/svg%3E")}
+.tramos [aria-expanded=true]::after{transform:rotate(180deg)}
+#del-tramo{margin-top:.65rem}
+#del-tramo .num{white-space:nowrap}
 
 /* Todas las carreras */
 .todas{min-width:56rem}
@@ -194,7 +202,7 @@ figure text.valor{fill:var(--tinta);font-weight:700}
   .evolucion :is(th,td):first-child,.promedios :is(th,td):first-child{padding-left:.9rem}
   .evolucion :is(th,td):last-child{padding-right:.9rem}
   .promedios .pista{min-width:4rem}
-  .tramos div{padding:.7rem}
+  .tramos button{padding:.7rem}
   .todas{min-width:48rem}
   .todas th:first-child{width:12.5rem;min-width:12.5rem}
 }
@@ -202,6 +210,7 @@ figure text.valor{fill:var(--tinta);font-weight:700}
   nav span{display:none}
   .evolucion{font-size:.9375rem}
   .evolucion thead th{font-size:.625rem;letter-spacing:.02em}
+  .evolucion thead span{font-size:.75rem}
 }
 @media (max-width:23.4rem){
   nav a{font-size:.6875rem}
@@ -210,7 +219,11 @@ figure text.valor{fill:var(--tinta);font-weight:700}
   .evolucion th,.evolucion td{padding-inline:.25rem}
   .evolucion :is(th,td):first-child{padding-left:.65rem}
   .evolucion :is(th,td):last-child{padding-right:.65rem}
-  .tramos dt{font-size:.6875rem;letter-spacing:0}
+  .tramos span{font-size:.6875rem;letter-spacing:0}
+  .tramos button{padding:.6rem}
+  .tramos b{font-size:1.75rem}
+  .tramos button::after{width:1rem;height:1rem}
+  #del-tramo .num{white-space:normal}
   figure svg{font-size:.6875rem}
 }
 </style>
@@ -255,7 +268,7 @@ figure text.valor{fill:var(--tinta);font-weight:700}
       <div id="via"></div>
       <div class="marco">
         <table class="tabla evolucion">
-          <thead><tr><th scope="col">Año</th><th scope="col" class="num">Arancel</th><th scope="col" class="num">Alza</th><th scope="col" class="num">Alza acumulada</th></tr></thead>
+          <thead><tr><th scope="col">Año</th><th scope="col" class="num">Arancel</th><th scope="col" class="num">Alza <span>respecto al año anterior</span></th><th scope="col" class="num">Alza acumulada <span id="desde"></span></th></tr></thead>
           <tbody id="evolucion"></tbody>
         </table>
       </div>
@@ -291,7 +304,7 @@ figure text.valor{fill:var(--tinta);font-weight:700}
    Solo en algunas: "antes", su arancel de 2021; "creada", año de su primera generación, y antes no hay registro;
    "paes", año en que una carrera que ya existía sumó admisión vía PAES;
    "via", en las que no tienen admisión vía PAES: [por dónde se postula, link]. */
-const DATOS = {"anios": [2022, 2023, 2024, 2025, 2026, 2027], "revisado": "26 de diciembre de 2026", "fuente": "https://admision.uc.cl/carreras/", "previa": "https://web.archive.org/web/20210725055948/http://arancelesybeneficios.uc.cl/aranceles/aranceles-pregrado", "carreras": [
+const DATOS = {"anios": [2022, 2023, 2024, 2025, 2026, 2027], "revisado": "27 de diciembre de 2026", "fuente": "https://admision.uc.cl/carreras/", "previa": "https://web.archive.org/web/20210725055948/http://arancelesybeneficios.uc.cl/aranceles/aranceles-pregrado", "carreras": [
   {"nombre":"Programa de Pedagogía para Profesionales - Villarrica","grado":"Licenciado(a) en Educación","ficha":"programa-de-pedagogia-para-profesionales","valores":{"2026":[4704000,"https://web.archive.org/web/20260814001350/https://admision.uc.cl/carreras/programa-de-pedagogia-para-profesionales/"],"2027":[3292000,"https://admision.uc.cl/carreras/programa-de-pedagogia-para-profesionales/"]},"creada":2026,"via":["Admisión Especial","https://admision.uc.cl/vias-de-admision/programa-de-pedagogia-para-profesionales/"]},
   {"nombre":"Bachillerato Inicia en Ciencias Naturales y Matemática - Campus Villarrica","grado":"Bachiller en Ciencias Naturales y Matemática","ficha":"bachillerato-inicia-en-ciencias-naturales-y-matematica-campus-villarrica","valores":{"2026":[6740000,"https://web.archive.org/web/20260616222050/https://admision.uc.cl/carreras/bachillerato-inicia-en-ciencias-naturales-y-matematica-campus-villarrica/"],"2027":[7144000,"https://admision.uc.cl/carreras/bachillerato-inicia-en-ciencias-naturales-y-matematica-campus-villarrica/"]},"creada":2026,"via":["Admisión Equidad","https://admision.uc.cl/vias-de-admision/via-de-admision-bachillerato-inicia-uc/"]},
   {"nombre":"Bachillerato Inicia en Ciencias Sociales - Campus Villarrica","grado":"Bachiller en Ciencias Sociales","ficha":"bachillerato-inicia-en-ciencias-sociales-campus-villarrica","valores":{"2025":[6356000,"https://web.archive.org/web/20251007022825/https://admision.uc.cl/carreras/bachillerato-inicia-en-ciencias-sociales-campus-villarrica/"],"2026":[6740000,"https://web.archive.org/web/20260616213049/https://admision.uc.cl/carreras/bachillerato-inicia-en-ciencias-sociales-campus-villarrica/"],"2027":[7144000,"https://admision.uc.cl/carreras/bachillerato-inicia-en-ciencias-sociales-campus-villarrica/"]},"creada":2025,"via":["Admisión Equidad","https://admision.uc.cl/vias-de-admision/via-de-admision-bachillerato-inicia-uc/"]},
@@ -310,7 +323,7 @@ const DATOS = {"anios": [2022, 2023, 2024, 2025, 2026, 2027], "revisado": "26 de
   {"nombre":"Pedagogía General Básica - Campus Villarrica","grado":"Bachiller / Licenciado(a) en Educación","ficha":"pedagogia-general-basica-campus-villarrica","valores":{"2022":[3010000,"https://web.archive.org/web/20220817215415/https://admision.uc.cl/carreras/pedagogia-general-basica-campus-villarrica/"],"2023":[3426000,"https://web.archive.org/web/20230603234715/https://admision.uc.cl/carreras/pedagogia-general-basica-campus-villarrica/"],"2024":[3608000,"https://web.archive.org/web/20240621193535/https://admision.uc.cl/carreras/pedagogia-general-basica-campus-villarrica/"],"2025":[4140000,"https://web.archive.org/web/20250718160253/https://admision.uc.cl/carreras/pedagogia-general-basica-campus-villarrica/"],"2026":[4380000,"https://web.archive.org/web/20260325221206/https://admision.uc.cl/carreras/pedagogia-general-basica-campus-villarrica/"],"2027":[4620000,"https://admision.uc.cl/carreras/pedagogia-general-basica-campus-villarrica/"]},"antes":2812000},
   {"nombre":"Pedagogía en Educación General Básica - Santiago","grado":"Bachiller / Licenciado(a) en Educación","ficha":"pedagogia-general-basica-santiago","valores":{"2022":[4758000,"https://web.archive.org/web/20220817221828/https://admision.uc.cl/carreras/pedagogia-general-basica-santiago/"],"2023":[5416000,"https://web.archive.org/web/20230929131341/https://admision.uc.cl/carreras/pedagogia-general-basica-santiago/"],"2024":[5704000,"https://web.archive.org/web/20240912085012/https://admision.uc.cl/carreras/pedagogia-general-basica-santiago/"],"2025":[6006000,"https://web.archive.org/web/20250718162602/https://admision.uc.cl/carreras/pedagogia-general-basica-santiago/"],"2026":[6360000,"https://web.archive.org/web/20260616211804/https://admision.uc.cl/carreras/pedagogia-general-basica-santiago/"],"2027":[6710000,"https://admision.uc.cl/carreras/pedagogia-general-basica-santiago/"]},"antes":4446000},
   {"nombre":"Pedagogía en Religión Católica","grado":"Bachiller / Licenciado(a) en Educación","ficha":"pedagogia-en-religion-catolica","valores":{"2022":[2764000,"https://web.archive.org/web/20220808213947/https://admision.uc.cl/carreras/pedagogia-en-religion-catolica/"],"2023":[3146000,"https://web.archive.org/web/20230928131855/https://admision.uc.cl/carreras/pedagogia-en-religion-catolica/"],"2024":[3314000,"https://web.archive.org/web/20240912081936/https://admision.uc.cl/carreras/pedagogia-en-religion-catolica/"],"2025":[3902000,"https://web.archive.org/web/20250917230207/https://admision.uc.cl/carreras/pedagogia-en-religion-catolica/"],"2026":[4140000,"https://web.archive.org/web/20260616210046/https://admision.uc.cl/carreras/pedagogia-en-religion-catolica/"],"2027":[4348000,"https://admision.uc.cl/carreras/pedagogia-en-religion-catolica/"]},"antes":2582000,"via":["No ofrece vacantes desde 2024",null]},
-  {"nombre":"Trabajo Social","grado":"Bachiller / Licenciado(a) en Trabajo Social","ficha":"trabajo-social","valores":{"2022":[4758000,"https://web.archive.org/web/20220817231228/https://admision.uc.cl/carreras/trabajo-social/"],"2023":[5416000,"https://web.archive.org/web/20230929142252/https://admision.uc.cl/carreras/trabajo-social/"],"2024":[5704000,"https://web.archive.org/web/20240912100449/https://admision.uc.cl/carreras/trabajo-social/"],"2025":[6006000,"https://web.archive.org/web/20250811175427/https://admision.uc.cl/carreras/trabajo-social/"],"2026":[6420000,"https://www.mifuturo.cl/bases-de-datos-de-oferta-academica/"],"2027":[6742000,"https://admision.uc.cl/carreras/trabajo-social/"]},"antes":4446000},
+  {"nombre":"Trabajo Social","grado":"Bachiller / Licenciado(a) en Trabajo Social","ficha":"trabajo-social","valores":{"2022":[4758000,"https://web.archive.org/web/20220817231228/https://admision.uc.cl/carreras/trabajo-social/"],"2023":[5416000,"https://web.archive.org/web/20230929142252/https://admision.uc.cl/carreras/trabajo-social/"],"2024":[5704000,"https://web.archive.org/web/20240912100449/https://admision.uc.cl/carreras/trabajo-social/"],"2025":[6006000,"https://web.archive.org/web/20250811175427/https://admision.uc.cl/carreras/trabajo-social/"],"2026":[6240000,"https://web.archive.org/web/20260616220347/https://admision.uc.cl/carreras/trabajo-social/"],"2027":[6742000,"https://admision.uc.cl/carreras/trabajo-social/"]},"antes":4446000},
   {"nombre":"Terapia Ocupacional","grado":"Bachiller / Licenciado(a) en Ciencia de la Ocupación","ficha":"terapia-ocupacional","valores":{"2022":[5512000,"https://web.archive.org/web/20220817223330/https://admision.uc.cl/carreras/terapia-ocupacional/"],"2023":[6274000,"https://web.archive.org/web/20230910201704/https://admision.uc.cl/carreras/terapia-ocupacional/"],"2024":[6608000,"https://web.archive.org/web/20240912092051/https://admision.uc.cl/carreras/terapia-ocupacional/"],"2025":[6958000,"https://web.archive.org/web/20250811172044/https://admision.uc.cl/carreras/terapia-ocupacional/"],"2026":[7380000,"https://web.archive.org/web/20260629164215/https://admision.uc.cl/carreras/terapia-ocupacional/"],"2027":[7750000,"https://admision.uc.cl/carreras/terapia-ocupacional/"]},"antes":5150000},
   {"nombre":"Teología","grado":"Licenciado(a) en Teología","ficha":"teologia","valores":{"2022":[3826000,"https://web.archive.org/web/20220808233547/https://admision.uc.cl/carreras/teologia/"],"2023":[4354000,"https://web.archive.org/web/20230928154005/https://admision.uc.cl/carreras/teologia/"],"2024":[4586000,"https://web.archive.org/web/20240813001446/https://admision.uc.cl/carreras/teologia/"],"2025":[4830000,"https://web.archive.org/web/20250718174103/https://admision.uc.cl/carreras/teologia/"],"2026":[5120000,"https://web.archive.org/web/20260616222745/https://admision.uc.cl/carreras-buscar"],"2027":[5402000,"https://admision.uc.cl/carreras/teologia/"]},"antes":3574000},
   {"nombre":"Sociología","grado":"Bachiller / Licenciado(a) en Sociología","ficha":"sociologia","valores":{"2022":[5560000,"https://web.archive.org/web/20220817232112/https://admision.uc.cl/carreras/sociologia/"],"2023":[6328000,"https://web.archive.org/web/20230604012508/https://admision.uc.cl/carreras/sociologia/"],"2024":[6664000,"https://web.archive.org/web/20240912101317/https://admision.uc.cl/carreras/sociologia/"],"2025":[7018000,"https://web.archive.org/web/20251007031806/https://admision.uc.cl/carreras/sociologia/"],"2026":[7500000,"https://web.archive.org/web/20260616222745/https://admision.uc.cl/carreras-buscar"],"2027":[7950000,"https://admision.uc.cl/carreras/sociologia/"]},"antes":5196000},
@@ -392,7 +405,7 @@ const enlace = (href, texto, aria) => {
 const arancel = (c, a) => c.valores[a] ? c.valores[a][0] : null;
 const link = (c, a) => c.valores[a] ? c.valores[a][1] : null;
 const queAbre = (c, a) => link(c, a).includes('/carreras/') ? `Ver la ficha de ${c.nombre} de ${a}`
-  : `Ver la lista ${link(c, a).includes('mifuturo.cl') ? 'del Ministerio de Educación' : 'de la UC'} de ${a}, donde aparece ${c.nombre}`;
+  : `Ver la lista de la UC de ${a}, donde aparece ${c.nombre}`;
 const sube = (hoy, antes) => hoy && antes ? hoy / antes - 1 : null;
 const alza = (c, a) => sube(arancel(c, a), arancel(c, a - 1));
 const base = c => anios.find(a => arancel(c, a));        // primer año con arancel: desde ahí se acumula
@@ -506,6 +519,7 @@ function pintarCarrera(c, animar) {
   $('ficha').replaceChildren(Object.assign(enlace(fuente + c.ficha + '/', 'Ver ficha en admisión UC'), { className: 'mas' }));
   $('grado').textContent = c.grado;
   $('via').replaceChildren(...[via(c)].filter(Boolean));
+  $('desde').textContent = `respecto a ${base(c)}`;
   $('evolucion').replaceChildren(...anios.map(a => {
     const v = arancel(c, a), x = alza(c, a), total = acumulada(c, a);
     const fila = crea('tr', {}, crea('th', { scope: 'row' }, link(c, a) ? enlace(link(c, a), String(a), queAbre(c, a)) : String(a), c.paes === a ? crea('small', {}, 'Nueva en admisión PAES') : null));
@@ -604,10 +618,10 @@ function pintarPromedios() {
 }
 
 /* Resumen del último año */
-function tabla(cabeza, filas) {
+function tabla(cabeza, filas, escrito = porc) {
   return crea('div', { className: 'marco' }, crea('table', { className: 'tabla' },
     crea('thead', {}, crea('tr', {}, ...cabeza.map((h, i) => crea('th', { scope: 'col', className: i ? 'num' : '' }, h)))),
-    crea('tbody', {}, ...filas.map(({ c, x }) => crea('tr', {}, crea('th', { scope: 'row' }, irA(c), via(c)), crea('td', { className: 'num' }, porc(x)))))));
+    crea('tbody', {}, ...filas.map(({ c, x }) => crea('tr', {}, crea('th', { scope: 'row' }, irA(c), via(c)), crea('td', { className: 'num' }, escrito(x)))))));
 }
 function pintarGeneral() {
   $('t-resumen').textContent = 'Resumen ' + ULTIMO;
@@ -615,15 +629,28 @@ function pintarGeneral() {
   const con = carreras.map(c => ({ c, x: alza(c, ULTIMO) })).filter(d => d.x != null).sort((a, b) => b.x - a.x);
   const tope = con.at(-5).x + 1e-9;                     // las 5 menores y las que empatan con ellas
   const menores = con.filter(d => d.x <= tope).sort((a, b) => Math.abs(a.x - b.x) > 1e-9 ? a.x - b.x : a.c.nombre.localeCompare(b.c.nombre, 'es'));
-  const hoy = carreras.map(c => arancel(c, ULTIMO)).filter(Boolean);
-  const tramo = (nombre, cabe) => crea('div', {}, crea('dt', {}, nombre), crea('dd', {}, crea('b', {}, String(hoy.filter(cabe).length)), 'carreras'));
+  const hoy = carreras.map(c => ({ c, x: arancel(c, ULTIMO) })).filter(d => d.x).sort((a, b) => b.x - a.x || a.c.nombre.localeCompare(b.c.nombre, 'es'));
+  const abierto = crea('div', { id: 'del-tramo', hidden: true });
+  const tramo = (nombre, cabe) => {                     // un clic abre sus carreras, otro las cierra
+    const suyas = hoy.filter(d => cabe(d.x));
+    const boton = crea('button', { type: 'button' }, crea('span', {}, nombre), crea('b', {}, String(suyas.length)), ' ', crea('small', {}, 'carreras'));
+    boton.setAttribute('aria-expanded', 'false');
+    boton.setAttribute('aria-controls', abierto.id);
+    boton.addEventListener('click', () => {
+      const abrir = boton.getAttribute('aria-expanded') === 'false';
+      boton.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-expanded', String(abrir && b === boton)));
+      abierto.replaceChildren(...abrir ? [tabla([nombre, 'Arancel ' + ULTIMO], suyas, pesos)] : []);
+      abierto.hidden = !abrir;
+    });
+    return boton;
+  };
   $('general').append(
     crea('div', {},
       tabla(['Mayor aumento ' + ULTIMO, 'Alza'], con.slice(0, 6)),
-      crea('div', {}, crea('p', { className: 'subtitulo' }, 'Arancel ' + ULTIMO), crea('dl', { className: 'tramos' },
+      crea('div', {}, crea('p', { className: 'subtitulo' }, 'Arancel ' + ULTIMO), crea('div', { className: 'tramos' },
         tramo('Más de 10 millones', v => v > 1e7),
         tramo('Entre 7 y 10 millones', v => v >= 7e6 && v <= 1e7),
-        tramo('Menos de 7 millones', v => v < 7e6)))),
+        tramo('Menos de 7 millones', v => v < 7e6)), abierto)),
     crea('div', {}, tabla(['Menor aumento ' + ULTIMO, 'Alza'], menores)));
 }
 
