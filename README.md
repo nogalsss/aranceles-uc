@@ -27,7 +27,7 @@ Todos los montos salen de páginas de la UC. En la página, cada año lleva el l
 
 - **2027:** [admision.uc.cl](https://admision.uc.cl/carreras/), en la lista de carreras y en la ficha de cada una.
 - **2022 a 2026:** las mismas páginas de admision.uc.cl, en las copias que guarda web.archive.org.
-- **2021, solo para el alza promedio de 2022:** [aranceles UC 2021](https://web.archive.org/web/20210725055948/http://arancelesybeneficios.uc.cl/aranceles/aranceles-pregrado).
+- **2021, solo para calcular el alza promedio de los aranceles de las carreras del 2021 al 2022:** [aranceles UC 2021](https://web.archive.org/web/20210725055948/http://arancelesybeneficios.uc.cl/aranceles/aranceles-pregrado).
 
 ## Cómo se verificó cada monto
 

@@ -626,10 +626,12 @@ function tabla(cabeza, filas, escrito = porc) {
 function pintarGeneral() {
   $('t-resumen').textContent = 'Resumen ' + ULTIMO;
   $('ir-resumen').append('Resumen', crea('span', {}, String(ULTIMO)));
-  const con = carreras.map(c => ({ c, x: alza(c, ULTIMO) })).filter(d => d.x != null).sort((a, b) => b.x - a.x);
-  const tope = con.at(-5).x + 1e-9;                     // las 5 menores y las que empatan con ellas
-  const menores = con.filter(d => d.x <= tope).sort((a, b) => Math.abs(a.x - b.x) > 1e-9 ? a.x - b.x : a.c.nombre.localeCompare(b.c.nombre, 'es'));
-  const hoy = carreras.map(c => ({ c, x: arancel(c, ULTIMO) })).filter(d => d.x).sort((a, b) => b.x - a.x || a.c.nombre.localeCompare(b.c.nombre, 'es'));
+  const visto = d => +(d.x * 100).toFixed(2);           // el alza como se lee: con el mismo porcentaje, orden alfabético
+  const abc = (a, b) => a.c.nombre.localeCompare(b.c.nombre, 'es');
+  const con = carreras.map(c => ({ c, x: alza(c, ULTIMO) })).filter(d => d.x != null).sort((a, b) => visto(b) - visto(a) || abc(a, b));
+  const tope = visto(con.at(-5));                       // las 5 menores y las que empatan con ellas
+  const menores = con.filter(d => visto(d) <= tope).sort((a, b) => visto(a) - visto(b) || abc(a, b));
+  const hoy = carreras.map(c => ({ c, x: arancel(c, ULTIMO) })).filter(d => d.x).sort((a, b) => b.x - a.x || abc(a, b));
   const abierto = crea('div', { id: 'del-tramo', hidden: true });
   const tramo = (nombre, cabe) => {                     // un clic abre sus carreras, otro las cierra
     const suyas = hoy.filter(d => cabe(d.x));
