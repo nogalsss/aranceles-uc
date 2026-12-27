@@ -23,7 +23,7 @@ La página nace de la idea de entregar una versión más bonita y formal del Exc
 
 ## Fuentes
 
-Todos los montos salen de páginas de la UC. En la página, cada año lleva el link de su monto.
+Todos los montos salen de páginas de la UC. En la página, cada arancel lleva el link de su fuente.
 
 - **2027:** [admision.uc.cl](https://admision.uc.cl/carreras/), en la lista de carreras y en la ficha de cada una.
 - **2022 a 2026:** las mismas páginas de admision.uc.cl, en las copias que guarda web.archive.org.
