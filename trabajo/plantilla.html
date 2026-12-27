@@ -662,7 +662,7 @@ $('revisado').textContent = 'Revisado el ' + revisado;
 /* De dónde salen los datos: completo arriba y corto en el pie. El * del archivo abre todas las versiones guardadas */
 const deLaUC = () => enlace(fuente, 'admision.uc.cl'), delArchivo = () => enlace(`https://web.archive.org/web/*/${fuente}`, 'web.archive.org');
 $('bajada').append(`Aranceles de pregrado UC de ${anios[0]} a ${ULTIMO}, para las ${carreras.length} carreras que aparecen en `, deLaUC(),
-  `. Los de ${ULTIMO} salen de esa página y los de años anteriores, de sus versiones pasadas en `, delArchivo(), ', un sitio que guarda copias de las páginas web a lo largo del tiempo.');
+  `. Los aranceles del ${ULTIMO} salen de esa página y los de años anteriores, de sus versiones pasadas en `, delArchivo(), ', un sitio que guarda copias de las páginas web a lo largo del tiempo.');
 $('pie').append(`Los aranceles de ${ULTIMO} salen de `, deLaUC(), ' y los de años anteriores, de sus versiones pasadas en ', delArchivo(),
   `. El alza promedio de ${anios[0]} usa también los `, enlace(previa, `aranceles UC ${anios[0] - 1}`), `. Revisado el ${revisado}.`);
 pintarPromedios();

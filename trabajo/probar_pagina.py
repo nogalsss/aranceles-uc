@@ -119,7 +119,7 @@ def prueba_tablas(pg, igual):
     igual('íconos dentro del archivo', pg.evaluate("[...document.querySelectorAll('img,link[rel=icon]')].filter(e => !(e.src || e.href).startsWith('data:image/png;base64,')).length"), 0)
     igual('links de vías', pg.evaluate("[...document.querySelectorAll('#todas .via')].filter(v => v.querySelector('a')).map(v => v.querySelector('a').href).sort()"), sorted(c['via'][1] for c in carreras if 'via' in c and c['via'][1]))
     igual('texto de arriba', [pg.text_content('#revisado'), pg.text_content('#bajada')], ['Revisado el ' + datos['revisado'],
-          f'Aranceles de pregrado UC de {A[0]} a {u}, para las {len(carreras)} carreras que aparecen en admision.uc.cl. Los de {u} salen de esa página y los de años anteriores, de sus versiones pasadas en web.archive.org, un sitio que guarda copias de las páginas web a lo largo del tiempo.'])
+          f'Aranceles de pregrado UC de {A[0]} a {u}, para las {len(carreras)} carreras que aparecen en admision.uc.cl. Los aranceles del {u} salen de esa página y los de años anteriores, de sus versiones pasadas en web.archive.org, un sitio que guarda copias de las páginas web a lo largo del tiempo.'])
     igual('texto del pie', pg.text_content('#pie'), f'Los aranceles de {u} salen de admision.uc.cl y los de años anteriores, de sus versiones pasadas en web.archive.org. El alza promedio de {A[0]} usa también los aranceles UC {A[0] - 1}. Revisado el {datos["revisado"]}.')
     links = lambda s: pg.evaluate("s => [...document.querySelectorAll(s + ' a')].map(a => [a.textContent, a.href, a.target])", s)
     fuentes = [['admision.uc.cl', datos['fuente'], '_blank'], ['web.archive.org', 'https://web.archive.org/web/*/' + datos['fuente'], '_blank']]
