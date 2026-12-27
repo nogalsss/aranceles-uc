@@ -114,22 +114,27 @@ def prueba_tablas(pg, igual):
             detalle = 'se creó este año' if c.get('creada') == a else 'nueva en PAES' if c.get('paes') == a else ''
             igual((c['nombre'], a, 'tabla'), x, [miles(v) if v else 'Sin registro', detalle, link])
     igual('logo y nombre de la barra', pg.evaluate("[...document.querySelectorAll('.inicio a')].map(a => [a.getAttribute('href'), a.target, a.rel, a.getAttribute('aria-label') || a.textContent])"), [['https://elpuclitico.cl/', '_blank', 'noopener', 'El PUClítico (se abre en otra pestaña)'], ['#tu-carrera', '', '', 'Aranceles UC']])
-    igual('avisos de los links', pg.evaluate("[...document.querySelectorAll('.ayuda')].map(x => [x.closest('section').id, x.textContent.replaceAll('\u00a0', ' ')])"), [['tu-carrera', 'Haz clic en un arancel para ver su fuente.'], ['todas-las-carreras', 'Haz clic en un arancel para ver su fuente, o en una carrera para ver su página de admisión.']])
+    igual('aviso de los links', pg.evaluate("[...document.querySelectorAll('.ayuda')].map(x => [x.closest('section').id, x.textContent.replaceAll('\u00a0', ' ')])"), [['todas-las-carreras', 'Haz clic en un arancel para ver su fuente, o en una carrera para ver su página de admisión.']])
     igual('íconos de la pestaña', pg.evaluate("Promise.all([...document.querySelectorAll('link[rel=icon]')].map(l => new Promise(listo => { const i = new Image(); i.onload = i.onerror = () => listo([l.getAttribute('sizes'), i.naturalWidth + 'x' + i.naturalHeight]); i.src = l.href; })))"), [['32x32'] * 2, ['192x192'] * 2])
     igual('íconos dentro del archivo', pg.evaluate("[...document.querySelectorAll('img,link[rel=icon]')].filter(e => !(e.src || e.href).startsWith('data:image/png;base64,')).length"), 0)
     igual('links de vías', pg.evaluate("[...document.querySelectorAll('#todas .via')].filter(v => v.querySelector('a')).map(v => v.querySelector('a').href).sort()"), sorted(c['via'][1] for c in carreras if 'via' in c and c['via'][1]))
-    igual('fuentes', pg.evaluate("[...document.querySelectorAll('#pie a')].map(a => a.href)"), [datos['fuente'].replace('carreras/', 'carreras-buscar'), datos['previa']])
-    igual('textos de arriba', [pg.text_content('#revisado'), f'las {len(carreras)} carreras' in pg.text_content('#bajada')], ['Revisado el ' + datos['revisado'], True])
+    igual('texto de arriba', [pg.text_content('#revisado'), pg.text_content('#bajada')], ['Revisado el ' + datos['revisado'],
+          f'Aranceles de pregrado UC de {A[0]} a {u}, para las {len(carreras)} carreras que aparecen en admision.uc.cl. Los de {u} salen de esa página y los de años anteriores, de sus versiones pasadas en web.archive.org, un sitio que guarda copias de las páginas web a lo largo del tiempo.'])
+    igual('texto del pie', pg.text_content('#pie'), f'Los aranceles de {u} salen de admision.uc.cl y los de años anteriores, de sus versiones pasadas en web.archive.org. El alza promedio de {A[0]} usa también los aranceles UC {A[0] - 1}. Revisado el {datos["revisado"]}.')
+    links = lambda s: pg.evaluate("s => [...document.querySelectorAll(s + ' a')].map(a => [a.textContent, a.href, a.target])", s)
+    fuentes = [['admision.uc.cl', datos['fuente'], '_blank'], ['web.archive.org', 'https://web.archive.org/web/*/' + datos['fuente'], '_blank']]
+    igual('links de arriba', links('#bajada'), fuentes)
+    igual('links del pie', links('#pie'), [*fuentes, [f'aranceles UC {A[0] - 1}', datos['previa'], '_blank']])
+    en_vivo, copia = r'https://admision\.uc\.cl/', r'https://web\.archive\.org/web/\d{14}/https?://admision\.uc\.cl/'
+    igual('y es cierto para cada monto', [(c['nombre'], a) for c in carreras for a in A if dato(c, a)[0] and not re.match(en_vivo if a == u else copia, dato(c, a)[1])], [])
     texto = pg.evaluate("document.documentElement.outerHTML.replace(/https?:\\/\\/[^\"' ]+/g,'')")
     igual('sin aviso de no oficial ni asteriscos', re.findall(r'no oficial|[*]', pg.evaluate("document.body.innerText.toLowerCase()")), [])
-    igual('no nombra de dónde salen las fichas antiguas', bool(re.search(r'wayback|archive\.org|internet archive', texto, re.I)), False)
+    igual('no nombra Wayback Machine', bool(re.search(r'wayback|internet archive', texto, re.I)), False)
 
 
 def prueba_uso(pg, igual):
     elegida = lambda: pg.text_content('#elegida')
     igual('al abrir', [elegida(), pg.is_hidden('#detalle')], [PRIMERA_OPCION, True])
-    a_la_vista = "(r => r.top >= 0 && r.bottom <= innerHeight)(document.querySelector('.ayuda').getBoundingClientRect())"
-    igual('el aviso se ve al entrar', pg.evaluate(a_la_vista), True)
     # teclado
     pg.focus('#abrir'); pg.keyboard.press('m'); pg.keyboard.type('edicina v'); pg.keyboard.press('Enter')
     igual('teclado', elegida(), 'Medicina Veterinaria')
@@ -165,7 +170,6 @@ def prueba_uso(pg, igual):
     # links dentro de la página y gráficas
     pg.click('#general a >> nth=0'); igual('carrera de las tablas', [pg.is_visible('#detalle'), elegida()], [True, pg.text_content('#general a >> nth=0')])
     pg.wait_for_function("Math.abs(document.getElementById('banda').getBoundingClientRect().top - document.querySelector('.menu').getBoundingClientRect().bottom) <= 1")
-    igual('y también al llegar desde una tabla', pg.evaluate(a_la_vista), True)
     pg.locator('#g-arancel .zona').nth(1).hover(); igual('globo con el mouse', pg.locator('#g-arancel .globo').count(), 1)
     pg.locator('#g-alza .zona').nth(1).focus(); igual('globo con teclado', pg.locator('#g-alza .globo').count(), 1)
     pg.click('#abrir'); pg.locator('#lista li').first.click(); igual('volver a la primera opción', [elegida(), pg.is_hidden('#detalle'), pg.evaluate('location.hash')], [PRIMERA_OPCION, True, ''])
@@ -187,7 +191,6 @@ MEDIR = """() => {
   if (innerWidth > 336 && (l.height !== m.clientHeight || l.width < 38 || l.left < 0)) malas.push(['logo', l.width, l.height]);
   document.querySelectorAll('#general .marco,.tramos button,#promedios').forEach(e => cabe(e.closest('.marco') || e, 'tablas'));
   document.querySelectorAll('.ayuda').forEach(e => cabe(e, 'aviso'));
-  if (caja(document.querySelector('.ayuda')).bottom + scrollY > 640) malas.push(['para ver el aviso hay que bajar']);
   document.querySelectorAll('.tramos button').forEach(b => { b.click(); cabe(document.querySelector('#del-tramo .marco'), b.textContent); cabe(document.documentElement, b.textContent + ', página'); b.click(); });
   for (const c of carreras) {
     elegir(c, true);

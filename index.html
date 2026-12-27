@@ -72,6 +72,7 @@ nav a:focus-visible{outline-offset:-3px}
 .titular{padding-block:clamp(1.75rem,5vw,3rem) 1.5rem}
 .titular h1{padding-bottom:.9rem;border-bottom:3px solid var(--tinta)}
 .bajada{max-width:58rem;margin-top:.9rem;font-size:clamp(1rem,1.6vw,1.125rem);text-wrap:pretty}
+.bajada a{color:var(--tinta);font-weight:500}
 .celeste{padding-block:clamp(1.5rem,3.6vw,2.5rem);background:var(--celeste)}
 .buscador{position:relative;z-index:10}
 #abrir{display:flex;align-items:center;gap:1rem;width:100%;min-height:5rem;padding:.75rem 1rem .75rem clamp(1.1rem,2.4vw,1.75rem);border:0;border-radius:var(--radio);background:var(--hoja);color:var(--tinta);font-family:inherit;font-size:clamp(1.25rem,3.4vw,1.875rem);font-weight:700;line-height:1.14;letter-spacing:-.01em;text-align:left;cursor:pointer}
@@ -165,12 +166,10 @@ figure text.valor{fill:var(--tinta);font-weight:700}
 #del-tramo{margin-top:.65rem}
 #del-tramo .num{white-space:nowrap}
 
-/* Aviso de que cada arancel se puede comprobar. En azul, para que se vea apenas se entra */
+/* Aviso de que cada arancel se puede comprobar */
 .ayuda{display:flex;align-items:center;gap:1rem;padding:1rem 1.25rem;border-radius:var(--radio);background:var(--azul);color:#fff;font-size:clamp(1.0625rem,2vw,1.25rem);font-weight:500;line-height:1.35;text-wrap:balance}
 .ayuda::before{content:"";flex:none;width:2.75rem;height:2.75rem;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300509d' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.5 9.5 21 13.6l-5 2.4-2.4 5zM8 2.5v2.6M2.5 8h2.6M4.1 4.1 6 6M4.1 11.9 6 10M11.9 4.1 10 6'/%3E%3C/svg%3E") center/1.625rem no-repeat}
 .ayuda b{font-weight:800}
-.aviso{background:var(--azul)}   /* el de arriba es una franja pegada al buscador */
-.aviso .ayuda{padding:.8rem 0;border-radius:0}
 #todas-las-carreras .ayuda{margin-bottom:1rem}
 
 /* Todas las carreras */
@@ -194,6 +193,8 @@ figure text.valor{fill:var(--tinta);font-weight:700}
 /* Pie */
 .pie{padding-block:clamp(2.5rem,6vw,4rem);background:var(--tinta);color:rgb(255 255 255/.68);font-size:.9375rem}
 .pie .marca{margin-bottom:.9rem;color:#fff;font-size:1.75rem}
+#pie{max-width:58rem;text-wrap:balance}
+#pie a{white-space:nowrap}
 
 @media (prefers-reduced-motion:no-preference){
   .crece .barra{animation:crecer .45s var(--frenar) both;transform-box:fill-box;transform-origin:bottom}
@@ -293,7 +294,6 @@ figure text.valor{fill:var(--tinta);font-weight:700}
         </div>
       </div>
     </div>
-    <div class="aviso"><div class="ancho"><p class="ayuda"><b>Haz clic en un arancel para ver su fuente.</b></p></div></div>
     <div class="ancho detalle" id="detalle" aria-live="polite" hidden>
       <div class="cabeza"><h2 id="nombre" tabindex="-1"></h2><span id="ficha"></span></div>
       <p class="grado" id="grado"></p>
@@ -731,8 +731,12 @@ const medirTabla = () => $('larga').classList.toggle('entera', $('todas').offset
 
 /* Inicio */
 $('revisado').textContent = 'Revisado el ' + revisado;
-$('bajada').textContent = `Aranceles de pregrado UC de ${anios[0]} a ${ULTIMO}, para las ${carreras.length} carreras que aparecen en admision.uc.cl.`;
-$('pie').append('Fuentes: ', enlace(fuente.replace('carreras/', 'carreras-buscar'), 'admision.uc.cl'), ' y ', enlace(previa, `aranceles UC ${anios[0] - 1}`), `. Revisado el ${revisado}.`);
+/* De dónde salen los datos: completo arriba y corto en el pie. El * del archivo abre todas las versiones guardadas */
+const deLaUC = () => enlace(fuente, 'admision.uc.cl'), delArchivo = () => enlace(`https://web.archive.org/web/*/${fuente}`, 'web.archive.org');
+$('bajada').append(`Aranceles de pregrado UC de ${anios[0]} a ${ULTIMO}, para las ${carreras.length} carreras que aparecen en `, deLaUC(),
+  `. Los de ${ULTIMO} salen de esa página y los de años anteriores, de sus versiones pasadas en `, delArchivo(), ', un sitio que guarda copias de las páginas web a lo largo del tiempo.');
+$('pie').append(`Los aranceles de ${ULTIMO} salen de `, deLaUC(), ' y los de años anteriores, de sus versiones pasadas en ', delArchivo(),
+  `. El alza promedio de ${anios[0]} usa también los `, enlace(previa, `aranceles UC ${anios[0] - 1}`), `. Revisado el ${revisado}.`);
 pintarPromedios();
 pintarGeneral();
 pintarTodas();
