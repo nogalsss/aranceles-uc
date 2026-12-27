@@ -1,0 +1,2 @@
+playwright   # para probar_pagina.py, se probó con la 1.66.1
+openpyxl     # para armar_excel.py, se probó con la 3.1.5

@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Busca tu carrera: aranceles de pregrado UC</title>
+<meta name="description" content="Arancel y alza por año de cada carrera de pregrado publicada en admision.uc.cl.">
+<meta property="og:title" content="Busca tu carrera: aranceles de pregrado UC">
+<meta property="og:description" content="Arancel y alza por año de cada carrera de pregrado publicada en admision.uc.cl.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" sizes="32x32" href="icono/pestana-32.png">
+<link rel="icon" sizes="192x192" href="icono/pestana-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..800&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --celeste:#00a1c8;    /* acento: puntos, filos y barras de arancel */
+  --azul:#00509d;       /* franja del resumen, etiquetas y barras de alza */
+  --tinta:#000;         /* títulos, reglas y pie */
+  --texto:#5e5e5e;      /* texto secundario */
+  --linea:#e8ebed;      /* líneas entre filas */
+  --borde:#cfd6db;      /* borde de tablas y gráficas */
+  --eje:#98a2a9;        /* base de las gráficas */
+  --suave:#f4f5f6;      /* fondo de barras y filas destacadas */
+  --papel:#fbfbfc;      /* fondo de la página */
+  --hoja:#fff;          /* tablas, gráficas y buscador */
+  --radio:12px;
+  --menu:4rem;          /* alto del menú fijo */
+  --frenar:cubic-bezier(.23,1,.32,1);
+}
+*,::before,::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--menu) + 3px)}
+body{margin:0;background:var(--papel);color:var(--texto);font:400 1rem/1.5 Rubik,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+p{margin:0}
+a{color:inherit;text-decoration-color:var(--celeste);text-decoration-thickness:1px;text-underline-offset:.24em}
+a:hover{text-decoration-thickness:3px}
+:focus-visible{outline:3px solid var(--celeste);outline-offset:3px;border-radius:4px}
+h1:focus,h2:focus{outline:0}
+[hidden]{display:none!important}
+.ancho{width:100%;max-width:77.5rem;margin-inline:auto;padding-inline:clamp(1rem,2.6vw,2rem)}
+.seccion{padding-block:clamp(2.75rem,6vw,4rem)}
+
+/* Títulos: mayúsculas, punto celeste y regla negra */
+h1,h2,.marca,figcaption{margin:0;color:var(--tinta);font-weight:800;line-height:1.04;letter-spacing:-.01em;text-transform:uppercase;text-wrap:balance}
+h1{font-size:clamp(1.875rem,5vw,3.25rem)}
+h2{font-size:clamp(1.375rem,3.2vw,2rem)}
+h1::after,h2::after,.marca span::after,figcaption::after{content:".";content:"." / "";color:var(--celeste)}
+.cabeza{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:.6rem 1.5rem;margin-bottom:1.25rem;padding-bottom:.75rem;border-bottom:3px solid var(--tinta)}
+.mas{display:inline-flex;align-items:center;gap:.4rem;font-size:.8125rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;transition:gap .2s var(--frenar)}
+.mas::after{content:"";width:.875rem;height:.875rem;background:currentColor;-webkit-mask:var(--flecha) center/contain no-repeat;mask:var(--flecha) center/contain no-repeat;--flecha:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16M13 5l7 7-7 7'/%3E%3C/svg%3E")}
+.mas:hover{gap:.65rem;color:var(--azul)}
+
+/* Franja y menú */
+.franja{background:var(--tinta);color:rgb(255 255 255/.72);font-size:.6875rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.franja .ancho{display:flex;align-items:center;min-height:2.25rem}
+.menu{position:sticky;top:0;z-index:20;border-bottom:3px solid var(--tinta);background:var(--hoja)}
+.menu .ancho{display:flex;align-items:stretch;justify-content:space-between;gap:2rem;height:var(--menu)}
+.marca{align-self:center;font-size:1.375rem;text-decoration:none;white-space:nowrap}
+.inicio{display:flex;gap:.25rem}
+.logo{display:flex;align-items:center;margin-left:-.5rem;padding-inline:.5rem}
+.logo img{width:auto;height:2.5rem}
+.logo:hover img{opacity:.7}
+nav{display:flex;gap:1.75rem}
+nav a{position:relative;display:flex;align-items:center;gap:.3em;color:var(--tinta);font-size:.75rem;font-weight:500;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+nav a::after{content:"";position:absolute;inset:auto 0 0;height:4px;background:var(--celeste);transform:scaleX(0);transition:transform .3s var(--frenar)}
+nav a:hover::after,nav a[aria-current]::after{transform:none}
+nav a:focus-visible{outline-offset:-3px}
+
+/* Título y buscador */
+.titular{padding-block:clamp(1.75rem,5vw,3rem) 1.5rem}
+.titular h1{padding-bottom:.9rem;border-bottom:3px solid var(--tinta)}
+.bajada{max-width:58rem;margin-top:.9rem;font-size:clamp(1rem,1.6vw,1.125rem);text-wrap:pretty}
+.celeste{padding-block:clamp(1.5rem,3.6vw,2.5rem);background:var(--celeste)}
+.buscador{position:relative;z-index:10}
+#abrir{display:flex;align-items:center;gap:1rem;width:100%;min-height:5rem;padding:.75rem 1rem .75rem clamp(1.1rem,2.4vw,1.75rem);border:0;border-radius:var(--radio);background:var(--hoja);color:var(--tinta);font-family:inherit;font-size:clamp(1.25rem,3.4vw,1.875rem);font-weight:700;line-height:1.14;letter-spacing:-.01em;text-align:left;cursor:pointer}
+#abrir span{flex:1;text-wrap:balance}
+#abrir i{display:grid;flex:none;place-items:center;width:3rem;height:3rem;border-radius:50%;background:var(--tinta);color:var(--hoja);transition:background-color .2s}
+#abrir:hover i{background:var(--azul)}
+#abrir svg{width:1.375rem;height:1.375rem;transition:transform .25s var(--frenar)}
+#abrir[aria-expanded="true"] svg{transform:rotate(180deg)}
+.celeste :focus-visible{outline-color:var(--tinta)}
+#panel{position:absolute;left:0;right:0;top:calc(100% + .5rem);overflow:hidden;border-radius:var(--radio);background:var(--hoja);color:var(--tinta);box-shadow:0 0 0 1px rgb(0 0 0/.08),0 18px 40px rgb(0 0 0/.25)}
+#buscar{display:block;width:100%;padding:1rem clamp(1.1rem,2.4vw,1.75rem);border:0;border-bottom:3px solid var(--celeste);border-radius:0;background:transparent;color:inherit;font:inherit;font-size:1.0625rem}
+#buscar::placeholder{color:var(--texto);opacity:1}
+#buscar:focus-visible{outline:0;border-bottom-color:var(--tinta)}
+#lista{max-height:min(22rem,50vh);margin:0;padding:.4rem;overflow-y:auto;overscroll-behavior:contain;list-style:none}
+#lista li{padding:.6rem clamp(.7rem,2vw,1.35rem);border-radius:8px;line-height:1.35;cursor:pointer}
+#lista li[aria-selected="true"]{font-weight:700}
+#lista li.activa{background:var(--tinta);color:var(--hoja)}
+#lista small{display:block;color:var(--texto);font-size:.8125rem;font-weight:400}
+#lista li.vacia,#lista li.nada{color:var(--texto)}
+#lista li.activa small,#lista li.activa.vacia{color:rgb(255 255 255/.76)}
+#lista li.nada{cursor:default}
+
+/* Etiqueta de las carreras sin admisión vía PAES */
+.via{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .65rem;margin-top:.4rem;color:var(--texto);font-size:.8125rem;font-weight:500;line-height:1.3}
+.via b{padding:.24rem .5rem .2rem;border-left:3px solid var(--celeste);background:var(--azul);color:#fff;font-size:.6875rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+
+/* Tablas */
+.marco{overflow:hidden;border:1px solid var(--borde);border-radius:var(--radio);background:var(--hoja)}
+.tabla{width:100%;border-collapse:separate;border-spacing:0;color:var(--tinta);font-variant-numeric:tabular-nums}
+.tabla th,.tabla td{padding:.7rem 1rem;text-align:left;vertical-align:baseline}
+.tabla thead th{border-bottom:1px solid var(--borde);color:var(--texto);font-size:.6875rem;font-weight:800;letter-spacing:.08em;line-height:1.35;text-transform:uppercase}
+.tabla tbody th{font-weight:500}
+.tabla tbody tr+tr>*{border-top:1px solid var(--linea)}
+.tabla .num{text-align:right}
+.tabla .suave{color:var(--texto)}
+
+/* Carrera elegida */
+.detalle{padding-top:clamp(2rem,5vw,3rem)}
+.grado{font-size:1.0625rem}
+#via .via{margin-top:.75rem;font-size:.9375rem}
+#via .via b{font-size:.75rem}
+.detalle .marco{margin-top:1.25rem}
+.evolucion tbody th,.evolucion tbody tr:last-child>*{font-weight:800}
+.evolucion tbody tr:last-child>*{background:var(--suave)}
+.evolucion small{display:block;width:0;margin-top:.3rem;white-space:nowrap;color:var(--azul);font-size:.8125rem;font-weight:600;line-height:1.3}
+.evolucion thead th{vertical-align:bottom}
+.evolucion thead span{display:block;margin-top:.1rem;font-size:.8125rem;font-weight:500;letter-spacing:0;text-transform:none;text-wrap:balance}
+@media (min-width:46rem){.evolucion th{width:24%}.evolucion th:first-child{width:28%}}
+.graficas{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-top:1.25rem}
+figure{position:relative;min-width:0;margin:0;padding:1.15rem 1.25rem .8rem;border:1px solid var(--borde);border-radius:var(--radio);background:var(--hoja)}
+figcaption{font-size:1.125rem}
+figure svg{display:block;width:100%;height:15rem;margin-top:.6rem;overflow:visible;font-size:.8125rem;font-variant-numeric:tabular-nums}
+figure text{fill:var(--texto)}
+figure text.valor{fill:var(--tinta);font-weight:700}
+.zona{fill:transparent;outline-offset:-2px}
+.barra{transition:opacity .12s}
+.zona:hover+.barra,.zona:focus+.barra{opacity:.72}
+.globo{position:absolute;z-index:2;padding:.45rem .75rem;border-left:4px solid var(--celeste);border-radius:8px;background:var(--tinta);color:var(--hoja);font-size:.875rem;line-height:1.3;white-space:nowrap;pointer-events:none;transform:translate(-50%,-100%)}
+.globo b{display:block}
+
+/* Alza promedio por año */
+.promedios tbody>tr>*{padding-block:.85rem;vertical-align:middle}
+.promedios tbody :is(th,.num){width:1%;font-size:clamp(1.0625rem,2.4vw,1.375rem);font-weight:800;line-height:1.2;white-space:nowrap}
+.pista{display:block;height:1rem;border-radius:0 4px 4px 0;background:var(--suave)}
+.pista i{display:block;height:100%;border-radius:inherit;background:var(--celeste)}
+
+/* Resumen del último año, en franja azul */
+.azul{background:var(--azul);color:rgb(255 255 255/.82)}
+.azul :is(h2,.tabla,.subtitulo){color:#fff}
+.azul .cabeza{border-color:#fff}
+.azul h2::after{color:#fff}
+.azul :focus-visible{outline-color:#fff}
+.general{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem 2rem;align-items:start}
+.general>div{display:grid;gap:1.5rem}
+.azul .marco{border-color:rgb(255 255 255/.4);background:none}
+.azul .tabla thead th,.subtitulo{border-bottom:3px solid var(--celeste);color:#fff;font-size:.8125rem;font-weight:700;letter-spacing:.06em}
+.azul .tabla tbody tr+tr>*{border-color:rgb(255 255 255/.2)}
+.azul .tabla .num{font-weight:700}
+.azul .via{color:rgb(255 255 255/.86)}
+.azul .via b{background:#fff;color:var(--azul)}
+.subtitulo{padding-bottom:.6rem;line-height:1.35;text-transform:uppercase}
+.tramos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin-top:.85rem}
+.tramos button{display:grid;grid-template:1fr auto auto/1fr auto;align-items:center;gap:.35rem .4rem;padding:.8rem .9rem;border:1px solid rgb(255 255 255/.26);border-radius:var(--radio);background:rgb(255 255 255/.12);color:#fff;font:inherit;text-align:left;cursor:pointer;transition:background-color .2s,color .2s}
+.tramos button:hover{background:rgb(255 255 255/.24)}
+.tramos [aria-expanded=true],.tramos [aria-expanded=true]:hover{background:#fff;color:var(--azul)}
+.tramos span{grid-column:1/-1;align-self:start;font-size:.75rem;font-weight:600;letter-spacing:.05em;line-height:1.3;text-transform:uppercase}
+.tramos b{grid-area:2/1;font-size:2rem;font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
+.tramos small{grid-area:3/1/auto/-1;font-size:.875rem;font-weight:500}
+.tramos button::after{content:"";grid-area:2/2;width:1.25rem;height:1.25rem;background:currentColor;-webkit-mask:var(--abre) center/contain no-repeat;mask:var(--abre) center/contain no-repeat;transition:transform .25s var(--frenar);--abre:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 9 7 7 7-7'/%3E%3C/svg%3E")}
+.tramos [aria-expanded=true]::after{transform:rotate(180deg)}
+#del-tramo{margin-top:.65rem}
+#del-tramo .num{white-space:nowrap}
+
+/* Aviso de qué abre cada link */
+.ayuda{display:flex;align-items:center;gap:.7rem;padding:.7rem .9rem;border-radius:var(--radio);background:rgb(0 161 200/.11);color:var(--tinta);font-size:.9375rem;line-height:1.4;text-wrap:balance}
+.ayuda::before{content:"";flex:none;width:1.375rem;height:1.375rem;background:var(--azul);-webkit-mask:var(--clic) center/contain no-repeat;mask:var(--clic) center/contain no-repeat;--clic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.5 9.5 21 13.6l-5 2.4-2.4 5zM8 2.5v2.6M2.5 8h2.6M4.1 4.1 6 6M4.1 11.9 6 10M11.9 4.1 10 6'/%3E%3C/svg%3E")}
+#todas-las-carreras .ayuda{margin-bottom:1rem}
+.detalle .ayuda{margin-top:1rem}
+
+/* Todas las carreras */
+.elige{display:none}
+.todas{min-width:56rem}
+.todas thead th{white-space:nowrap}
+.todas th:first-child{position:sticky;left:0;z-index:1;width:25rem;background:var(--hoja);box-shadow:inset -1px 0 var(--borde)}
+.todas tbody th{font-weight:600}
+.todas td:last-child{font-weight:700}
+.todas a{text-decoration-color:rgb(0 161 200/.6)}
+.todas .via a{text-decoration-color:var(--celeste)}
+.todas small{display:block;color:var(--texto);font-size:.75rem;font-weight:400;white-space:nowrap}
+.todas tbody tr:hover>*{background:var(--suave)}
+.larga{overflow-x:auto}
+/* si caben todos los años, quedan a la vista al bajar */
+.larga.entera{overflow:clip}
+.entera .todas thead th{position:sticky;top:calc(var(--menu) + 3px);z-index:2;background:var(--hoja)}
+.entera .todas thead th:first-child{z-index:3}
+.entera .todas th:first-child{box-shadow:none}
+
+/* Pie */
+.pie{padding-block:clamp(2.5rem,6vw,4rem);background:var(--tinta);color:rgb(255 255 255/.68);font-size:.9375rem}
+.pie .marca{margin-bottom:.9rem;color:#fff;font-size:1.75rem}
+
+@media (prefers-reduced-motion:no-preference){
+  .crece .barra{animation:crecer .45s var(--frenar) both;transform-box:fill-box;transform-origin:bottom}
+  .crece .barra.baja{transform-origin:top}
+  @keyframes crecer{from{transform:scaleY(0)}}
+}
+@media (max-width:46rem){
+  :root{--menu:3rem}
+  .franja .ancho{justify-content:center}
+  .menu .ancho{gap:.25rem}
+  .logo img{height:2rem}
+  .menu .marca{display:none}   /* solo el logo: el nombre no cabe */
+  nav{flex:1;justify-content:space-between;gap:.5rem;overflow-x:auto;scrollbar-width:none}
+  .graficas,.general{grid-template-columns:1fr}
+  figure{padding-inline:.9rem}
+  .tabla th,.tabla td{padding:.65rem .75rem}
+  .evolucion th,.evolucion td{padding-inline:.4rem}
+  .evolucion :is(th,td):first-child,.promedios :is(th,td):first-child{padding-left:.9rem}
+  .evolucion :is(th,td):last-child{padding-right:.9rem}
+  .promedios .pista{min-width:4rem}
+  .tramos button{padding:.7rem}
+  /* todas las carreras: se elige un año y queda a la vista al bajar */
+  .elige{position:sticky;top:calc(var(--menu) + 3px);z-index:4;display:flex;padding-block:.6rem;background:var(--papel)}
+  .elige button{flex:1;min-width:0;min-height:2.75rem;margin-left:-1px;padding:0;border:1px solid var(--borde);background:var(--hoja);color:var(--tinta);font:inherit;font-size:min(.9375rem,(100vw - 2rem)/var(--cuantos)*.36);font-weight:600;font-variant-numeric:tabular-nums;cursor:pointer}
+  .elige button:first-child{margin-left:0;border-radius:var(--radio) 0 0 var(--radio)}
+  .elige button:last-child{border-radius:0 var(--radio) var(--radio) 0}
+  .elige [aria-pressed=true]{border-color:var(--azul);background:var(--azul);color:#fff}
+  #todas-las-carreras .ayuda{margin-bottom:.4rem}
+  .larga{overflow:clip}
+  .todas{min-width:0}
+  .todas thead,.todas .otro{display:none}
+  .todas th:first-child{position:relative;width:auto;box-shadow:none}
+  .todas td{position:relative;width:1%;white-space:nowrap}
+  .todas td,.todas td:last-child{font-weight:600}
+  .todas :is(th,td)>a::after{content:"";position:absolute;inset:0}   /* se puede tocar toda la celda */
+  .todas .via a{position:relative;z-index:1}
+}
+@media (max-width:27rem){
+  nav span{display:none}
+  .evolucion{font-size:.9375rem}
+  .evolucion thead th{font-size:.625rem;letter-spacing:.02em}
+  .evolucion thead span{font-size:.75rem}
+}
+@media (max-width:23.4rem){
+  nav a{font-size:.6875rem}
+  .evolucion{font-size:.8125rem}
+  .evolucion thead th{letter-spacing:0}
+  .evolucion th,.evolucion td{padding-inline:.25rem}
+  .evolucion :is(th,td):first-child{padding-left:.65rem}
+  .evolucion :is(th,td):last-child{padding-right:.65rem}
+  .tramos span{font-size:.6875rem;letter-spacing:0}
+  .tramos button{padding:.6rem}
+  .tramos b{font-size:1.75rem}
+  .tramos button::after{width:1rem;height:1rem}
+  #del-tramo .num{white-space:normal}
+  figure svg{font-size:.6875rem}
+}
+@media (max-width:21rem){
+  .inicio{display:none}
+}
+</style>
+</head>
+<body>
+<div class="franja"><div class="ancho" id="revisado"></div></div>
+<header class="menu">
+  <div class="ancho">
+    <div class="inicio">
+      <a class="logo" href="https://elpuclitico.cl/" target="_blank" rel="noopener" aria-label="El PUClítico (se abre en otra pestaña)"><img src="icono/barra.png" width="87" height="120" alt=""></a>
+      <a class="marca" href="#tu-carrera"><span>Aranceles UC</span></a>
+    </div>
+    <nav aria-label="Secciones">
+      <a href="#tu-carrera" aria-current="true">Tu carrera</a>
+      <a href="#alza-promedio">Alza promedio</a>
+      <a href="#resumen" id="ir-resumen"></a>
+      <a href="#todas-las-carreras">Todas</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="tu-carrera" aria-labelledby="titulo">
+    <div class="ancho titular">
+      <h1 id="titulo" tabindex="-1">Busca tu carrera</h1>
+      <p class="bajada" id="bajada"></p>
+    </div>
+    <div class="celeste" id="banda">
+      <div class="ancho">
+        <div class="buscador" id="buscador">
+          <button type="button" id="abrir" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="titulo elegida">
+            <span id="elegida">Selecciona tu carrera</span>
+            <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></i>
+          </button>
+          <div id="panel" hidden>
+            <input id="buscar" type="text" role="combobox" aria-expanded="true" aria-controls="lista" aria-autocomplete="list" aria-label="Escribe el nombre de la carrera" placeholder="Escribe el nombre de la carrera" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <ul id="lista" role="listbox" aria-label="Carreras"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ancho detalle" id="detalle" aria-live="polite" hidden>
+      <div class="cabeza"><h2 id="nombre" tabindex="-1"></h2><span id="ficha"></span></div>
+      <p class="grado" id="grado"></p>
+      <div id="via"></div>
+      <div class="marco">
+        <table class="tabla evolucion">
+          <thead><tr><th scope="col">Año</th><th scope="col" class="num">Arancel</th><th scope="col" class="num">Alza <span>respecto al año anterior</span></th><th scope="col" class="num">Alza acumulada <span id="desde"></span></th></tr></thead>
+          <tbody id="evolucion"></tbody>
+        </table>
+      </div>
+      <p class="ayuda">Haz clic en un arancel para ver su fuente.</p>
+      <div class="graficas">
+        <figure id="g-arancel"><figcaption>Arancel</figcaption></figure>
+        <figure id="g-alza"><figcaption>Alza</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="ancho seccion" id="alza-promedio" aria-labelledby="t-promedio">
+    <div class="cabeza"><h2 id="t-promedio" tabindex="-1">Alza promedio por año</h2></div>
+    <div class="marco"><table class="tabla promedios" id="promedios"></table></div>
+  </section>
+
+  <section class="azul seccion" id="resumen" aria-labelledby="t-resumen">
+    <div class="ancho">
+      <div class="cabeza"><h2 id="t-resumen" tabindex="-1"></h2></div>
+      <div class="general" id="general"></div>
+    </div>
+  </section>
+
+  <section class="ancho seccion" id="todas-las-carreras" aria-labelledby="t-todas">
+    <div class="cabeza"><h2 id="t-todas" tabindex="-1"></h2></div>
+    <p class="ayuda">Haz clic en un arancel para ver su fuente, o en una carrera para ver su página de admisión.</p>
+    <div class="elige" id="elige" role="group" aria-label="Año"></div>
+    <div class="marco larga" id="larga" tabindex="0" role="region" aria-labelledby="t-todas"><table class="tabla todas" id="todas"></table></div>
+  </section>
+  <noscript><p class="ancho seccion">Para ver los aranceles, activa JavaScript en tu navegador.</p></noscript>
+</main>
+<footer class="pie"><div class="ancho"><p class="marca"><span>Aranceles UC</span></p><p id="pie"></p></div></footer>
+
+<script>
+/* Datos. Cada carrera: nombre, grado académico, dirección de su ficha y, por año, [arancel, link].
+   Solo en algunas: "antes", su arancel de 2021; "creada", año de su primera generación, y antes no hay registro;
+   "paes", año en que una carrera que ya existía sumó admisión vía PAES;
+   "via", en las que no tienen admisión vía PAES: [por dónde se postula, link]. */
+const DATOS = /*DATOS*/;
+</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const { anios, revisado, fuente, previa, carreras } = DATOS;
+const ULTIMO = anios.at(-1);
+
+/* Formatos */
+const miles = new Intl.NumberFormat('es-CL');
+const dec2 = new Intl.NumberFormat('es-CL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const pesos = n => '$' + miles.format(n);
+const porc = x => (x < 0 ? '−' : '') + dec2.format(Math.abs(x) * 100) + '%';
+const simple = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const crea = (tag, props = {}, ...hijos) => {
+  const e = Object.assign(document.createElement(tag), props);
+  e.append(...hijos.filter(h => h != null));
+  return e;
+};
+const enlace = (href, texto, aria) => {
+  const a = crea('a', { href, target: '_blank', rel: 'noopener' }, texto);
+  if (aria) a.setAttribute('aria-label', aria + ' (se abre en otra pestaña)');
+  return a;
+};
+
+/* Cálculos */
+const arancel = (c, a) => c.valores[a] ? c.valores[a][0] : null;
+const link = (c, a) => c.valores[a] ? c.valores[a][1] : null;
+const queAbre = (c, a) => link(c, a).includes('/carreras/') ? `Ver la ficha de ${c.nombre} de ${a}`
+  : `Ver la lista de la UC de ${a}, donde aparece ${c.nombre}`;
+const sube = (hoy, antes) => hoy && antes ? hoy / antes - 1 : null;
+const alza = (c, a) => sube(arancel(c, a), arancel(c, a - 1));
+const base = c => anios.find(a => arancel(c, a));        // primer año con arancel: desde ahí se acumula
+const acumulada = (c, a) => a === base(c) ? null : sube(arancel(c, a), arancel(c, base(c)));
+const promedio = a => {                                 // de las alzas de todas las carreras en ese año
+  const xs = carreras.map(c => a > anios[0] ? alza(c, a) : sube(arancel(c, a), c.antes)).filter(x => x != null);
+  return xs.reduce((s, x) => s + x, 0) / xs.length;
+};
+for (const c of carreras) {
+  c.clave = simple(c.nombre);
+  c.id = c.clave.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+carreras.sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+
+/* Etiqueta que va debajo de las carreras sin admisión vía PAES */
+const SIN_PAES = 'Sin admisión vía PAES';
+const via = c => c.via ? crea('span', { className: 'via' }, crea('b', {}, SIN_PAES),
+  c.via[1] ? enlace(c.via[1], c.via[0], `${c.via[0]} para ${c.nombre}`) : c.via[0]) : null;
+
+/* Buscador */
+let elegida = null, opciones = [], activa = -1;
+const panel = $('panel'), abrir = $('abrir'), buscar = $('buscar'), lista = $('lista');
+
+function pintarLista() {
+  const partes = simple(buscar.value).split(/\s+/).filter(Boolean);
+  opciones = carreras.filter(c => partes.every(p => c.clave.includes(p)));
+  if (!partes.length) opciones.unshift(null);           // primera opción: "Selecciona tu carrera"
+  lista.replaceChildren(...opciones.map((c, i) => {
+    const li = crea('li', { id: 'op-' + i, className: c ? '' : 'vacia' }, c ? c.nombre : 'Selecciona tu carrera', c?.via ? crea('small', {}, SIN_PAES) : null);
+    li.setAttribute('role', 'option');
+    li.setAttribute('aria-selected', c === elegida);
+    li.addEventListener('pointermove', () => activa !== i && marcar(i, false));
+    li.addEventListener('click', () => { elegir(c); cerrar(true); });
+    return li;
+  }));
+  if (!opciones.length) lista.append(crea('li', { className: 'nada' }, 'Ninguna carrera tiene ese nombre. Prueba con otra palabra.'));
+  marcar(partes.length ? 0 : Math.max(0, opciones.indexOf(elegida)), true);
+}
+function marcar(i, mover) {
+  lista.querySelector('.activa')?.classList.remove('activa');
+  activa = opciones.length ? (i + opciones.length) % opciones.length : -1;
+  const li = activa < 0 ? null : lista.children[activa];
+  li?.classList.add('activa');
+  li ? buscar.setAttribute('aria-activedescendant', li.id) : buscar.removeAttribute('aria-activedescendant');
+  if (mover && li) lista.scrollTop = Math.max(0, li.offsetTop - lista.offsetTop - lista.clientHeight / 2 + li.offsetHeight / 2);
+}
+function abrirPanel(texto = '') {
+  panel.hidden = false;
+  abrir.setAttribute('aria-expanded', 'true');
+  buscar.value = texto;
+  pintarLista();
+  if (texto || matchMedia('(pointer:fine)').matches) buscar.focus();
+}
+function cerrar(volver) {
+  panel.hidden = true;
+  abrir.setAttribute('aria-expanded', 'false');
+  if (volver) abrir.focus({ preventScroll: true });
+}
+abrir.addEventListener('click', () => panel.hidden ? abrirPanel() : cerrar());
+abrir.addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown' && panel.hidden) { e.preventDefault(); abrirPanel(); buscar.focus(); }
+  else if (e.key.length === 1 && e.key !== ' ' && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); abrirPanel(e.key); }
+  else if (e.key === 'Escape') cerrar();
+});
+buscar.addEventListener('input', pintarLista);
+buscar.addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown') { e.preventDefault(); marcar(activa + 1, true); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); marcar(activa - 1, true); }
+  else if (e.key === 'Enter') { e.preventDefault(); if (activa >= 0) { elegir(opciones[activa]); cerrar(true); } }
+  else if (e.key === 'Escape') { e.preventDefault(); cerrar(true); }
+});
+$('buscador').addEventListener('focusout', e => { if (e.relatedTarget && !$('buscador').contains(e.relatedTarget)) cerrar(); });
+document.addEventListener('pointerdown', e => { if (!panel.hidden && !$('buscador').contains(e.target)) cerrar(); });
+
+function elegir(c, desdeDireccion) {
+  elegida = c || null;
+  $('elegida').textContent = c ? c.nombre : 'Selecciona tu carrera';
+  $('detalle').hidden = !c;
+  document.title = c ? c.nombre + ': arancel por año' : 'Busca tu carrera: aranceles de pregrado UC';
+  if (c) pintarCarrera(c, true);
+  if (!desdeDireccion) try { history.replaceState(null, '', c ? '#' + c.id : location.pathname + location.search); } catch {}
+}
+
+/* Menú: baja a cada sección sin borrar de la dirección la carrera elegida.
+   El foco va al título: si la sección fuera enfocable, un clic en la lista la cerraría antes de elegir */
+const enlaces = [...document.querySelectorAll('nav a')], secciones = enlaces.map(a => $(a.hash.slice(1)));
+const llevarA = (donde, foco) => {
+  donde.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+  foco.focus({ preventScroll: true });
+};
+document.querySelectorAll('.menu a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+  e.preventDefault();
+  const s = $(a.hash.slice(1));
+  llevarA(s === secciones[0] ? document.body : s, s.querySelector('h1,h2'));
+}));
+function marcarSeccion() {
+  const linea = Math.min(200, innerHeight * .35);
+  const actual = secciones.findLastIndex(s => s.getBoundingClientRect().top <= linea);
+  enlaces.forEach((a, i) => i === Math.max(0, actual) ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+}
+addEventListener('scroll', marcarSeccion, { passive: true });
+const irA = c => {
+  const a = crea('a', { href: '#' + c.id }, c.nombre);
+  a.addEventListener('click', e => { e.preventDefault(); elegir(c); llevarA($('banda'), $('nombre')); });
+  return a;
+};
+
+/* Carrera elegida */
+function pintarCarrera(c, animar) {
+  $('nombre').textContent = c.nombre;
+  $('ficha').replaceChildren(Object.assign(enlace(fuente + c.ficha + '/', 'Ver ficha en admisión UC'), { className: 'mas' }));
+  $('grado').textContent = c.grado;
+  $('via').replaceChildren(...[via(c)].filter(Boolean));
+  $('desde').textContent = `respecto a ${base(c)}`;
+  $('evolucion').replaceChildren(...anios.map(a => {
+    const v = arancel(c, a), x = alza(c, a), total = acumulada(c, a);
+    const fila = crea('tr', {}, crea('th', { scope: 'row' }, String(a), c.paes === a ? crea('small', {}, 'Nueva en admisión PAES') : null));
+    fila.append(v == null ? crea('td', { className: 'num suave' }, 'Sin registro') : crea('td', { className: 'num' }, enlace(link(c, a), pesos(v), `${a}: ${pesos(v)}. ${queAbre(c, a)}`)));
+    if (c.creada === a) fila.append(crea('td', { className: 'num suave', colSpan: 2 }, 'La carrera se creó este año'));
+    else fila.append(crea('td', { className: 'num' }, x == null ? '' : porc(x)), crea('td', { className: 'num' }, total == null ? '' : porc(total)));
+    return fila;
+  }));
+  dibujar($('g-arancel'), c, arancel, pesos, n => n ? '$' + miles.format(n / 1e6) + ' mill.' : '$0', 'var(--celeste)', animar);
+  dibujar($('g-alza'), c, alza, porc, x => (x < 0 ? '−' : '') + miles.format(Math.round(Math.abs(x) * 1000) / 10) + '%', 'var(--azul)', animar);
+}
+
+/* Gráficas de barras */
+const SVG = 'http://www.w3.org/2000/svg';
+const nodo = (padre, tag, at = {}, texto) => {
+  const e = document.createElementNS(SVG, tag);
+  for (const k in at) e.setAttribute(k, at[k]);
+  if (texto != null) e.textContent = texto;
+  padre.append(e);
+  return e;
+};
+function escala(min, max) {
+  const bruto = (max - min || 1) / 4, base = 10 ** Math.floor(Math.log10(bruto));
+  const paso = [1, 2, 2.5, 5, 10].map(m => m * base).find(p => p >= bruto * .999);
+  const marcas = [];
+  for (let i = Math.floor(min / paso + 1e-9); i <= Math.ceil(max / paso - 1e-9); i++) marcas.push(i * paso);
+  return marcas;
+}
+function dibujar(fig, c, valor, formato, eje, color, animar) {
+  fig.querySelector('svg')?.remove();
+  fig.querySelector('.globo')?.remove();
+  const datos = anios.map(a => ({ a, v: valor(c, a) })), hay = datos.filter(d => d.v != null);
+  const nombre = fig.querySelector('figcaption').textContent;
+  const svg = nodo(fig, 'svg', { role: 'group', 'aria-label': `${nombre} de ${c.nombre} por año` });
+  if (animar) svg.classList.add('crece');
+  const { width: W, height: H } = svg.getBoundingClientRect(), arriba = 22, abajo = 24, derecha = 6;
+  if (W < 120) return;                                  // la página todavía no tiene ancho
+  const marcas = escala(Math.min(0, ...hay.map(d => d.v)), Math.max(0, ...hay.map(d => d.v)));
+  const rotulos = marcas.map(m => nodo(svg, 'text', { 'text-anchor': 'end', 'dominant-baseline': 'middle' }, eje(m)));
+  const izquierda = Math.ceil(Math.max(...rotulos.map(t => t.getComputedTextLength()))) + 10;
+  const y = v => arriba + (H - arriba - abajo) * (1 - (v - marcas[0]) / (marcas.at(-1) - marcas[0]));
+  marcas.forEach((m, i) => {
+    rotulos[i].setAttribute('x', izquierda - 8);
+    rotulos[i].setAttribute('y', y(m));
+    nodo(svg, 'line', { x1: izquierda, x2: W - derecha, y1: y(m), y2: y(m), stroke: Math.abs(m) < 1e-12 ? 'var(--eje)' : 'var(--linea)' });
+  });
+  const ancho = (W - izquierda - derecha) / anios.length, grosor = Math.min(24, ancho * .55);
+  const mayor = hay.reduce((p, d) => !p || d.v > p.v ? d : p, null), ultimo = hay.at(-1), escritos = [];
+  let cada = 1;                                         // si los años no caben, se escribe uno sí y otro no
+  [...datos].reverse().forEach((d, i) => {
+    const t = nodo(svg, 'text', { x: izquierda + ancho * (datos.length - i - .5), y: H - 6, 'text-anchor': 'middle' }, d.a);
+    if (!i) cada = Math.ceil((t.getComputedTextLength() + 2) / ancho);
+    if (i % cada) t.remove();
+  });
+  datos.forEach((d, i) => {
+    const cx = izquierda + ancho * (i + .5);
+    if (d.v == null) return;
+    const y0 = y(0), y1 = y(d.v), alto = Math.abs(y1 - y0), s = Math.sign(y1 - y0) || -1, r = Math.min(4, alto, grosor / 2), x0 = cx - grosor / 2, x1 = cx + grosor / 2;
+    const zona = nodo(svg, 'rect', { class: 'zona', x: cx - ancho / 2, y: arriba, width: ancho, height: H - arriba - abajo, tabindex: 0, role: 'img', 'aria-label': `${d.a}: ${formato(d.v)}` });
+    nodo(svg, 'path', { class: 'barra' + (s > 0 ? ' baja' : ''), fill: color, 'pointer-events': 'none',
+      d: `M${x0} ${y0}V${y1 - s * r}Q${x0} ${y1} ${x0 + r} ${y1}H${x1 - r}Q${x1} ${y1} ${x1} ${y1 - s * r}V${y0}Z` });
+    if (d === mayor || d === ultimo) {
+      const t = nodo(svg, 'text', { class: 'valor', x: cx, y: s > 0 ? y1 + 15 : y1 - 7, 'text-anchor': 'middle', 'pointer-events': 'none' }, formato(d.v));
+      const medio = t.getComputedTextLength() / 2, x = Math.min(cx, W - medio);
+      t.setAttribute('x', x);
+      escritos.push({ t, x, medio, y: +t.getAttribute('y') });
+    }
+    const ver = () => {
+      fig.querySelector('.globo')?.remove();
+      const g = crea('div', { className: 'globo' }, crea('b', {}, formato(d.v)), String(d.a));
+      fig.append(g);
+      const m = g.offsetWidth / 2, s0 = svg.getBoundingClientRect(), f0 = fig.getBoundingClientRect();
+      g.style.left = Math.max(m, Math.min(fig.clientWidth - m, s0.left - f0.left + cx)) + 'px';
+      g.style.top = s0.top - f0.top + Math.min(y0, y1) - 8 + 'px';
+    };
+    const quitar = () => fig.querySelector('.globo')?.remove();
+    zona.addEventListener('pointerenter', ver);
+    zona.addEventListener('pointerleave', quitar);
+    zona.addEventListener('focus', ver);
+    zona.addEventListener('blur', quitar);
+  });
+  const [a, b] = escritos;                              // el valor más alto y el último: si se enciman, queda el último
+  if (b && b.x - a.x < a.medio + b.medio && Math.abs(a.y - b.y) < 14) a.t.remove();
+}
+let anchoAntes = innerWidth;
+addEventListener('resize', () => {
+  if (innerWidth === anchoAntes) return;
+  anchoAntes = innerWidth;
+  if (elegida) pintarCarrera(elegida);
+  medirTabla();
+});
+
+/* Alza promedio por año */
+function pintarPromedios() {
+  const filas = anios.map(a => ({ a, x: promedio(a) }));
+  const mayor = Math.max(...filas.map(f => f.x));
+  $('promedios').append(
+    crea('thead', {}, crea('tr', {}, crea('th', { scope: 'col' }, 'Año'), crea('th', { scope: 'col', colSpan: 2, className: 'num' }, 'Alza promedio'))),
+    crea('tbody', {}, ...filas.map(({ a, x }) => {
+      const barra = crea('i'), celda = crea('td', {}, crea('span', { className: 'pista' }, barra));
+      barra.style.width = Math.max(0, x / mayor * 100) + '%';
+      celda.setAttribute('aria-hidden', 'true');        // la barra repite el número de al lado
+      return crea('tr', {}, crea('th', { scope: 'row' }, String(a)), celda, crea('td', { className: 'num' }, porc(x)));
+    })));
+}
+
+/* Resumen del último año */
+function tabla(cabeza, filas, escrito = porc) {
+  return crea('div', { className: 'marco' }, crea('table', { className: 'tabla' },
+    crea('thead', {}, crea('tr', {}, ...cabeza.map((h, i) => crea('th', { scope: 'col', className: i ? 'num' : '' }, h)))),
+    crea('tbody', {}, ...filas.map(({ c, x }) => crea('tr', {}, crea('th', { scope: 'row' }, irA(c), via(c)), crea('td', { className: 'num' }, escrito(x)))))));
+}
+function pintarGeneral() {
+  $('t-resumen').textContent = 'Resumen ' + ULTIMO;
+  $('ir-resumen').append('Resumen', crea('span', {}, String(ULTIMO)));
+  const visto = d => +(d.x * 100).toFixed(2);           // el alza como se lee: con el mismo porcentaje, orden alfabético
+  const abc = (a, b) => a.c.nombre.localeCompare(b.c.nombre, 'es');
+  const con = carreras.map(c => ({ c, x: alza(c, ULTIMO) })).filter(d => d.x != null).sort((a, b) => visto(b) - visto(a) || abc(a, b));
+  const tope = visto(con.at(-5));                       // las 5 menores y las que empatan con ellas
+  const menores = con.filter(d => visto(d) <= tope).sort((a, b) => visto(a) - visto(b) || abc(a, b));
+  const hoy = carreras.map(c => ({ c, x: arancel(c, ULTIMO) })).filter(d => d.x).sort((a, b) => b.x - a.x || abc(a, b));
+  const abierto = crea('div', { id: 'del-tramo', hidden: true });
+  const tramo = (nombre, cabe) => {                     // un clic abre sus carreras, otro las cierra
+    const suyas = hoy.filter(d => cabe(d.x));
+    const boton = crea('button', { type: 'button' }, crea('span', {}, nombre), crea('b', {}, String(suyas.length)), ' ', crea('small', {}, 'carreras'));
+    boton.setAttribute('aria-expanded', 'false');
+    boton.setAttribute('aria-controls', abierto.id);
+    boton.addEventListener('click', () => {
+      const abrir = boton.getAttribute('aria-expanded') === 'false';
+      boton.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-expanded', String(abrir && b === boton)));
+      abierto.replaceChildren(...abrir ? [tabla([nombre, 'Arancel ' + ULTIMO], suyas, pesos)] : []);
+      abierto.hidden = !abrir;
+    });
+    return boton;
+  };
+  $('general').append(
+    crea('div', {},
+      tabla(['Mayor aumento ' + ULTIMO, 'Alza'], con.slice(0, 6)),
+      crea('div', {}, crea('p', { className: 'subtitulo' }, 'Arancel ' + ULTIMO), crea('div', { className: 'tramos' },
+        tramo('Más de 10 millones', v => v > 1e7),
+        tramo('Entre 7 y 10 millones', v => v >= 7e6 && v <= 1e7),
+        tramo('Menos de 7 millones', v => v < 7e6)), abierto)),
+    crea('div', {}, tabla(['Menor aumento ' + ULTIMO, 'Alza'], menores)));
+}
+
+/* Todas las carreras */
+function pintarTodas() {
+  $('t-todas').textContent = `Las ${carreras.length} carreras de la página de admisión UC`;
+  const cuerpo = carreras.map(c => crea('tr', {},
+    crea('th', { scope: 'row' }, enlace(fuente + c.ficha + '/', c.nombre), via(c)),
+    ...anios.map(a => {
+      const v = arancel(c, a);
+      const nueva = c.creada === a ? crea('small', {}, 'se creó este año') : c.paes === a ? crea('small', {}, 'nueva en PAES') : null;
+      if (v == null) return crea('td', { className: 'num suave' }, 'Sin registro', nueva);
+      return crea('td', { className: 'num' }, enlace(link(c, a), pesos(v), `${c.nombre}, ${a}: ${pesos(v)}. ${queAbre(c, a)}`), nueva);
+    })));
+  $('todas').append(
+    crea('thead', {}, crea('tr', {}, crea('th', { scope: 'col' }, 'Carrera'), ...anios.map(a => crea('th', { scope: 'col', className: 'num' }, String(a))))),
+    crea('tbody', {}, ...cuerpo));
+  // en teléfono se ve un año a la vez
+  const elegirAnio = a => {
+    for (const b of $('elige').children) b.setAttribute('aria-pressed', String(b.textContent === String(a)));
+    for (const f of $('todas').rows) anios.forEach((x, i) => f.cells[i + 1].classList.toggle('otro', x !== a));
+  };
+  $('elige').append(...anios.map(a => {
+    const b = crea('button', { type: 'button' }, String(a));
+    b.addEventListener('click', () => elegirAnio(a));
+    return b;
+  }));
+  $('elige').style.setProperty('--cuantos', anios.length);
+  elegirAnio(ULTIMO);
+}
+/* ¿caben todos los años a lo ancho? */
+const medirTabla = () => $('larga').classList.toggle('entera', $('todas').offsetWidth <= $('larga').clientWidth);
+
+/* Inicio */
+$('revisado').textContent = 'Revisado el ' + revisado;
+$('bajada').textContent = `Aranceles de pregrado UC de ${anios[0]} a ${ULTIMO}, para las ${carreras.length} carreras que aparecen en admision.uc.cl.`;
+$('pie').append('Fuentes: ', enlace(fuente.replace('carreras/', 'carreras-buscar'), 'admision.uc.cl'), ' y ', enlace(previa, `aranceles UC ${anios[0] - 1}`), `. Revisado el ${revisado}.`);
+pintarPromedios();
+pintarGeneral();
+pintarTodas();
+medirTabla();
+const desdeDireccion = () => {
+  const c = carreras.find(c => c.id === decodeURIComponent(location.hash.slice(1)));
+  if (c && c !== elegida) elegir(c, true);
+};
+addEventListener('hashchange', desdeDireccion);
+desdeDireccion();
+marcarSeccion();
+document.fonts?.ready.then(() => { if (elegida) pintarCarrera(elegida); medirTabla(); });
+</script>
+</body>
+</html>

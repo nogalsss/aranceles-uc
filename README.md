@@ -1,10 +1,22 @@
 # Aranceles de pregrado UC
 
-Aranceles de pregrado de la Pontificia Universidad Católica de Chile, de 2022 a 2027, con el alza de cada año.
+Aranceles de pregrado de la Pontificia Universidad Católica de Chile desde 2022, con el alza de cada año.
 
 **Página:** https://nogalsss.github.io/aranceles-uc/
 
 La página nace de la idea de entregar una versión más bonita y formal del Excel con los aranceles de cada carrera.
+
+## Cómo actualizarla
+
+Solo necesita Python 3.9 o más nuevo, sin instalar nada:
+
+```
+git clone https://github.com/nogalsss/aranceles-uc.git
+cd aranceles-uc
+python actualizar.py
+```
+
+El comando busca los aranceles nuevos que publicó la UC, arma la página y muestra qué cambió. La [guía](trabajo/README.md) explica cómo leerlos en vivo, corregir un dato, probar, publicar y hacer tu propia versión.
 
 ## Archivos
 
@@ -13,6 +25,8 @@ La página nace de la idea de entregar una versión más bonita y formal del Exc
 | [ARANCELES_UC_original.xlsx](ARANCELES_UC_original.xlsx) | El Excel original, con 66 carreras de 2022 a 2026 |
 | [ARANCELES_UC_ordenado.xlsx](ARANCELES_UC_ordenado.xlsx) | El Excel modificado, en el que se basa la página |
 | [index.html](index.html) | La página |
+| [actualizar.py](actualizar.py) | El comando que la actualiza |
+| [trabajo](trabajo) | Los datos, el diseño y el código con que se arma, con su guía |
 | [verificacion](verificacion) | El código con que se revisó cada monto, y sus resultados |
 
 ## Qué cambió del original al modificado
@@ -25,11 +39,13 @@ La página nace de la idea de entregar una versión más bonita y formal del Exc
 
 Todos los montos salen de páginas de la UC. En la página, cada arancel lleva el link de su fuente.
 
-- **2027:** [admision.uc.cl](https://admision.uc.cl/carreras/), en la lista de carreras y en la ficha de cada una.
-- **2022 a 2026:** las mismas páginas de admision.uc.cl, en las copias que guarda web.archive.org.
+- **El año más nuevo:** [admision.uc.cl](https://admision.uc.cl/carreras/), en la lista de carreras y en la ficha de cada una.
+- **Los años anteriores, desde 2022:** las mismas páginas de admision.uc.cl, en las copias que guarda web.archive.org.
 - **2021, solo para calcular el alza promedio de los aranceles de las carreras del 2021 al 2022:** [aranceles UC 2021](https://web.archive.org/web/20210725055948/http://arancelesybeneficios.uc.cl/aranceles/aranceles-pregrado).
 
 ## Cómo se verificó cada monto
+
+Esta es la revisión del 27 de diciembre de 2026, con los aranceles de 2022 a 2027.
 
 web.archive.org guarda copias de una misma página en distintas fechas. Estas son, por ejemplo, [las de la ficha de Trabajo Social](https://web.archive.org/web/2026*/https://admision.uc.cl/carreras/trabajo-social/). Un programa las leyó todas para ver si la UC mostró siempre el mismo monto:
 
@@ -81,15 +97,14 @@ El año de cada monto es el de admisión. Seis montos que la UC publicó antes d
 
 ### Cómo correr el código
 
-Solo necesita Python 3.9 o más nuevo.
-
 ```
-cd verificacion
-python revisar_montos.py
+python verificacion/revisar_montos.py
 ```
 
-La primera vez baja todas las versiones, de a dos y con pausas para no cargar web.archive.org, y tarda cerca de media hora. Para revisar una sola carrera: `python revisar_montos.py trabajo-social`.
+La primera vez baja todas las versiones, de a dos y con pausas para no cargar web.archive.org, y tarda cerca de media hora. Para revisar una sola carrera: `python verificacion/revisar_montos.py trabajo-social`.
 
-Los aranceles 2027 se leen con [leer_2027.js](verificacion/leer_2027.js), que se pega en la consola del navegador en la lista de carreras de admision.uc.cl.
+Los aranceles del año más nuevo se leen con [leer_admision.js](verificacion/leer_admision.js), que se pega en la consola del navegador en la lista de carreras de admision.uc.cl.
 
-Revisado el 27 de diciembre de 2026.
+## Licencia
+
+El código es abierto, con licencia [MIT](LICENSE): cualquiera puede usarlo, cambiarlo y compartirlo. Los aranceles son datos publicados por la UC, y el logo de la barra es de [El PUClítico](https://elpuclitico.cl/).

@@ -1,72 +1,72 @@
-carrera,leido,anio,lista,ficha
-actuacion,27-12-2026,2027,6678000,6678000
-administracion-publica,27-12-2026,2027,7392000,7392000
-agronomia,27-12-2026,2027,8480000,8480000
-antropologia,27-12-2026,2027,7950000,7950000
-arqueologia,27-12-2026,2027,7950000,7950000
-arquitectura,27-12-2026,2027,9730000,9730000
-arte,27-12-2026,2027,6678000,6678000
-astronomia,27-12-2026,2027,6954000,6954000
-bachillerato-en-ciencias-naturales-y-matematica,27-12-2026,2027,7144000,7144000
-bachillerato-inicia-en-ciencias-naturales-y-matematica-campus-villarrica,27-12-2026,2027,7144000,7144000
-bachillerato-inicia-en-ciencias-sociales,27-12-2026,2027,7144000,7144000
-bachillerato-inicia-en-ciencias-sociales-campus-villarrica,27-12-2026,2027,7144000,7144000
-biologia,27-12-2026,2027,5880000,5880000
-biologia-marina,27-12-2026,2027,7812000,7812000
-bioquimica,27-12-2026,2027,7850000,7850000
-ciencia-politica,27-12-2026,2027,7596000,7596000
-college-artes-y-humanidades,27-12-2026,2027,8632000,8632000
-college-ciencias-naturales-y-matematicas,27-12-2026,2027,10100000,10100000
-college-ciencias-sociales,27-12-2026,2027,8754000,8754000
-construccion-civil,27-12-2026,2027,8520000,8520000
-derecho,27-12-2026,2027,9008000,9008000
-direccion-audiovisual,27-12-2026,2027,8608000,8608000
-diseno,27-12-2026,2027,8564000,8564000
-enfermeria,27-12-2026,2027,7178000,7178000
-estadistica,27-12-2026,2027,6540000,6540000
-estetica,27-12-2026,2027,5908000,5908000
-filosofia,27-12-2026,2027,6710000,6710000
-fisica,27-12-2026,2027,6338000,6338000
-fonoaudiologia,27-12-2026,2027,7014000,7014000
-geografia,27-12-2026,2027,5908000,5908000
-historia,27-12-2026,2027,5908000,5908000
-ingenieria,27-12-2026,2027,11030000,11030000
-ingenieria-comercial,27-12-2026,2027,10256000,10256000
-ingenieria-en-recursos-naturales,27-12-2026,2027,8480000,8480000
-ingenieria-forestal,27-12-2026,2027,8480000,8480000
-interpretacion-musical,27-12-2026,2027,6678000,6678000
-kinesiologia,27-12-2026,2027,7822000,7822000
-letras-hispanicas,27-12-2026,2027,5880000,5880000
-letras-inglesas,27-12-2026,2027,5880000,5880000
-licenciatura-en-ingenieria-en-ciencia-de-datos,27-12-2026,2027,9482000,9482000
-licenciatura-en-ingenieria-en-ciencia-de-la-computacion,27-12-2026,2027,10062000,10062000
-matematica,27-12-2026,2027,6540000,6540000
-medicina,27-12-2026,2027,11524000,11524000
-medicina-veterinaria,27-12-2026,2027,8564000,8564000
-musica,27-12-2026,2027,6678000,6678000
-nutricion-y-dietetica,27-12-2026,2027,6658000,6658000
-odontologia,27-12-2026,2027,11364000,11364000
-pedagogia-en-educacion-especial,27-12-2026,2027,6710000,6710000
-pedagogia-en-educacion-fisica-y-salud-para-educacion-basica-y-media,27-12-2026,2027,6678000,6678000
-pedagogia-en-educacion-media,27-12-2026,2027,6710000,6710000
-pedagogia-en-educacion-media-en-ciencias-naturales-y-biologia,27-12-2026,2027,6710000,6710000
-pedagogia-en-educacion-parvularia-santiago,27-12-2026,2027,6678000,6678000
-pedagogia-en-educacion-parvularia-villarrica,27-12-2026,2027,4600000,4600000
-pedagogia-en-ingles-para-educacion-basica-y-media,27-12-2026,2027,6678000,6678000
-pedagogia-en-religion-catolica,27-12-2026,2027,4348000,4348000
-pedagogia-general-basica-campus-villarrica,27-12-2026,2027,4620000,4620000
-pedagogia-general-basica-santiago,27-12-2026,2027,6710000,6710000
-pedagogia-media-en-fisica,27-12-2026,2027,6710000,6710000
-pedagogia-media-en-matematica,27-12-2026,2027,6710000,6710000
-pedagogia-media-en-quimica,27-12-2026,2027,6710000,6710000
-periodismo,27-12-2026,2027,8608000,8608000
-planificacion-urbana,27-12-2026,2027,8862000,8862000
-programa-de-pedagogia-para-profesionales,27-12-2026,2027,3292000,3292000
-psicologia,27-12-2026,2027,8882000,8882000
-publicidad,27-12-2026,2027,8608000,8608000
-quimica,27-12-2026,2027,6888000,6888000
-quimica-y-farmacia,27-12-2026,2027,6774000,6774000
-sociologia,27-12-2026,2027,7950000,7950000
-teologia,27-12-2026,2027,5402000,5402000
-terapia-ocupacional,27-12-2026,2027,7750000,7750000
-trabajo-social,27-12-2026,2027,6742000,6742000
+ficha,nombre,grado,anio,en_lista,en_ficha,leido
+actuacion,Actuación,Bachiller/Licenciado(a) en Teatro,2027,6678000,6678000,27-12-2026
+administracion-publica,Administración Pública,Bachiller/Licenciado(a) en Gestión y Políticas Públicas,2027,7392000,7392000,27-12-2026
+agronomia,Agronomía,Bachiller/ Licenciado (a) en Ciencias de la Agricultura y los Recursos Naturales,2027,8480000,8480000,27-12-2026
+antropologia,Antropología,Bachiller/ Licenciado (a) en Antropología,2027,7950000,7950000,27-12-2026
+arqueologia,Arqueología,Bachiller/ Licenciado (a) en Arqueología,2027,7950000,7950000,27-12-2026
+arquitectura,Arquitectura,Bachiller/ Licenciado (a) en Arquitectura,2027,9730000,9730000,27-12-2026
+arte,Arte,Bachiller/Licenciado(a) en Arte,2027,6678000,6678000,27-12-2026
+astronomia,Astronomía,Bachiller/ Licenciado (a) en Astronomía,2027,6954000,6954000,27-12-2026
+bachillerato-en-ciencias-naturales-y-matematica,Bachillerato Inicia en Ciencias Naturales y Matemática,Bachiller en Ciencias Naturales y Matemática,2027,7144000,7144000,27-12-2026
+bachillerato-inicia-en-ciencias-naturales-y-matematica-campus-villarrica,Bachillerato Inicia en Ciencias Naturales y Matemática - Campus Villarrica,Bachiller en Ciencias Naturales y Matemática,2027,7144000,7144000,27-12-2026
+bachillerato-inicia-en-ciencias-sociales,Bachillerato Inicia en Ciencias Sociales,Bachiller en Ciencias Sociales,2027,7144000,7144000,27-12-2026
+bachillerato-inicia-en-ciencias-sociales-campus-villarrica,Bachillerato Inicia en Ciencias Sociales - Campus Villarrica,Bachiller en Ciencias Sociales,2027,7144000,7144000,27-12-2026
+biologia,Biología,Bachiller/Licenciado(a) en Ciencias Biológicas,2027,5880000,5880000,27-12-2026
+biologia-marina,Biología Marina,Bachiller/Licenciado(a) en Biología Marina,2027,7812000,7812000,27-12-2026
+bioquimica,Bioquímica,Bachiller/Licenciado(a) en Bioquímica,2027,7850000,7850000,27-12-2026
+ciencia-politica,Ciencia Política,Bachiller/Licenciado(a) en Ciencia Política,2027,7596000,7596000,27-12-2026
+college-artes-y-humanidades,College Artes y Humanidades,Licenciado (a) en Artes y Humanidades,2027,8632000,8632000,27-12-2026
+college-ciencias-naturales-y-matematicas,College Ciencias Naturales y Matemáticas,Licenciado(a) en Ciencias Naturales y Matemáticas,2027,10100000,10100000,27-12-2026
+college-ciencias-sociales,College Ciencias Sociales,Licenciado(a) en Ciencias Sociales,2027,8754000,8754000,27-12-2026
+construccion-civil,Construcción Civil,Bachiller/Licenciado(a) en Construcción,2027,8520000,8520000,27-12-2026
+derecho,Derecho,Bachiller/Licenciado(a) en Derecho,2027,9008000,9008000,27-12-2026
+direccion-audiovisual,Dirección Audiovisual,Bachiller/Licenciado(a) en Comunicación Social,2027,8608000,8608000,27-12-2026
+diseno,Diseño,Bachiller/Licenciado(a) en Diseño,2027,8564000,8564000,27-12-2026
+enfermeria,Enfermería,Bachiller/ Licenciado(a) en Enfermería,2027,7178000,7178000,27-12-2026
+estadistica,Estadística,Bachiller/ Licenciado (a) en Estadística,2027,6540000,6540000,27-12-2026
+estetica,Estética,Bachiller/ Licenciado (a) en Estética,2027,5908000,5908000,27-12-2026
+filosofia,Filosofía,Bachiller en Filosofía/Licenciado(a) en Filosofía,2027,6710000,6710000,27-12-2026
+fisica,Física,Bachiller/Licenciado(a) en Física,2027,6338000,6338000,27-12-2026
+fonoaudiologia,Fonoaudiología,Bachiller/ Licenciado (a) en Fonoaudiología,2027,7014000,7014000,27-12-2026
+geografia,Geografía,Bachiller/ Licenciado (a) en Geografía,2027,5908000,5908000,27-12-2026
+historia,Historia,Bachiller/Licenciado(a) en Historia,2027,5908000,5908000,27-12-2026
+ingenieria,Ingeniería,Bachiller/Licenciado(a) en Ciencias de la Ingeniería,2027,11030000,11030000,27-12-2026
+ingenieria-comercial,Ingeniería Comercial,Bachiller/Licenciado(a) en Ciencias Económicas y de la Administración,2027,10256000,10256000,27-12-2026
+ingenieria-en-recursos-naturales,Ingeniería en Recursos Naturales,Bachiller / Licenciado(a) en Ciencias de los Recursos Naturales,2027,8480000,8480000,27-12-2026
+ingenieria-forestal,Ingeniería Forestal,Bachiller/Licenciado(a) en Ciencias de la Agricultura y los Recursos Naturales,2027,8480000,8480000,27-12-2026
+interpretacion-musical,Interpretación Musical,Bachiller/Licenciado(a) en Interpretación Musical,2027,6678000,6678000,27-12-2026
+kinesiologia,Kinesiología,Bachiller/Licenciado(a) en Kinesiología,2027,7822000,7822000,27-12-2026
+letras-hispanicas,Letras Hispánicas,"Bachiller/Licenciado(a) en Letras, mención Lingüística o Literatura",2027,5880000,5880000,27-12-2026
+letras-inglesas,Letras Inglesas,"Bachiller/Licenciado(a) en Letras, mención Lingüística o Literatura",2027,5880000,5880000,27-12-2026
+licenciatura-en-ingenieria-en-ciencia-de-datos,Licenciatura en Ingeniería en Ciencia de Datos,Bachiller/ Licenciado (a) en Ingeniería en Ciencia de Datos,2027,9482000,9482000,27-12-2026
+licenciatura-en-ingenieria-en-ciencia-de-la-computacion,Licenciatura en Ingeniería en Ciencia de la Computación,Licenciado(a) en Ingeniería en Ciencia de la Computación,2027,10062000,10062000,27-12-2026
+matematica,Matemática,Bachiller/Licenciado(a) en Matemática,2027,6540000,6540000,27-12-2026
+medicina,Medicina,Bachiller/Licenciado(a) en Medicina,2027,11524000,11524000,27-12-2026
+medicina-veterinaria,Medicina Veterinaria,Bachiller/Licenciado(a) en Ciencias Veterinarias,2027,8564000,8564000,27-12-2026
+musica,Música,Bachiller/Licenciado(a) en Música,2027,6678000,6678000,27-12-2026
+nutricion-y-dietetica,Nutrición y Dietética,Bachiller/Licenciado(a) en Nutrición y Dietética,2027,6658000,6658000,27-12-2026
+odontologia,Odontología,Bachiller/Licenciado/a en Odontología,2027,11364000,11364000,27-12-2026
+pedagogia-en-educacion-especial,Pedagogía en Educación Especial,Bachiller / Licenciado(a) en Educación,2027,6710000,6710000,27-12-2026
+pedagogia-en-educacion-fisica-y-salud-para-educacion-basica-y-media,Pedagogía en Educación Física y Salud para Educación Básica y Media,Bachiller/Licenciado(a) en Educación,2027,6678000,6678000,27-12-2026
+pedagogia-en-educacion-media,Pedagogía en Educación Media,Bachiller/Licenciado(a) en Educación,2027,6710000,6710000,27-12-2026
+pedagogia-en-educacion-media-en-ciencias-naturales-y-biologia,Pedagogía en Educación Media en Ciencias Naturales y Biología,Bachiller/Licenciado(a) en Educación,2027,6710000,6710000,27-12-2026
+pedagogia-en-educacion-parvularia-santiago,Pedagogía en Educación Parvularia - Santiago,Bachiller/Licenciado(a) en Educación,2027,6678000,6678000,27-12-2026
+pedagogia-en-educacion-parvularia-villarrica,Pedagogía en Educación Parvularia - Villarrica,Bachiller/Licenciado(a) en Educación,2027,4600000,4600000,27-12-2026
+pedagogia-en-ingles-para-educacion-basica-y-media,Pedagogía en Inglés para Educación Básica y Media,Bachiller/ Licenciado (a) en Educación,2027,6678000,6678000,27-12-2026
+pedagogia-en-religion-catolica,Pedagogía en Religión Católica,Bachiller/Licenciado(a) en Educación,2027,4348000,4348000,27-12-2026
+pedagogia-general-basica-campus-villarrica,Pedagogía General Básica - Campus Villarrica,Bachiller/Licenciado(a) en Educación,2027,4620000,4620000,27-12-2026
+pedagogia-general-basica-santiago,Pedagogía en Educación General Básica - Santiago,Bachiller/Licenciado(a) en Educación,2027,6710000,6710000,27-12-2026
+pedagogia-media-en-fisica,Pedagogía en Educación Media en Física,Bachiller/Licenciado(a) en Educación,2027,6710000,6710000,27-12-2026
+pedagogia-media-en-matematica,Pedagogía en Educación Media en Matemática,Bachiller/Licenciado(a) en Educación,2027,6710000,6710000,27-12-2026
+pedagogia-media-en-quimica,Pedagogía en Educación Media en Química,Bachiller/Licenciado(a) en Educación,2027,6710000,6710000,27-12-2026
+periodismo,Periodismo,Bachiller/Licenciado(a) en Comunicación Social,2027,8608000,8608000,27-12-2026
+planificacion-urbana,Planificación Urbana,"Bachiller, Licenciado/a en Planificación Urbana",2027,8862000,8862000,27-12-2026
+programa-de-pedagogia-para-profesionales,Programa de Pedagogía para Profesionales - Villarrica,Licenciado(a) en Educación,2027,3292000,3292000,27-12-2026
+psicologia,Psicología,Bachiller/Licenciado(a) en Psicología,2027,8882000,8882000,27-12-2026
+publicidad,Publicidad,Bachiller/Licenciado(a) en Comunicación Social,2027,8608000,8608000,27-12-2026
+quimica,Química,Bachiller/Licenciado(a) en Química,2027,6888000,6888000,27-12-2026
+quimica-y-farmacia,Química y Farmacia,Bachiller/Licenciado(a) en Química y Farmacia,2027,6774000,6774000,27-12-2026
+sociologia,Sociología,Bachiller/Licenciado(a) en Sociología,2027,7950000,7950000,27-12-2026
+teologia,Teología,Licenciado(a) en Teología,2027,5402000,5402000,27-12-2026
+terapia-ocupacional,Terapia Ocupacional,Bachiller/Licenciado(a) en Ciencia de la Ocupación,2027,7750000,7750000,27-12-2026
+trabajo-social,Trabajo Social,Bachiller/Licenciado(a) en Trabajo Social,2027,6742000,6742000,27-12-2026

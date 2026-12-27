@@ -5,11 +5,12 @@
 3. Lee "Arancel anual AAAA: $X" en cada versión.
 4. Cuenta cuántas versiones muestran cada monto y entre qué fechas, y lo compara con index.html.
 
-    python revisar_montos.py                    todas las carreras
-    python revisar_montos.py derecho medicina   solo esas fichas, sin escribir los .csv
+    python verificacion/revisar_montos.py                    todas las carreras
+    python verificacion/revisar_montos.py derecho medicina   solo esas fichas, sin escribir los .csv
 
 Escribe revision_montos.csv y versiones_por_pagina.csv. Lo bajado queda en copias/ y no se vuelve a pedir.
 Solo necesita Python 3.9 o más nuevo. La primera vez baja unas 1.360 versiones y tarda cerca de media hora.
+actualizar.py usa este mismo lector para buscar montos nuevos.
 """
 import csv
 import gzip
@@ -18,6 +19,7 @@ import http.client
 import json
 import random
 import re
+import ssl
 import sys
 import threading
 import time
@@ -28,7 +30,6 @@ from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
 COPIAS = AQUI / 'copias'
-ANIOS = range(2022, 2028)
 CONEXIONES, PAUSA = 2, 0.6              # con más conexiones, o sin pausa, web.archive.org empieza a cortar
 
 UC = 'admision.uc.cl/'
@@ -73,6 +74,10 @@ CASOS = {
 
 # --- web.archive.org
 
+class SinRespuesta(Exception):
+    pass
+
+
 class Archivo:
     """Una sola conexión abierta para muchos pedidos. Abrir una por página hace que el sitio corte."""
 
@@ -100,6 +105,8 @@ class Archivo:
                 if r.status == 200:
                     time.sleep(PAUSA)
                     return gzip.decompress(cuerpo) if cuerpo[:2] == b'\x1f\x8b' else cuerpo
+            except ssl.SSLCertVerificationError:
+                sys.exit('Python no pudo comprobar el certificado de web.archive.org. En Mac se arregla abriendo "Install Certificates.command", en la carpeta de Python.')
             except (OSError, EOFError, http.client.HTTPException):
                 self.cerrar()
             time.sleep(min(30, 2 ** n) + random.random())
@@ -149,26 +156,42 @@ def hacer(tareas, que):
         try:
             for n, falla in enumerate(hilos.map(una, faltan), 1):
                 fallas += [falla] if falla else []
-                if n % 50 == 0 or n == len(faltan):
+                if n % 50 == 0 or n == len(faltan) > 5:
                     print(f'  {que}: {n} de {len(faltan)}', flush=True)
         except BaseException:                   # con Ctrl+C se detiene de inmediato, sin bajar lo que queda
             hilos.shutdown(cancel_futures=True)
             raise
     if fallas:
-        sys.exit(f'No se pudieron bajar {len(fallas)}: {fallas[:5]}. Al correrlo de nuevo sigue donde quedó.')
+        raise SinRespuesta(f'No se pudieron bajar {len(fallas)}: {fallas[:5]}. Al correrlo de nuevo sigue donde quedó.')
 
 
-def bajar(paginas):
+def bajar_indices(paginas):
+    """La lista de copias de cada página. Se vuelve a pedir si tiene más de un día"""
+    for n in paginas:
+        if indice(n).exists() and time.time() - indice(n).stat().st_mtime > 24 * 3600:
+            indice(n).unlink()
     consulta = '/cdx/search/cdx?fl=timestamp,original,mimetype,statuscode,digest&from=2021&url='
     hacer([(indice(n), consulta + d, lambda b: b'<html' not in b[:300].lower()) for n, d in paginas.items()], 'listas de copias')
+
+
+def bajar_versiones(cuales):
+    """cuales: [(nombre, fecha, dirección)]"""
     entera = lambda b: b'</html>' in b[-4000:].lower() and b'Temporarily Offline' not in b
-    hacer([(COPIAS / f'{n}@{fecha}.html', f'/web/{fecha}id_/{d}', entera) for n in paginas for fecha, d in versiones_de(n)], 'versiones')
+    hacer([(COPIAS / f'{n}@{fecha}.html', f'/web/{fecha}id_/{d}', entera) for n, fecha, d in cuales], 'versiones')
+
+
+def abrir(nombre, fecha):
+    return (COPIAS / f'{nombre}@{fecha}.html').read_text(encoding='utf-8', errors='replace')
 
 
 # --- lectura de las páginas
 
+def sin_codigo(h):
+    return re.sub(r'(?s)<(script|style|noscript)\b.*?</\1>|<!--.*?-->', ' ', h)
+
+
 def texto(h):
-    h = re.sub(r'(?s)<(script|style|noscript)\b.*?</\1>|<!--.*?-->', ' ', h)
+    h = sin_codigo(h)
     return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', h))).strip()
 
 
@@ -189,14 +212,14 @@ def leer_ficha(h):
 
 
 def leer_lista(h):
-    """{ficha: (año, monto)}. En cada tarjeta va primero el arancel y después el link a la carrera"""
-    h = re.sub(r'(?s)<(script|style|noscript)\b.*?</\1>', ' ', h)
+    """{ficha: nombre, grado, año y monto} de la lista de carreras. El año o el monto son None si la UC no los puso"""
     leido = {}
-    for tarjeta in h.split('Arancel anual')[1:]:
-        monto = ARANCEL.match('Arancel anual ' + texto(tarjeta[:1500]))
-        link = re.search(r'href="[^"]*/carreras/([^"/?#]+)/?"', tarjeta)
-        if monto and link:
-            leido[link[1]] = (int(monto[1]) if monto[1] else None, pesos(monto[2]))
+    for tarjeta in re.findall(r'(?s)<article\b.*?</article>', sin_codigo(h)):
+        link, nombre = re.search(r'href="[^"]*/carreras/([^"/?#]+)/?"', tarjeta), re.search(r'(?s)<h3[^>]*>(.*?)</h3>', tarjeta)
+        if link and nombre:
+            grado, monto = re.search(r'(?s)Grado Académico:?\s*</b>(.*?)</div>', tarjeta), ARANCEL.search(texto(tarjeta))
+            leido[link[1]] = dict(nombre=texto(nombre[1]), grado=texto(grado[1]).rstrip('.') if grado else '',
+                                  anio=int(monto[1]) if monto and monto[1] else None, monto=pesos(monto[2]) if monto else None)
     return leido
 
 
@@ -214,8 +237,7 @@ def limpio(s):
 
 def leer_lista_2021(h, fichas):
     """(año, {ficha: monto}) de la lista de aranceles de pregrado de arancelesybeneficios.uc.cl"""
-    h = re.sub(r'(?s)<(script|style|noscript)\b.*?</\1>', ' ', h)
-    lineas = [x for x in (re.sub(r'\s+', ' ', y).strip() for y in html.unescape(re.sub(r'<[^>]+>', '\n', h)).split('\n')) if x]
+    lineas = [x for x in (re.sub(r'\s+', ' ', y).strip() for y in html.unescape(re.sub(r'<[^>]+>', '\n', sin_codigo(h))).split('\n')) if x]
     inicio = next(i for i, x in enumerate(lineas) if re.search(r'Aranceles de pregrado \d{4}', x))
     por_nombre = {limpio(nombre): ficha for ficha, nombre in fichas.items()}
     leido = {}
@@ -231,8 +253,9 @@ def leer_lista_2021(h, fichas):
 # --- comparación
 
 def leer_pagina():
-    datos = re.search(r'(?s)const DATOS = (\{.*?\n\]\});', (AQUI.parent / 'index.html').read_text(encoding='utf-8'))[1]
-    return json.loads(datos)['carreras']
+    """Los años y las carreras que muestra index.html"""
+    datos = json.loads(re.search(r'(?s)const DATOS = (\{.*?\n\]\});', (AQUI.parent / 'index.html').read_text(encoding='utf-8'))[1])
+    return datos['anios'], datos['carreras']
 
 
 def juntar(carreras, paginas):
@@ -242,9 +265,9 @@ def juntar(carreras, paginas):
     formacion = []
     for n in paginas:
         for fecha, _ in versiones_de(n):
-            h = (COPIAS / f'{n}@{fecha}.html').read_text(encoding='utf-8', errors='replace')
+            h = abrir(n, fecha)
             if n in LISTAS:
-                leido = [(ANTIGUA.get(f, f), a, m) for f, (a, m) in leer_lista(h).items()]
+                leido = [(ANTIGUA.get(f, f), x['anio'], x['monto']) for f, x in leer_lista(h).items() if x['monto']]
             elif n in ARANCELES:
                 formacion += [(fecha, x) for x in [leer_formacion(h)] if x]
                 continue
@@ -270,21 +293,28 @@ def dia(fecha):
     return f'{fecha[6:8]}-{fecha[4:6]}-{fecha[:4]}'
 
 
-def comparar(carreras, visto):
-    with open(AQUI / 'montos_2027.csv', encoding='utf-8-sig') as f:
-        en_vivo = {x['carrera']: x for x in csv.DictReader(f)}       # lo que muestra leer_2027.js
-    filas = []
+def leer_en_vivo(anio):
+    """Lo que leyó leer_admision.js ese año: {ficha: fila}. Si no se leyó en vivo, el año se compara con las copias"""
+    archivo = AQUI / f'montos_{anio}.csv'
+    if not archivo.exists():
+        return {}
+    with open(archivo, encoding='utf-8-sig', newline='') as f:
+        return {x['ficha']: x for x in csv.DictReader(f)}
+
+
+def comparar(anios, carreras, visto):
+    previo, en_vivo, filas = anios[0] - 1, leer_en_vivo(anios[-1]), []
     for c in sorted(carreras, key=lambda c: c['nombre']):
         ficha = c['ficha']
-        for anio in [2021, *ANIOS]:
-            pagina = c.get('antes') if anio == 2021 else c['valores'].get(str(anio), [None])[0]
+        for anio in [previo, *anios]:
+            pagina = c.get('antes') if anio == previo else c['valores'].get(str(anio), [None])[0]
             montos, nota = visto[ficha].get(anio, {}), CASOS.get((ficha, anio), '')
-            if anio == 2027:
+            if anio == anios[-1] and en_vivo:
                 v = en_vivo.get(ficha)
-                iguales = v and v['lista'] == v['ficha']
-                filas.append([c['nombre'], anio, pagina, int(v['ficha']) if iguales else '', 'en vivo', v['leido'] if v else '', v['leido'] if v else '', '', nota])
+                iguales = v and v['en_lista'] == v['en_ficha']
+                filas.append([c['nombre'], anio, pagina, int(v['en_ficha']) if iguales else '', 'en vivo', v['leido'] if v else '', v['leido'] if v else '', '', nota])
                 continue
-            if anio == 2021 and pagina is None:
+            if anio == previo and pagina is None:
                 continue
             uc = max(montos, key=lambda m: len(montos[m])) if montos else ''
             fechas = sorted(montos.get(uc, []))
@@ -303,7 +333,8 @@ def escribir(nombre, titulos, filas):
 
 
 def main(pedidas):
-    carreras = leer_pagina()
+    anios, carreras = leer_pagina()
+    aparte = (anios[0] - 1, anios[-1])      # estos dos años no salen de las copias de cada ficha
     if pedidas:
         carreras = [c for c in carreras if c['ficha'] in pedidas]
         if len(carreras) != len(pedidas):
@@ -313,13 +344,14 @@ def main(pedidas):
     paginas = fichas if pedidas else {**LISTAS, **ARANCELES, **LISTA_2021, **fichas}
     if 'pedagogia-en-educacion-media' in pedidas:
         paginas = {**ARANCELES, **fichas}
-    bajar(paginas)
-    filas = comparar(carreras, juntar(carreras, paginas))
-    con_monto = [f for f in filas if f[2] != 'Sin registro' and (not pedidas or f[1] not in (2021, 2027))]
+    bajar_indices(paginas)
+    bajar_versiones([(n, *v) for n in paginas for v in versiones_de(n)])
+    filas = comparar(anios, carreras, juntar(carreras, paginas))
+    con_monto = [f for f in filas if f[2] != 'Sin registro' and (not pedidas or f[1] not in aparte)]
     distintos = [f for f in con_monto if f[2] != f[3]]
     if pedidas:
         for f in filas:
-            if f[1] not in (2021, 2027) and f[3]:
+            if f[1] not in aparte and f[3]:
                 print(f'{f[0]} {f[1]}: UC {puntos(f[3])} en {f[4]} versiones, página {f[2] if f[2] == "Sin registro" else puntos(f[2])}', *[f'| también {f[7]}'] * bool(f[7]), *[f'| {f[8]}'] * bool(f[8]))
     else:
         escribir('revision_montos.csv', ['Carrera', 'Año', 'Página', 'UC', 'Versiones que lo dicen', 'Primera', 'Última', 'Otros montos vistos', 'Nota'], filas)
@@ -333,4 +365,9 @@ def main(pedidas):
 
 if __name__ == '__main__':
     sys.stdout.reconfigure(encoding='utf-8')
-    main(sys.argv[1:])
+    try:
+        main(sys.argv[1:])
+    except SinRespuesta as e:
+        sys.exit(str(e))
+    except KeyboardInterrupt:
+        sys.exit('Detenido. Al correrlo de nuevo sigue donde quedó.')

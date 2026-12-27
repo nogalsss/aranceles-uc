@@ -1,0 +1,13 @@
+# lo que baja o arma el código
+__pycache__/
+verificacion/copias/
+trabajo/ARANCELES_UC_nuevo.xlsx
+
+# del computador de cada uno
+.venv/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
