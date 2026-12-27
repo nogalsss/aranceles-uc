@@ -532,7 +532,7 @@ const llevarA = (donde, foco) => {
   donde.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
   foco.focus({ preventScroll: true });
 };
-document.querySelectorAll('.menu a').forEach(a => a.addEventListener('click', e => {
+document.querySelectorAll('.menu a[href^="#"]').forEach(a => a.addEventListener('click', e => {
   e.preventDefault();
   const s = $(a.hash.slice(1));
   llevarA(s === secciones[0] ? document.body : s, s.querySelector('h1,h2'));
