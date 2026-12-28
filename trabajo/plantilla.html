@@ -262,7 +262,7 @@ figure text.valor{fill:var(--tinta);font-weight:700}
 <header class="menu">
   <div class="ancho">
     <div class="inicio">
-      <a class="logo" href="https://elpuclitico.cl/" target="_blank" rel="noopener" aria-label="El PUClítico (se abre en otra pestaña)"><img src="icono/barra.png" width="87" height="120" alt=""></a>
+      <a class="logo" href="https://elpuclitico.cl/" aria-label="El PUClítico"><img src="icono/barra.png" width="87" height="120" alt=""></a>
       <a class="marca" href="#tu-carrera"><span>Aranceles UC</span></a>
     </div>
     <nav aria-label="Secciones">
@@ -659,10 +659,10 @@ const medirTabla = () => $('larga').classList.toggle('entera', $('todas').offset
 
 /* Inicio */
 $('revisado').textContent = 'Revisado el ' + revisado;
-/* De dónde salen los datos: completo arriba y corto en el pie. El * del archivo abre todas las versiones guardadas */
+/* De dónde salen los datos, arriba y en el pie. El * del archivo abre todas las versiones guardadas */
 const deLaUC = () => enlace(fuente, 'admision.uc.cl'), delArchivo = () => enlace(`https://web.archive.org/web/*/${fuente}`, 'web.archive.org');
-$('bajada').append(`Aranceles de pregrado UC de ${anios[0]} a ${ULTIMO}, para las ${carreras.length} carreras que aparecen en `, deLaUC(),
-  `. Los aranceles del ${ULTIMO} salen de esa página y los de años anteriores, de sus versiones pasadas en `, delArchivo(), ', un sitio que guarda copias de las páginas web a lo largo del tiempo.');
+$('bajada').append(`Aranceles de las carreras de pregrado desde ${anios[0]} hasta ${ULTIMO}, mostrados para las ${carreras.length} carreras que aparecen en `, deLaUC(),
+  '. Los aranceles recopilados son obtenidos desde la propia página de admisión UC, así como de ', delArchivo(), ', que recopila versiones antiguas de los sitios web.');
 $('pie').append(`Los aranceles de ${ULTIMO} salen de `, deLaUC(), ' y los de años anteriores, de sus versiones pasadas en ', delArchivo(),
   `. El alza promedio de ${anios[0]} usa también los `, enlace(previa, `aranceles UC ${anios[0] - 1}`), `. Revisado el ${revisado}.`);
 pintarPromedios();

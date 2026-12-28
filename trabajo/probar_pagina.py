@@ -113,13 +113,13 @@ def prueba_tablas(pg, igual):
             v, link = dato(c, a)
             detalle = 'se creó este año' if c.get('creada') == a else 'nueva en PAES' if c.get('paes') == a else ''
             igual((c['nombre'], a, 'tabla'), x, [miles(v) if v else 'Sin registro', detalle, link])
-    igual('logo y nombre de la barra', pg.evaluate("[...document.querySelectorAll('.inicio a')].map(a => [a.getAttribute('href'), a.target, a.rel, a.getAttribute('aria-label') || a.textContent])"), [['https://elpuclitico.cl/', '_blank', 'noopener', 'El PUClítico (se abre en otra pestaña)'], ['#tu-carrera', '', '', 'Aranceles UC']])
+    igual('logo y nombre de la barra', pg.evaluate("[...document.querySelectorAll('.inicio a')].map(a => [a.getAttribute('href'), a.target, a.rel, a.getAttribute('aria-label') || a.textContent])"), [['https://elpuclitico.cl/', '', '', 'El PUClítico'], ['#tu-carrera', '', '', 'Aranceles UC']])
     igual('aviso de los links', pg.evaluate("[...document.querySelectorAll('.ayuda')].map(x => [x.closest('section').id, x.textContent.replaceAll('\u00a0', ' ')])"), [['todas-las-carreras', 'Haz clic en un arancel para ver su fuente, o en una carrera para ver su página de admisión.']])
     igual('íconos de la pestaña', pg.evaluate("Promise.all([...document.querySelectorAll('link[rel=icon]')].map(l => new Promise(listo => { const i = new Image(); i.onload = i.onerror = () => listo([l.getAttribute('sizes'), i.naturalWidth + 'x' + i.naturalHeight]); i.src = l.href; })))"), [['32x32'] * 2, ['192x192'] * 2])
     igual('íconos dentro del archivo', pg.evaluate("[...document.querySelectorAll('img,link[rel=icon]')].filter(e => !(e.src || e.href).startsWith('data:image/png;base64,')).length"), 0)
     igual('links de vías', pg.evaluate("[...document.querySelectorAll('#todas .via')].filter(v => v.querySelector('a')).map(v => v.querySelector('a').href).sort()"), sorted(c['via'][1] for c in carreras if 'via' in c and c['via'][1]))
     igual('texto de arriba', [pg.text_content('#revisado'), pg.text_content('#bajada')], ['Revisado el ' + datos['revisado'],
-          f'Aranceles de pregrado UC de {A[0]} a {u}, para las {len(carreras)} carreras que aparecen en admision.uc.cl. Los aranceles del {u} salen de esa página y los de años anteriores, de sus versiones pasadas en web.archive.org, un sitio que guarda copias de las páginas web a lo largo del tiempo.'])
+          f'Aranceles de las carreras de pregrado desde {A[0]} hasta {u}, mostrados para las {len(carreras)} carreras que aparecen en admision.uc.cl. Los aranceles recopilados son obtenidos desde la propia página de admisión UC, así como de web.archive.org, que recopila versiones antiguas de los sitios web.'])
     igual('texto del pie', pg.text_content('#pie'), f'Los aranceles de {u} salen de admision.uc.cl y los de años anteriores, de sus versiones pasadas en web.archive.org. El alza promedio de {A[0]} usa también los aranceles UC {A[0] - 1}. Revisado el {datos["revisado"]}.')
     links = lambda s: pg.evaluate("s => [...document.querySelectorAll(s + ' a')].map(a => [a.textContent, a.href, a.target])", s)
     fuentes = [['admision.uc.cl', datos['fuente'], '_blank'], ['web.archive.org', 'https://web.archive.org/web/*/' + datos['fuente'], '_blank']]
@@ -151,10 +151,10 @@ def prueba_uso(pg, igual):
         arriba = pg.evaluate("s => document.getElementById(s).getBoundingClientRect().top - (s === 'tu-carrera' ? 36 : 0)", seccion)
         igual(('menú', seccion), [a.text_content(), abs(arriba - 67) <= 1, pg.evaluate('location.hash')], [texto, True, '#musica'])
         igual(('foco en el título', seccion), pg.evaluate("s => document.getElementById(s).querySelector('h1,h2') === document.activeElement", seccion), True)
-    # el logo abre El PUClítico en otra pestaña, y el nombre sube al inicio
+    # el logo lleva a El PUClítico en la misma pestaña, al volver sigue la carrera elegida, y el nombre sube al inicio
     pg.context.route('https://elpuclitico.cl/**', lambda r: r.fulfill(body='', content_type='text/html'))
-    with pg.expect_popup() as otra: pg.click('.logo')
-    igual('logo', otra.value.url, 'https://elpuclitico.cl/'); otra.value.close()
+    pg.click('.logo'); pg.wait_for_url('https://elpuclitico.cl/'); igual('logo, sin abrir otra pestaña', len(pg.context.pages), 1)
+    pg.go_back(); igual('al volver del logo', [elegida(), pg.is_visible('#detalle')], ['Música', True])
     pg.click('.marca'); pg.wait_for_function('scrollY === 0'); igual('nombre de la barra', pg.evaluate("document.activeElement.id"), 'titulo')
     # los botones del resumen abren y cierran las carreras de cada tramo
     u, boton, abierto = A[-1], pg.locator('.tramos button'), lambda: pg.evaluate("[...document.querySelectorAll('.tramos button')].map(b => b.getAttribute('aria-expanded'))")
